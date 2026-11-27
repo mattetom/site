@@ -70,6 +70,15 @@
   "topicDate": "2026-10-03"
  },
  {
+  "id": "cambridge-irregular-verbs-1",
+  "subject": "Cambridge",
+  "kind": "exercise",
+  "ico": "🐒",
+  "title": "Past simple: irregular verbs 1",
+  "topic": "Past simple and irregular verbs",
+  "topicDate": "2026-11-24"
+ },
+ {
   "id": "cambridge-listening-1",
   "subject": "Cambridge",
   "kind": "exercise",
@@ -156,11 +165,40 @@
   "lang": "en"
  },
  {
+  "id": "scienze-fiori-ciclo-vitale",
+  "subject": "Science",
+  "kind": "summary",
+  "ico": "🌸",
+  "title": "Flowering and non-flowering plants",
+  "topic": "Plants",
+  "topicDate": "2026-11-26",
+  "lang": "en"
+ },
+ {
+  "id": "scienze-parti-fiore-impollinazione",
+  "subject": "Science",
+  "kind": "summary",
+  "ico": "🐝",
+  "title": "Flower parts and pollination",
+  "topic": "Plants",
+  "topicDate": "2026-11-26",
+  "lang": "en"
+ },
+ {
   "id": "scienze-verifica-3",
   "subject": "Science",
   "kind": "test",
   "ico": "🌻",
   "title": "Practice test 3: plants",
+  "topic": "Plants",
+  "topicDate": "2026-11-26"
+ },
+ {
+  "id": "scienze-verifica-4",
+  "subject": "Science",
+  "kind": "test",
+  "ico": "🌼",
+  "title": "Practice test 4: flowers, life cycle, pollination",
   "topic": "Plants",
   "topicDate": "2026-11-26"
  },

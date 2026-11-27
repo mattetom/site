@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en" data-exercise="cambridge-irregular-verbs-1" data-subject="Cambridge">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Practice">
+<link rel="apple-touch-icon" href="../icon.png">
+</head>
+<body>
+<a id="allen-back" href="../" style="position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:50;font:600 15px/1 system-ui,sans-serif;background:#fff;color:#2f5fb3;border:2px solid #d3dbeb;border-radius:999px;padding:9px 14px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.12)">&larr; All exercises</a>
+<title>Past Simple Verbs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Lexend:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: a ruled notebook page (blue lines, red margin) like the Cambridge binder; one exercise per card */
+:root {
+  --paper: #f3f6fc;
+  --rule: #d6dff0;
+  --margin: #e9a3a3;
+  --card: #ffffff;
+  --ink: #1d2a44;
+  --ink-soft: #56607a;
+  --line: #d3dbeb;
+  --blue: #2f5fb3;
+  --blue-bg: #e3ebf9;
+  --red: #c8372d;
+  --red-bg: #fbe6e3;
+  --ok: #3d8b4f;
+  --ok-bg: #e1f2e4;
+  --miss: #c23b50;
+  --miss-bg: #fbe5e8;
+  --sun: #e9a400;
+  --sun-bg: #fff3d6;
+  --bun-fur: #ffffff; --bun-line: #22304d; --bun-pink: #f6b9c5; --bun-cheek: #f6a3b4; --bun-mouth: #d2453a;
+  --display: "Rubik", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Lexend", "Verdana", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Menlo", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1626; --rule: #1b2740; --margin: #5a2a2a; --card: #172238; --ink: #e8eefb; --ink-soft: #a3b0cc;
+    --line: #2a3a5a; --blue: #8fb3f5; --blue-bg: #1f3157; --red: #ff8a7d; --red-bg: #40201d;
+    --ok: #72cf87; --ok-bg: #173826; --miss: #ff8a9a; --miss-bg: #3d1b23; --sun: #ffd166; --sun-bg: #3a3014; --bun-fur: #f4f6fc; --bun-line: #0b1222; --bun-pink: #f3aebd; --bun-cheek: #f08fa4; --bun-mouth: #e0574b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1626; --rule: #1b2740; --margin: #5a2a2a; --card: #172238; --ink: #e8eefb; --ink-soft: #a3b0cc;
+  --line: #2a3a5a; --blue: #8fb3f5; --blue-bg: #1f3157; --red: #ff8a7d; --red-bg: #40201d;
+  --ok: #72cf87; --ok-bg: #173826; --miss: #ff8a9a; --miss-bg: #3d1b23; --sun: #ffd166; --sun-bg: #3a3014; --bun-fur: #f4f6fc; --bun-line: #0b1222; --bun-pink: #f3aebd; --bun-cheek: #f08fa4; --bun-mouth: #e0574b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, transparent 38px, var(--margin) 38px, var(--margin) 40px, transparent 40px),
+    linear-gradient(var(--rule) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 34px;
+  color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.5;
+  min-height: 100vh; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; margin: 0;
+}
+.wrap { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+header { display: flex; flex-direction: column; gap: 4px; }
+.eyebrow { font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: .06em; color: var(--blue); }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(32px, 8vw, 48px); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h1 span { color: var(--red); }
+.sub { color: var(--ink-soft); margin: 4px 0 0; font-size: 16px; max-width: 58ch; }
+
+.tally { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.steps { display: flex; gap: 6px; flex-wrap: wrap; }
+.step { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--line); display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 13px; color: var(--ink-soft); background: var(--card); }
+.step.done { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.step.now { border-color: var(--red); background: var(--red-bg); color: var(--ink); }
+.pts { margin-left: auto; font-family: var(--mono); font-weight: 700; font-size: 17px; color: var(--blue); font-variant-numeric: tabular-nums; }
+
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ex-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+.ex-head b { font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--blue); }
+.ex-head small { color: var(--ink-soft); font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+.how { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+.bank { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; border: 2px dashed var(--blue); border-radius: 14px; }
+.chip { font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--blue-bg); color: var(--ink); }
+.story { margin: 0; padding: 12px 14px; border-left: 4px solid var(--blue); background: var(--blue-bg); border-radius: 0 12px 12px 0; font-size: 17px; }
+
+.sent { margin: 0; line-height: 2.3; font-size: 18px; }
+.sent .was { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--red); }
+.fill { display: inline-flex; align-items: baseline; gap: 1px; white-space: nowrap; }
+.fill .pre { font-weight: 700; color: var(--red); }
+.fill input {
+  font: inherit; font-weight: 700; line-height: 1.3; width: 7em; max-width: 58vw; padding: 1px 6px; border: 0; border-bottom: 2.5px solid var(--ink-soft);
+  background: var(--paper); color: var(--ink); border-radius: 6px 6px 0 0;
+}
+.fill.w input { width: 9.5em; }
+.fill input:focus { outline: none; border-bottom-color: var(--red); background: var(--red-bg); }
+.fill.ok input { border-bottom-color: var(--ok); background: var(--ok-bg); }
+.fill.half input { border-bottom-color: var(--sun); background: var(--sun-bg); }
+.fill.no input { border-bottom-color: var(--miss); background: var(--miss-bg); text-decoration: line-through; }
+.fix { font-weight: 700; color: var(--ok); margin-left: 4px; font-size: 16px; }
+.trap { display: block; font-size: 15px; font-weight: 600; color: var(--miss); line-height: 1.4; margin: 2px 0 4px; }
+.src { color: var(--ink-soft); }
+.hint { color: var(--ink-soft); font-weight: 600; }
+.tips { display: flex; gap: 12px; align-items: flex-start; }
+.bubble { flex: 1; min-width: 0; position: relative; background: var(--sun-bg); border: 2px solid var(--sun); border-radius: 16px; padding: 10px 14px; font-size: 16px; }
+.bubble::before { content: ""; position: absolute; left: -11px; top: 18px; border: 10px solid transparent; border-right-color: var(--sun); border-left: 0; }
+.bubble b.t { display: block; font-family: var(--display); font-weight: 800; font-size: 19px; color: var(--red); }
+.bubble ul { margin: 4px 0 0; padding-left: 18px; }
+.bubble li { margin: 0 0 4px; }
+.bubble .no { text-decoration: line-through; text-decoration-color: var(--red); color: var(--ink-soft); }
+
+.items { display: flex; flex-direction: column; gap: 10px; }
+.item { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.item.ok { border-color: var(--ok); background: var(--ok-bg); }
+.item.no { border-color: var(--miss); background: var(--miss-bg); }
+.item p { margin: 0; font-size: 18px; }
+.item .tg { display: flex; gap: 8px; flex-wrap: wrap; }
+.tgb { font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--ink); min-height: 44px; }
+.tgb[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: var(--card); }
+.why { font-size: 15px; color: var(--ink); }
+
+button:focus-visible, input:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; padding: 11px 18px; border-radius: 14px; border: 2px solid var(--blue); background: var(--blue); color: var(--card); }
+.btn.ghost { background: transparent; color: var(--blue); }
+.fill.given { font-weight: 700; color: var(--ok); }
+.fb { border-radius: 14px; padding: 12px 14px; font-size: 16px; display: flex; flex-direction: column; gap: 4px; }
+.fb.good { background: var(--ok-bg); border: 2px solid var(--ok); }
+.fb.mid { background: var(--sun-bg); border: 2px solid var(--sun); }
+.fb strong { font-size: 18px; }
+
+.end { display: flex; flex-direction: column; gap: 12px; }
+.big { font-family: var(--display); font-weight: 800; font-size: 64px; line-height: 1; color: var(--blue); font-variant-numeric: tabular-nums; }
+.grade { font-family: var(--display); font-size: 24px; font-weight: 800; }
+table.res { border-collapse: collapse; width: 100%; font-size: 16px; }
+table.res td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+table.res td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; font-family: var(--mono); }
+.copy { display: flex; flex-wrap: wrap; gap: 8px; }
+.copy span { font-weight: 700; padding: 4px 10px; border-radius: 10px; background: var(--red-bg); border: 2px solid var(--red); }
+.tip { margin: 0; color: var(--ink-soft); font-size: 15px; }
+.hero { display: flex; flex-direction: row; align-items: center; gap: 14px; }
+.hero > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.bunny { width: 92px; height: 92px; flex: none; }
+.bunny.s { width: 54px; height: 54px; }
+.fbrow { display: flex; gap: 12px; align-items: center; }
+.fbrow > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.say { font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--blue); }
+.endtop { display: flex; gap: 16px; align-items: center; }
+.endtop > div { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 420px) { .bunny { width: 70px; height: 70px; } .bunny.s { width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hop { animation: hop .6s ease-out 2; transform-origin: 50% 100%; }
+  @keyframes hop { 0%, 100% { transform: none; } 35% { transform: translateY(-10px) scaleY(1.04); } 60% { transform: translateY(0) scaleY(.96); } }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card { animation: grow .25s ease-out; }
+  @keyframes grow { from { transform: scale(.985); } to { transform: none; } }
+}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <span id="hb"></span>
+    <div>
+      <div class="eyebrow">CAMBRIDGE &middot; GRADE 4 &middot; PAST SIMPLE</div>
+      <h1>Irregular verbs in the <span>past</span></h1>
+      <p class="sub">Hi! Seven exercises, 30 points. Write carefully: spelling and apostrophes count!</p>
+    </div>
+  </header>
+  <div class="tips">
+    <span id="tb"></span>
+    <div class="bubble">
+      <b class="t">Watch out!</b>
+      <ul>
+        <li><b>bring</b> &rarr; <b>brought</b> and <b>buy</b> &rarr; <b>bought</b>: only the letter <b>r</b> is different!</li>
+        <li>After <b>didn't</b> the verb goes back to the base form: I <b>didn't go</b>. <span class="no">I didn't went.</span></li>
+        <li>The same with <b>Did</b>: <b>Did</b> you <b>see</b> it? <span class="no">Did you saw it?</span></li>
+        <li><b>ride</b> = a bike or a horse. A car? You <b>drive</b> it!</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tally"><div class="steps" id="steps"></div><div class="pts" id="pts"></div></div>
+  <main class="card" id="card" aria-live="polite"></main>
+</div>
+
+<script>
+// Each blank: a = accepted answers (lowercase), show = how to write it, pre = first letter shown.
+// no = answers worth 0 even if only one letter away (bought for brought); past = the past form
+// that is wrong after did/didn't (0 points and the "base form" note).
+// copy: true = wrong words go in the "copy three times" list (spelling exercises only).
+const EX = [
+  { id: "e1", type: "cloze", title: "1. Write the past simple", max: 6, copy: true, wide: true,
+    how: "Write the past simple of the verb in brackets.",
+    tip: "These verbs are irregular: no -ed! Bring = brought, buy = bought, catch = caught, teach = taught. Say them aloud: they all rhyme with \"short\".",
+    sents: [
+      ["Yesterday I ", { a: ["brought"], no: ["bought"], trapMsg: "Bought comes from BUY. From BRING you write brought, with an r." }, " ", { hint: "(bring)" }, " my rabbit into the garden."],
+      ["Mum ", { a: ["bought"], no: ["brought"], trapMsg: "Brought comes from BRING. From BUY you write bought, with no r." }, " ", { hint: "(buy)" }, " some carrots at the market."],
+      ["The goalkeeper ", { a: ["caught"] }, " ", { hint: "(catch)" }, " the ball with both hands."],
+      ["Last week our teacher ", { a: ["taught"] }, " ", { hint: "(teach)" }, " us a new song."],
+      ["I was very tired, so I ", { a: ["slept"] }, " ", { hint: "(sleep)" }, " for ten hours."],
+      ["Two days ago Leo ", { a: ["wrote"] }, " ", { hint: "(write)" }, " a letter to his grandpa."]
+    ] },
+  { id: "e2", type: "pick", title: "2. What does it mean?", max: 5,
+    how: "Read the sentence. What does the blue word mean in Italian? Choose.",
+    items: [
+      { q: "Dad brought a cake to the party.", word: "brought", opts: ["ha comprato", "ha portato", "ha costruito"], a: "ha portato",
+        why: "Brought is the past of BRING (to take something with you). Bought is the past of BUY. Built is the past of BUILD." },
+      { q: "My cousin rode a horse on holiday.", word: "rode", opts: ["ha guidato", "ha corso", "\u00e8 andato a cavallo"], a: "\u00e8 andato a cavallo",
+        why: "Rode is the past of RIDE: you ride a bike or a horse. A car you DRIVE: drove." },
+      { q: "Sara drew a cat on her book.", word: "drew", opts: ["ha disegnato", "ha guidato", "ha bevuto"], a: "ha disegnato",
+        why: "Drew is the past of DRAW. Drove is the past of DRIVE, drank is the past of DRINK." },
+      { q: "The cat caught a mouse.", word: "caught", opts: ["\u00e8 caduto", "ha preso", "ha nascosto"], a: "ha preso",
+        why: "Caught is the past of CATCH. Fell is the past of FALL, hid is the past of HIDE." },
+      { q: "I thought about my rabbits all day.", word: "thought", opts: ["ho insegnato", "ho lanciato", "ho pensato"], a: "ho pensato",
+        why: "Thought is the past of THINK. Taught is the past of TEACH, threw is the past of THROW." }
+    ] },
+  { id: "e3", type: "cloze", title: "3. A day at the zoo", max: 5, wide: true,
+    how: "Read the story. Choose the correct word from the box and write it on the line. There is one word you don't need.",
+    chips: ["bought", "stood", "took", "kind", "caught", "wrote"],
+    tip: "Read the whole sentence before you choose: is the missing word an action (a verb in the past) or a word that describes someone (kind)?",
+    sents: [
+      ["Last Saturday, Emma and her dad went to the zoo by train. At the station, Dad ", { a: ["bought"] }, " two tickets."],
+      ["The train was full, so they ", { a: ["stood"] }, " near the door all the way."],
+      ["At the zoo they saw lions, parrots and a very tall giraffe. Then a little monkey jumped down from a tree and ", { a: ["took"] }, " Dad's hat!"],
+      ["A zoo keeper came to help. She was very ", { a: ["kind"] }, " and she gave the monkey a banana."],
+      ["The monkey dropped the hat and Dad ", { a: ["caught"] }, " it with one hand. Everybody laughed!"]
+    ] },
+  { id: "e4", type: "pick", title: "4. The best title", max: 2,
+    how: "Read the story again, then choose.",
+    story: "Last Saturday, Emma and her dad went to the zoo by train. At the station, Dad bought two tickets. The train was full, so they stood near the door all the way. At the zoo they saw lions, parrots and a very tall giraffe. Then a little monkey jumped down from a tree and took Dad's hat! A zoo keeper came to help. She was very kind and she gave the monkey a banana. The monkey dropped the hat and Dad caught it with one hand. Everybody laughed!",
+    items: [
+      { q: "Choose the best title for the story.", opts: ["Emma's New Bike", "The Monkey and the Hat", "A Rainy Day at School"], a: "The Monkey and the Hat",
+        why: "The story is about a monkey that takes Dad's hat. There is no bike and no school in it." },
+      { q: "Who helped Emma and her dad?", opts: ["a zoo keeper", "a police officer", "Emma's teacher"], a: "a zoo keeper",
+        why: "Read again: \"A zoo keeper came to help.\"" }
+    ] },
+  { id: "e5", type: "cloze", title: "5. Say NO!", max: 4, wide: true,
+    how: "Make the sentence negative. Write didn't and the verb.",
+    tip: "Negative = didn't + the base form. The past is already in didn't, so the verb goes back to normal: didn't go, didn't eat, didn't buy.",
+    sents: [
+      [{ line: "We went to the cinema." }, "We ", { a: ["didn't go", "did not go"], show: "didn't go", past: "went" }, " to the cinema."],
+      [{ line: "She ate the chocolate cake." }, "She ", { a: ["didn't eat", "did not eat"], show: "didn't eat", past: "ate" }, " the chocolate cake."],
+      [{ line: "Tom bought a new bike." }, "Tom ", { a: ["didn't buy", "did not buy"], show: "didn't buy", past: "bought" }, " a new bike."],
+      [{ line: "They saw the castle." }, "They ", { a: ["didn't see", "did not see"], show: "didn't see", past: "saw" }, " the castle."]
+    ] },
+  { id: "e6", type: "cloze", title: "6. Questions and short answers", max: 4,
+    how: "Complete the questions and the short answers.",
+    tip: "Questions start with Did, and then the base form: Did you watch? Did they come? Short answers: Yes, I did. / No, he didn't.",
+    sents: [
+      [{ a: ["did"], show: "Did" }, " you watch TV last night? Yes, I ", { a: ["did"] }, "."],
+      ["Did Sam ride his bike yesterday? No, he ", { a: ["didn't"], show: "didn't" }, "."],
+      ["Did your friends ", { a: ["come"], past: "came" }, " ", { hint: "(come)" }, " to the party? Yes, they did."]
+    ] },
+  { id: "e7", type: "cloze", title: "7. When did it happen?", max: 4,
+    how: "Complete with a word from the box. You can use a word more than once.",
+    chips: ["yesterday", "last", "ago"],
+    tip: "LAST goes before the word: last night, last week. AGO goes after the time: two years ago. YESTERDAY is alone.",
+    sents: [
+      ["We went to Rome two years ", { a: ["ago"] }, "."],
+      ["I watched a cartoon ", { a: ["last"] }, " night."],
+      [{ a: ["yesterday"], show: "Yesterday" }, " it rained all day, so we stayed at home."],
+      ["My cousins came to visit ", { a: ["last"] }, " week."]
+    ] }
+];
+
+let mode = "full";    // "full" = all exercises, "redo" = only what she got wrong
+let RUN = EX;         // exercises in this run
+let only = {};        // redo: id -> Set of item indices to redo
+let step = 0;
+let scores = {};      // id -> points
+let misses = {};      // id -> Set of item indices not fully right in this run
+let wrongWords = [];  // correct spellings to copy
+const card = document.getElementById("card");
+
+// the rabbit from the review sheet; colours come from the theme tokens
+function bunny(cls) {
+  const f = "fill:var(--bun-fur);stroke:var(--bun-line);stroke-width:3";
+  return `<svg class="bunny ${cls || ""}" viewBox="0 0 100 100" aria-hidden="true">
+    <ellipse cx="36" cy="22" rx="8" ry="21" style="${f}" transform="rotate(-12 36 22)"/>
+    <ellipse cx="36" cy="24" rx="3.5" ry="14" style="fill:var(--bun-pink)" transform="rotate(-12 36 24)"/>
+    <ellipse cx="62" cy="22" rx="8" ry="21" style="${f}" transform="rotate(12 62 22)"/>
+    <ellipse cx="62" cy="24" rx="3.5" ry="14" style="fill:var(--bun-pink)" transform="rotate(12 62 24)"/>
+    <ellipse cx="50" cy="82" rx="27" ry="16" style="${f}"/>
+    <circle cx="50" cy="57" r="22" style="${f}"/>
+    <circle cx="42" cy="53" r="3.6" style="fill:var(--bun-line)"/>
+    <circle cx="58" cy="53" r="3.6" style="fill:var(--bun-line)"/>
+    <circle cx="43.3" cy="51.7" r="1.2" style="fill:#fff"/>
+    <circle cx="59.3" cy="51.7" r="1.2" style="fill:#fff"/>
+    <ellipse cx="34" cy="62" rx="5" ry="3.5" style="fill:var(--bun-cheek)"/>
+    <ellipse cx="66" cy="62" rx="5" ry="3.5" style="fill:var(--bun-cheek)"/>
+    <path d="M47.5 59 L52.5 59 L50 62 Z" style="fill:var(--bun-mouth)"/>
+    <path d="M40 64 Q50 77 60 64 Z" style="fill:var(--bun-mouth);stroke:var(--bun-line);stroke-width:2;stroke-linejoin:round"/>
+    <path d="M45 70 Q50 67.5 55 70 Q50 74 45 70 Z" style="fill:var(--bun-pink)"/>
+  </svg>`;
+}
+document.getElementById("hb").innerHTML = bunny("");
+document.getElementById("tb").innerHTML = bunny("s");
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+// phones and tablets type a curly apostrophe: treat it like the straight one
+function clean(s) { return s.trim().toLowerCase().replace(/[\u2018\u2019\u00b4`]/g, "'").replace(/\s+/g, " ").replace(/[.,;!?]+$/, ""); }
+function dist(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+// 1 = right, 0.5 = one letter off (two for long words), 0 = wrong
+function grade(typed, accepted) {
+  const t = clean(typed);
+  if (!t) return 0;
+  if (accepted.includes(t)) return 1;
+  if (accepted.some(a => a.length >= 4 && dist(t, a) <= (a.length >= 9 ? 2 : 1))) return 0.5;
+  return 0;
+}
+function fmt(n) { return String(n).replace(".", ","); }
+function total() { return Object.values(scores).reduce((a, b) => a + b, 0); }
+function isBlank(p) { return typeof p !== "string" && !p.was && !p.hint && !p.line; }
+function blanksOf(E) { return E.sents.flat().filter(isBlank); }
+function shownWord(B) { return B.show || B.a[0]; }
+function redoing(E, i) { return mode !== "redo" || only[E.id].has(i); }
+function maxOf(E) { return mode === "redo" ? only[E.id].size : E.max; }
+function runMax() { return RUN.reduce((a, e) => a + maxOf(e), 0); }
+
+function drawTally() {
+  document.getElementById("steps").innerHTML = RUN.map((e, i) => `<span class="step ${scores[e.id] !== undefined ? "done" : ""} ${i === step ? "now" : ""}">${i + 1}</span>`).join("");
+  document.getElementById("pts").textContent = mode === "redo" ? `${fmt(total())} of ${runMax()} right` : `${fmt(total())} points`;
+}
+
+function show() {
+  drawTally();
+  if (step >= RUN.length) return finish();
+  const E = RUN[step];
+  let body = "";
+  if (E.chips) body += `<div class="bank">${E.chips.map(w => `<span class="chip">${esc(w)}</span>`).join("")}</div>`;
+  if (E.story) body += `<p class="story">${esc(E.story)}</p>`;
+  if (E.type === "cloze") {
+    let k = 0;
+    body += E.sents.map(s => {
+      let open = false;
+      const html = s.map(p => {
+        if (typeof p === "string") return esc(p);
+        if (p.was) return `<span class="was">${esc(p.was)}</span><br>`;
+        if (p.line) return `<span class="src">${esc(p.line)}</span><br>`;
+        if (p.hint) return `<span class="hint">${esc(p.hint)}</span>`;
+        const i = k++;
+        if (!redoing(E, i)) return `<span class="fill given">${esc(shownWord(p))}</span>`;
+        open = true;
+        return `<span class="fill ${E.wide ? "w" : ""}" data-k="${i}"><span class="pre">${esc(p.pre || "")}</span><input id="${E.id}-${i}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="missing word"></span>`;
+      }).join("");
+      return open ? `<p class="sent">${html}</p>` : "";
+    }).join("");
+  } else if (E.type === "pick") {
+    body += `<div class="items">${E.items.map((it, i) => !redoing(E, i) ? "" : `<div class="item" data-i="${i}"><p>${it.word ? esc(it.q).replace(it.word, `<b style="color:var(--blue)">${esc(it.word)}</b>`) : esc(it.q)}</p><div class="tg">${it.opts.map(v => `<button type="button" class="tgb" aria-pressed="false" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div></div>`).join("")}</div>`;
+  }
+  card.innerHTML = `
+    <div class="ex-head"><b>${esc(E.title)}</b><small>${mode === "redo" ? `${maxOf(E)} to redo` : `${E.max} points`}</small></div>
+    <p class="how">${mode === "redo" ? "Redo only the wrong ones: the green parts were already right. " : ""}${esc(E.how)}</p>
+    ${body}
+    <div id="fb"></div>
+    <div class="row"><button class="btn" id="go" type="button">Check</button></div>`;
+  wire(E);
+  const first = card.querySelector("input"); if (first) first.focus();
+}
+
+function wire(E) {
+  const go = document.getElementById("go");
+  if (E.type === "pick") {
+    card.querySelectorAll(".item").forEach(it => it.querySelectorAll(".tgb").forEach(b => b.addEventListener("click", () => {
+      it.querySelectorAll(".tgb").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    })));
+  }
+  card.querySelectorAll("input").forEach((inp, idx, all) => inp.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); const nx = all[idx + 1]; if (nx) nx.focus(); else go.click(); }
+  }));
+  go.onclick = () => check(E);
+}
+
+function check(E) {
+  const fb = document.getElementById("fb");
+  let pts = 0;
+  const miss = new Set();
+  const traps = [];
+  if (E.type === "cloze") {
+    const blanks = blanksOf(E);
+    const empty = [...card.querySelectorAll("input")].some(i => !i.value.trim());
+    if (empty && !fb.dataset.warned) { fb.dataset.warned = "1"; fb.innerHTML = `<div class="fb mid"><span>Some blanks are still empty. To check anyway, press Check again.</span></div>`; return; }
+    card.querySelectorAll(".fill:not(.given)").forEach(f => {
+      const k = +f.dataset.k, B = blanks[k], inp = f.querySelector("input");
+      // she may retype the first letter too: try both "e"+"ngineer" and "engineer"
+      const cands = B.pre ? [B.pre + inp.value, inp.value] : [inp.value];
+      const typed = cands.reduce((best, c) => grade(c, B.a) > grade(best, B.a) ? c : best, cands[0]);
+      // known traps are worth 0 even when only one letter away: bought for brought, didn't went
+      const tt = clean(typed);
+      let trap = "";
+      if (B.no && B.no.includes(tt)) trap = B.trapMsg;
+      if (B.past && (tt === B.past || tt.endsWith(" " + B.past))) trap = `After did and didn't the verb goes back to the base form: ${shownWord(B)}, not ${shownWord(B).includes(" ") ? shownWord(B).split(" ")[0] + " " : ""}${B.past}!`;
+      if (trap && !traps.includes(trap)) traps.push(trap);
+      const g = trap ? 0 : grade(typed, B.a);
+      pts += g;
+      inp.disabled = true;
+      f.classList.add(g === 1 ? "ok" : g === 0.5 ? "half" : "no");
+      if (g < 1) { miss.add(k); f.insertAdjacentHTML("beforeend", `<span class="fix">${esc(shownWord(B))}</span>`); if (E.copy) wrongWords.push(shownWord(B)); }
+    });
+  } else if (E.type === "pick") {
+    const items = [...card.querySelectorAll(".item")];
+    if (items.some(it => !it.querySelector('[aria-pressed="true"]'))) { fb.innerHTML = `<div class="fb mid"><span>Choose an answer for every sentence.</span></div>`; return; }
+    items.forEach(it => {
+      const i = +it.dataset.i, I = E.items[i];
+      const v = it.querySelector('[aria-pressed="true"]').dataset.v;
+      const ok = v === I.a; if (ok) pts++; else miss.add(i);
+      it.classList.add(ok ? "ok" : "no");
+      it.querySelectorAll(".tgb").forEach(b => b.disabled = true);
+      if (!ok) it.insertAdjacentHTML("beforeend", `<span class="why">${esc(I.why)}</span>`);
+    });
+  }
+  scores[E.id] = pts;
+  misses[E.id] = miss;
+  drawTally();
+  const max = maxOf(E);
+  const msg = pts === max ? "Perfect!" : pts >= max * 0.6 ? "Well done!" : E.type === "cloze" ? "Look at the green words." : "Read the explanations.";
+  const tip = (miss.size && E.tip ? `<span>${esc(E.tip)}</span>` : "") + traps.map(x => `<span class="trap">Watch out! ${esc(x)}</span>`).join("");
+  const say = pts === max ? "Hop hop! All right!" : pts >= max * 0.6 ? "Good job, keep going!" : "Don't worry, read and try again!";
+  fb.innerHTML = `<div class="fb ${pts >= max * 0.6 ? "good" : "mid"}"><div class="fbrow">${bunny("s" + (pts === max ? " hop" : ""))}<div><span class="say">${say}</span><strong>${msg} ${fmt(pts)} of ${max}</strong>${E.type === "cloze" ? `<span>Green = right. Yellow = almost, check the spelling (half a point). Red = wrong. Next to it you see how to write it.</span>` : ""}${tip}</div></div></div>`;
+  const go = document.getElementById("go");
+  go.textContent = step === RUN.length - 1 ? "See the result" : "Next exercise";
+  go.onclick = () => { step++; show(); window.scrollTo({ top: 0 }); };
+  go.focus();
+}
+
+function finish() {
+  const t = total();
+  const words = [...new Set(wrongWords)];
+  const left = RUN.filter(e => misses[e.id] && misses[e.id].size);
+  const nLeft = left.reduce((a, e) => a + misses[e.id].size, 0);
+  let top;
+  if (mode === "full") {
+    const mark = Math.round((t / 3) * 2) / 2;
+    let best = null;
+    try { const prev = Number(localStorage.getItem("cam-1-best") || 0); if (t > prev) localStorage.setItem("cam-1-best", String(t)); best = Math.max(prev, t); } catch (e) { best = null; }
+    const msg = t >= 27 ? "Excellent! You know the past simple." : t >= 21 ? "Good! Look at the words below and try again." : "Read your irregular verbs list again, then try again.";
+    top = `<div class="ex-head"><b>Result</b><small>30 points in all</small></div>
+      <div class="endtop">${bunny(t >= 27 ? "hop" : "")}<div><div class="big">${fmt(t)} / 30</div>
+      <div class="grade">Mark: ${fmt(mark)}</div></div></div>
+      <p>${msg}</p>
+      ${best ? `<p class="tip">Your record: ${fmt(best)} of 30</p>` : ""}`;
+  } else {
+    const m = runMax();
+    top = `<div class="ex-head"><b>Wrong ones again</b><small>${m} to redo</small></div>
+      <div class="endtop">${bunny(nLeft ? "" : "hop")}<div class="big">${fmt(t)} / ${m}</div></div>
+      <p>${nLeft ? "Some are still wrong: redo only those." : "Now they are all right. Well done!"}</p>`;
+  }
+  card.innerHTML = `
+    <div class="end">
+      ${top}
+      <table class="res">${RUN.map(e => `<tr><td>${esc(e.title)}</td><td>${fmt(scores[e.id] ?? 0)} / ${maxOf(e)}</td></tr>`).join("")}</table>
+      ${words.length ? `<p class="tip">Copy these three times in your notebook:</p><div class="copy">${words.map(w => `<span>${esc(w)}</span>`).join("")}</div>` : `<p class="tip">No spelling mistakes: perfect!</p>`}
+      <div class="row">
+        ${nLeft ? `<button class="btn" id="redo" type="button">Redo only the wrong ones (${nLeft})</button>` : ""}
+        <button class="btn ${nLeft ? "ghost" : ""}" id="again" type="button">Do it all again</button>
+      </div>
+    </div>`;
+  const redo = document.getElementById("redo");
+  if (redo) redo.onclick = () => {
+    only = {};
+    left.forEach(e => { only[e.id] = new Set(misses[e.id]); });
+    RUN = left; mode = "redo"; restart();
+  };
+  document.getElementById("again").onclick = () => { only = {}; RUN = EX; mode = "full"; restart(); };
+}
+
+function restart() { step = 0; scores = {}; misses = {}; wrongWords = []; show(); window.scrollTo({ top: 0 }); }
+
+show();
+</script>
+
+<script src="../app.js"></script>
+<script src="../track.js"></script>
+<script>document.getElementById("allen-back").href = "../" + APP.carry();</script>
+</body>
+</html>

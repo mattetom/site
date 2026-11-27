@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en" data-exercise="scienze-verifica-4" data-subject="Science">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Practice">
+<link rel="apple-touch-icon" href="../icon.png">
+</head>
+<body>
+<a id="allen-back" href="../" style="position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:50;font:600 15px/1 system-ui,sans-serif;background:#fff;color:#2f5fb3;border:2px solid #d3dbeb;border-radius:999px;padding:9px 14px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.12)">&larr; All exercises</a>
+<title>Science practice test 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Engine, rabbit and look copied from science test 3 (one exercise per card, inline write-in blanks, letter buttons,
+   "Watch out!" start screen, "redo only the wrong ones"). Test 4: unit 1 of the Learner's Book, life cycles of flowering plants
+   and pollination. All in English (science rule). Result classes .fill.ok/.half/.no, .item.ok/.no and .big are read by track.js:
+   do not rename them. All sentences are new: nothing is copied from the book. */
+:root {
+  --sea: #eef5e4; --sea-line: #dcebc8; --card: #fffdf7; --ink: #23331c; --ink-soft: #5b6b50;
+  --line: #c9d8b6; --chart: #3f7f3a; --chart-bg: #e2f2dc; --buoy: #c0662b; --buoy-bg: #fbe8d8;
+  --land: #2e7d32; --land-bg: #dcefd6; --miss: #b8324f; --miss-bg: #fbe4ea; --sun: #e9a400; --sun-bg: #fff2cc;
+  --bun-fur: #ffffff; --bun-line: #22331c; --bun-pink: #f6b9c5; --bun-cheek: #f6a3b4; --bun-mouth: #d2453a;
+  --display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Verdana", system-ui, sans-serif;
+  --mono: "Fredoka", ui-monospace, "Menlo", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sea: #121b10; --sea-line: #1b2817; --card: #1d2a19; --ink: #eef4e6; --ink-soft: #aab99c;
+    --line: #34492c; --chart: #7fd27a; --chart-bg: #1f3a1c; --buoy: #ffa26b; --buoy-bg: #3e2418;
+    --land: #8be08a; --land-bg: #1d3a1d; --miss: #ff8fa6; --miss-bg: #3c1b24; --sun: #ffc640; --sun-bg: #3a3014;
+    --bun-fur: #f4f6fc; --bun-line: #0b1508; --bun-pink: #f3aebd; --bun-cheek: #f08fa4; --bun-mouth: #e0574b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --sea: #121b10; --sea-line: #1b2817; --card: #1d2a19; --ink: #eef4e6; --ink-soft: #aab99c;
+  --line: #34492c; --chart: #7fd27a; --chart-bg: #1f3a1c; --buoy: #ffa26b; --buoy-bg: #3e2418;
+  --land: #8be08a; --land-bg: #1d3a1d; --miss: #ff8fa6; --miss-bg: #3c1b24; --sun: #ffc640; --sun-bg: #3a3014;
+  --bun-fur: #f4f6fc; --bun-line: #0b1508; --bun-pink: #f3aebd; --bun-cheek: #f08fa4; --bun-mouth: #e0574b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--sea);
+  background-image: linear-gradient(180deg, var(--sea) 0%, var(--sea) 70%, var(--sea-line) 100%);
+  color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.5;
+  min-height: 100vh; padding-inline: 16px; padding-block: 20px 40px; margin: 0;
+}
+.wrap { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+header { display: flex; flex-direction: column; gap: 4px; }
+.hero { flex-direction: row; align-items: center; gap: 14px; }
+.hero > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.eyebrow { font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: .06em; color: var(--chart); }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 8.5vw, 52px); line-height: 1; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h1 span { color: var(--buoy); }
+.sub { color: var(--ink-soft); margin: 4px 0 0; font-size: 16px; max-width: 58ch; }
+
+.tally { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.steps { display: flex; gap: 6px; flex-wrap: wrap; }
+.step { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--line); display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 13px; color: var(--ink-soft); background: var(--card); }
+.step.done { border-color: var(--land); background: var(--land-bg); color: var(--land); }
+.step.now { border-color: var(--buoy); background: var(--buoy-bg); color: var(--ink); }
+.pts { margin-left: auto; font-family: var(--mono); font-weight: 700; font-size: 17px; color: var(--chart); font-variant-numeric: tabular-nums; }
+
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ex-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+.ex-head b { font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--chart); }
+.ex-head small { color: var(--ink-soft); font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+.how { margin: 0; color: var(--ink-soft); font-size: 15px; }
+.how.sec { color: var(--ink); font-weight: 700; margin-top: 6px; }
+
+.bank { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; border: 2px dashed var(--chart); border-radius: 14px; }
+.bank .lbl { font-family: var(--mono); font-weight: 700; font-size: 13px; letter-spacing: .06em; color: var(--chart); align-self: center; }
+.chip { font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--chart-bg); color: var(--ink); }
+.chip.used { text-decoration: line-through; opacity: .45; }
+.legend .chip b { color: var(--buoy); }
+
+.sent { margin: 0; line-height: 2.3; font-size: 18px; }
+.sent .was { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--miss); }
+.fill { display: inline-flex; align-items: baseline; gap: 1px; white-space: nowrap; }
+.fill .pre { font-weight: 700; color: var(--buoy); }
+.fill input {
+  font: inherit; font-weight: 700; line-height: 1.3; width: 9.5em; max-width: 58vw; padding: 1px 6px; border: 0; border-bottom: 2.5px solid var(--ink-soft);
+  background: var(--sea); color: var(--ink); border-radius: 6px 6px 0 0;
+}
+.fill input:focus { outline: none; border-bottom-color: var(--buoy); background: var(--buoy-bg); }
+.fill.ok input { border-bottom-color: var(--land); background: var(--land-bg); }
+.fill.half input { border-bottom-color: var(--sun); background: var(--sun-bg); }
+.fill.no input { border-bottom-color: var(--miss); background: var(--miss-bg); text-decoration: line-through; }
+.fix { font-weight: 700; color: var(--land); margin-left: 4px; font-size: 16px; }
+
+/* "Complete the table": one row per line, stacked on narrow screens */
+.tbl { display: flex; flex-direction: column; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; }
+.trow { display: grid; grid-template-columns: 1fr 1.3fr 1.6fr; margin: 0; line-height: 1.9; border-top: 2px solid var(--line); }
+.trow:first-child { border-top: 0; }
+.trow > span.td { padding: 6px 10px; border-left: 2px solid var(--line); min-width: 0; white-space: normal; }
+.trow > span.td:first-child { border-left: 0; font-weight: 700; }
+.trow.th { background: var(--chart-bg); font-family: var(--mono); font-weight: 700; font-size: 14px; color: var(--chart); line-height: 1.4; }
+.trow .fill input { width: 8.5em; }
+@media (max-width: 560px) {
+  .trow { grid-template-columns: 1fr; }
+  .trow.th { display: none; }
+  .trow > span.td { border-left: 0; padding: 3px 10px; }
+  .trow > span.td:first-child { background: var(--chart-bg); color: var(--chart); }
+  .trow > span.td[data-h]:not(:first-child)::before { content: attr(data-h) " "; color: var(--ink-soft); font-size: 14px; font-weight: 700; }
+}
+
+/* buttons to choose */
+.items { display: flex; flex-direction: column; gap: 10px; }
+.item { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.item.ok { border-color: var(--land); background: var(--land-bg); }
+.item.no { border-color: var(--miss); background: var(--miss-bg); }
+.item p { margin: 0; font-size: 18px; }
+.item .tg { display: flex; gap: 8px; flex-wrap: wrap; }
+.tgb { font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; padding: 6px 14px; min-width: 48px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
+.tgb[aria-pressed="true"] { border-color: var(--chart); background: var(--chart); color: var(--card); }
+.why { font-size: 15px; color: var(--ink); }
+
+button:focus-visible, input:focus-visible { outline: 3px solid var(--buoy); outline-offset: 2px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; padding: 11px 18px; border-radius: 14px; border: 2px solid var(--chart); background: var(--chart); color: var(--card); }
+.btn.ghost { background: transparent; color: var(--chart); }
+.fill.given { font-weight: 700; color: var(--land); }
+.fb { border-radius: 14px; padding: 12px 14px; font-size: 16px; display: flex; flex-direction: column; gap: 4px; }
+.fb.good { background: var(--land-bg); border: 2px solid var(--land); }
+.fb.mid { background: var(--sun-bg); border: 2px solid var(--sun); }
+.fb strong { font-size: 18px; }
+
+/* rabbit and "Watch out!" bubble */
+.bunny { width: 92px; height: 92px; flex: none; }
+.bunny.s { width: 54px; height: 54px; }
+.fbrow { display: flex; gap: 12px; align-items: center; }
+.fbrow > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.say { font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--chart); }
+.tips { display: flex; gap: 12px; align-items: flex-start; }
+.bubble { flex: 1; min-width: 0; position: relative; background: var(--sun-bg); border: 2px solid var(--sun); border-radius: 16px; padding: 10px 14px; }
+.bubble::before { content: ""; position: absolute; left: -11px; top: 18px; border: 10px solid transparent; border-right-color: var(--sun); border-left: 0; }
+.bubble h3 { margin: 0 0 4px; font-family: var(--display); font-size: 21px; color: var(--buoy); }
+.bubble ul { margin: 0; padding-left: 18px; font-size: 16px; }
+.bubble li { margin: 0 0 4px; }
+.bubble .no { color: var(--miss); text-decoration: line-through; }
+.endtop { display: flex; gap: 16px; align-items: center; }
+.endtop > div { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 420px) { .bunny { width: 70px; height: 70px; } .bunny.s { width: 44px; height: 44px; } }
+
+.end { display: flex; flex-direction: column; gap: 12px; }
+.big { font-family: var(--display); font-weight: 800; font-size: 64px; line-height: 1; color: var(--chart); font-variant-numeric: tabular-nums; }
+.grade { font-family: var(--display); font-size: 24px; font-weight: 800; }
+table.res { border-collapse: collapse; width: 100%; font-size: 16px; }
+table.res td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+table.res td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; font-family: var(--mono); }
+.copy { display: flex; flex-wrap: wrap; gap: 8px; }
+.copy span { font-weight: 700; padding: 4px 10px; border-radius: 10px; background: var(--buoy-bg); border: 2px solid var(--buoy); }
+.tip { margin: 0; color: var(--ink-soft); font-size: 15px; }
+@media (prefers-reduced-motion: no-preference) {
+  .card { animation: grow .25s ease-out; }
+  @keyframes grow { from { transform: scale(.985); } to { transform: none; } }
+  .hop { animation: hop .6s ease-out 2; transform-origin: 50% 100%; }
+  @keyframes hop { 0%, 100% { transform: none; } 35% { transform: translateY(-10px) scaleY(1.04); } 60% { transform: translateY(0) scaleY(.96); } }
+}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <span id="hb"></span>
+    <div>
+      <div class="eyebrow">SCIENCE &middot; GRADE 4 &middot; PRACTICE TEST 4</div>
+      <h1>Flowers <span>and life cycles</span></h1>
+      <p class="sub">Hi! Plants with and without flowers, the life cycle of a flowering plant, the parts of a flower and pollination. Seven exercises, 30 points. Write the words carefully: spelling counts too.</p>
+    </div>
+  </header>
+  <div class="tally"><div class="steps" id="steps"></div><div class="pts" id="pts"></div></div>
+  <main class="card" id="card" aria-live="polite"></main>
+</div>
+
+<template id="intro">
+  <div class="ex-head"><b>Before you start</b><small>7 exercises &middot; 30 points</small></div>
+  <div class="tips">
+    <span class="tb"></span>
+    <div class="bubble">
+      <h3>Watch out!</h3>
+      <ul>
+        <li>The <b>stamen</b> is the <b>male</b> part. The <b>carpel</b> is the <b>female</b> part. Don't swap them!</li>
+        <li><b>Moss</b> and <b>ferns</b> have no flowers and no seeds: they make <b>spores</b>.</li>
+        <li><b>Pine trees</b> have seeds, but <b>no flowers</b>: their seeds grow in a <b>cone</b>.</li>
+        <li><b>Grass</b> has flowers too! They are tiny and the wind pollinates them.</li>
+        <li>Double l: <b>pollen</b>, <b>pollination</b>, <b>pollinator</b> <span class="no">polen</span></li>
+        <li>I love flowers too... but I eat them. Bees are much better pollinators than rabbits!</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row"><button class="btn" id="go" type="button">Start the test</button></div>
+</template>
+
+<script>
+// Practice test 4: Learner's Book unit 1, "Life cycles of flowering plants": 1.1 Flowering and non-flowering plants
+// (pages 2-8) and 1.2 Pollination (pages 9-11). Transcription in quaderno/04_life-cycles-flowering-plants-book.md.
+// Kinds of exercise taken from the book (put the stages in the right order, parts of a flower and their function,
+// sort and group) and from the class worksheets (word bank, match with a letter, write X or Y, true or false
+// + correct the false sentence, first letter only). All sentences and examples are new: nothing copied from the book.
+// Blank: a = accepted answers (lowercase), pre = first letter shown. was = crossed-out false sentence.
+// Item (buttons): q = text, opts = buttons, a = right button, why = explanation shown when wrong.
+const EX = [
+  { id: "e1", title: "1. Seeds, spores and buds", max: 4,
+    how: "Choose the correct word and complete each sentence. Use each word once.",
+    bank: ["seedling", "spores", "sepals", "germinates"],
+    sents: [
+      ["Moss and ferns have no flowers and no seeds. New plants grow from tiny ", { a: ["spores"] }, "."],
+      ["When a seed ", { a: ["germinates"] }, ", a little root and a little shoot come out of it."],
+      ["The tiny new plant that comes out of the seed is called a ", { a: ["seedling"] }, "."],
+      ["Before a flower opens, small green ", { a: ["sepals"] }, " cover the bud and protect it."]
+    ] },
+  { id: "e2", title: "2. The life cycle in order", max: 5,
+    how: "Put the stages of the life cycle of a flowering plant in the right order. The seed is number 1. Choose the number of each stage.",
+    legend: [["1", "seed"]],
+    items: [
+      { q: "flower", opts: ["2", "3", "4", "5", "6"], a: "5",
+        why: "5: the adult plant grows flowers. Order: seed, seedling, young plant, adult plant, flower, fruit." },
+      { q: "seedling", opts: ["2", "3", "4", "5", "6"], a: "2",
+        why: "2: the seed germinates and the seedling comes out. It is the first stage after the seed." },
+      { q: "fruit", opts: ["2", "3", "4", "5", "6"], a: "6",
+        why: "6: part of the flower becomes the fruit, with new seeds inside. Then the cycle starts again." },
+      { q: "adult plant", opts: ["2", "3", "4", "5", "6"], a: "4",
+        why: "4: the young plant grows into an adult plant, and the adult plant makes flowers." },
+      { q: "young plant", opts: ["2", "3", "4", "5", "6"], a: "3",
+        why: "3: the seedling grows bigger and becomes a young plant." }
+    ] },
+  { id: "e3", title: "3. The four main parts of a flower", max: 4,
+    how: "Match each description with the correct part of the flower. Choose the letter.",
+    legend: [["A", "sepals"], ["B", "petals"], ["C", "stamen"], ["D", "carpel"]],
+    items: [
+      { q: "The male part. It has an anther on top of a thin filament.", opts: ["A", "B", "C", "D"], a: "C",
+        why: "C, the stamen: it is the male part (anther + filament). The carpel is the female part." },
+      { q: "The female part. It has a sticky stigma on top and the ovary at the bottom.", opts: ["A", "B", "C", "D"], a: "D",
+        why: "D, the carpel: it is the female part, with the stigma and the ovary." },
+      { q: "Often bright and colourful, they call insects to the flower.", opts: ["A", "B", "C", "D"], a: "B",
+        why: "B, the petals: their colours attract insects." },
+      { q: "Little green leaves under the flower. They protected it when it was a bud.", opts: ["A", "B", "C", "D"], a: "A",
+        why: "A, the sepals: they protect the flower bud." }
+    ] },
+  { id: "e4", title: "4. Flowering or non-flowering?", max: 4,
+    how: "Write F for a flowering plant or N for a non-flowering plant.",
+    legend: [["F", "flowering plant"], ["N", "non-flowering plant"]],
+    items: [
+      { q: "A rose bush in the garden.", opts: ["F", "N"], a: "F",
+        why: "F: a rose has flowers, and its seeds grow in a fruit." },
+      { q: "A fern in a shady wood.", opts: ["F", "N"], a: "N",
+        why: "N: ferns never have flowers. They make spores, not seeds." },
+      { q: "A tall pine tree with lots of cones.", opts: ["F", "N"], a: "N",
+        why: "N: a pine tree has seeds, but they grow in a cone, not in a flower. It has no flowers." },
+      { q: "The grass in a football field.", opts: ["F", "N"], a: "F",
+        why: "F: grass has flowers! They are tiny and not colourful, because the wind pollinates them." }
+    ] },
+  { id: "e5", title: "5. Insects or wind?", max: 4,
+    how: "Read about each flower. How is it pollinated? Write I for insects or W for wind.",
+    legend: [["I", "insects"], ["W", "wind"]],
+    items: [
+      { q: "Lavender: purple petals and a strong, sweet scent. Bees visit it all day.", opts: ["I", "W"], a: "I",
+        why: "I: colourful petals and a scent attract insects." },
+      { q: "Wheat: tiny green flowers, no scent and no nectar.", opts: ["I", "W"], a: "W",
+        why: "W: small, dull flowers with no scent and no nectar don't need to attract insects. The wind carries the pollen." },
+      { q: "Foxglove: big pink flowers with dark spots that show the way to the nectar inside.", opts: ["I", "W"], a: "I",
+        why: "I: the marks on the petals guide the insect to the nectar." },
+      { q: "Hazel tree: no petals. Long hanging catkins shake out clouds of light, dry pollen.", opts: ["I", "W"], a: "W",
+        why: "W: lots of light pollen that blows away easily means wind pollination." }
+    ] },
+  { id: "e6", title: "6. Inside a flower", max: 6,
+    how: "Complete the sentences. There is only the first letter: write the rest of the word.",
+    sents: [
+      ["The ", { pre: "a", a: ["anther"] }, " makes ", { pre: "p", a: ["pollen"] }, ", a fine yellow powder."],
+      ["The ", { pre: "s", a: ["stigma"] }, " is sticky, so the pollen sticks to it."],
+      ["The ", { pre: "o", a: ["ovary"] }, " is at the bottom of the carpel. It holds tiny eggs."],
+      ["A butterfly drinks ", { pre: "n", a: ["nectar"] }, ", a sweet juice inside the flower."],
+      ["It carries pollen from one flower to another: it is a ", { pre: "p", a: ["pollinator"] }, "."]
+    ] },
+  { id: "e7", title: "7. True or false?", max: 3,
+    how: "Write T for true or F for false.",
+    legend: [["T", "true"], ["F", "false"]],
+    items: [
+      { q: "Moss and ferns make tiny spores, not seeds.", opts: ["T", "F"], a: "T",
+        why: "True: moss and ferns have no flowers and no seeds. New plants grow from their spores." },
+      { q: "A pine tree has seeds, so it is a flowering plant.", opts: ["T", "F"], a: "F",
+        why: "False: a pine tree has seeds, but no flowers. Its seeds grow in a cone." }
+    ],
+    fixHow: "This sentence is false. Correct it: write the right word. There is only the first letter.",
+    sents: [
+      [{ was: "The stamen is the female part of the flower." }, "The stamen is the ", { pre: "m", a: ["male"] }, " part of the flower."]
+    ] }
+];
+
+let mode = "full";    // "full" = whole test, "redo" = only what she got wrong
+let RUN = EX;         // exercises in this run
+let only = {};        // redo: id -> Set of keys to redo ("i0" = button item 0, "b2" = blank 2)
+let step = 0;
+let started = false;  // the "Watch out!" screen comes before the first full run only
+let scores = {};      // id -> points
+let misses = {};      // id -> Set of keys not fully right in this run
+let wrongWords = [];  // correct spellings to copy
+const card = document.getElementById("card");
+
+// the rabbit from the review sheets; colours come from the theme tokens
+function bunny(cls) {
+  const f = "fill:var(--bun-fur);stroke:var(--bun-line);stroke-width:3";
+  return `<svg class="bunny ${cls || ""}" viewBox="0 0 100 100" aria-hidden="true">
+    <ellipse cx="36" cy="22" rx="8" ry="21" style="${f}" transform="rotate(-12 36 22)"/>
+    <ellipse cx="36" cy="24" rx="3.5" ry="14" style="fill:var(--bun-pink)" transform="rotate(-12 36 24)"/>
+    <ellipse cx="62" cy="22" rx="8" ry="21" style="${f}" transform="rotate(12 62 22)"/>
+    <ellipse cx="62" cy="24" rx="3.5" ry="14" style="fill:var(--bun-pink)" transform="rotate(12 62 24)"/>
+    <ellipse cx="50" cy="82" rx="27" ry="16" style="${f}"/>
+    <circle cx="50" cy="57" r="22" style="${f}"/>
+    <circle cx="42" cy="53" r="3.6" style="fill:var(--bun-line)"/>
+    <circle cx="58" cy="53" r="3.6" style="fill:var(--bun-line)"/>
+    <circle cx="43.3" cy="51.7" r="1.2" style="fill:#fff"/>
+    <circle cx="59.3" cy="51.7" r="1.2" style="fill:#fff"/>
+    <ellipse cx="34" cy="62" rx="5" ry="3.5" style="fill:var(--bun-cheek)"/>
+    <ellipse cx="66" cy="62" rx="5" ry="3.5" style="fill:var(--bun-cheek)"/>
+    <path d="M47.5 59 L52.5 59 L50 62 Z" style="fill:var(--bun-mouth)"/>
+    <path d="M40 64 Q50 77 60 64 Z" style="fill:var(--bun-mouth);stroke:var(--bun-line);stroke-width:2;stroke-linejoin:round"/>
+    <path d="M45 70 Q50 67.5 55 70 Q50 74 45 70 Z" style="fill:var(--bun-pink)"/>
+  </svg>`;
+}
+document.getElementById("hb").innerHTML = bunny("");
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+// tablets type a curly apostrophe: treat it like the straight one
+function clean(s) { return s.trim().toLowerCase().replace(/[\u2018\u2019\u00b4`]/g, "'").replace(/\s+/g, " ").replace(/[.,;:!?]+$/, ""); }
+function dist(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+// 1 = right, 0.5 = one letter off (two for long words), 0 = wrong
+function grade(typed, accepted) {
+  const t = clean(typed);
+  if (!t) return 0;
+  if (accepted.includes(t)) return 1;
+  if (accepted.some(a => a.length >= 4 && dist(t, a) <= (a.length >= 9 ? 2 : 1))) return 0.5;
+  return 0;
+}
+function fmt(n) { return String(n).replace(".", ","); }
+function total() { return Object.values(scores).reduce((a, b) => a + b, 0); }
+function isBlank(p) { return p && typeof p === "object" && !Array.isArray(p) && !p.was; }
+function blanksOf(E) { return (E.sents || []).flat(Infinity).filter(isBlank); }
+function shownWord(E, B) { return (E.bank || []).find(w => w.toLowerCase() === B.a[0]) || B.a[0]; }
+function redoing(E, key) { return mode !== "redo" || only[E.id].has(key); }
+function maxOf(E) { return mode === "redo" ? only[E.id].size : E.max; }
+function runMax() { return RUN.reduce((a, e) => a + maxOf(e), 0); }
+
+function drawTally() {
+  document.getElementById("steps").innerHTML = RUN.map((e, i) => `<span class="step ${scores[e.id] !== undefined ? "done" : ""} ${started && i === step ? "now" : ""}">${i + 1}</span>`).join("");
+  document.getElementById("pts").textContent = mode === "redo" ? `${fmt(total())} of ${runMax()} right` : `${fmt(total())} points`;
+}
+
+function intro() {
+  drawTally();
+  card.innerHTML = "";
+  card.appendChild(document.getElementById("intro").content.cloneNode(true));
+  card.querySelector(".tb").outerHTML = bunny("");
+  const go = document.getElementById("go");
+  go.onclick = () => { started = true; show(); window.scrollTo({ top: 0 }); };
+}
+
+function show() {
+  if (!started) return intro();
+  drawTally();
+  if (step >= RUN.length) return finish();
+  const E = RUN[step];
+  let body = "";
+  if (E.legend) body += `<div class="bank legend">${E.legend.map(([k, w]) => `<span class="chip"><b>${esc(k)}</b> = ${esc(w)}</span>`).join("")}</div>`;
+  if (E.items) {
+    body += `<div class="items">${E.items.map((it, i) => !redoing(E, "i" + i) ? "" : `<div class="item" data-i="${i}"><p>${esc(it.q)}</p><div class="tg">${it.opts.map(v => `<button type="button" class="tgb" aria-pressed="false" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div></div>`).join("")}</div>`;
+  }
+  if (E.sents) {
+    const blanks = blanksOf(E);
+    const given = blanks.filter((B, i) => !redoing(E, "b" + i)).map(B => B.a[0]);
+    let k = 0;
+    const part = p => {
+      if (typeof p === "string") return esc(p);
+      if (p.was) return `<span class="was">${esc(p.was)}</span><br>`;
+      const i = k++;
+      if (!redoing(E, "b" + i)) return `<span class="fill given" data-w="${esc(p.a[0])}">${esc(shownWord(E, p))}</span>`;
+      return `<span class="fill" data-k="${i}"><span class="pre">${esc(p.pre || "")}</span><input id="${E.id}-${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="missing word"></span>`;
+    };
+    // in a redo, a row/sentence is shown only if it still has something to write
+    const opens = s => mode !== "redo" || s.flat(Infinity).some(p => isBlank(p) && redoing(E, "b" + blanks.indexOf(p)));
+    if (E.fixHow && E.sents.some(opens)) body += `<p class="how sec">${esc(E.fixHow)}</p>`;
+    if (E.bank) body += `<div class="bank" id="bank"><span class="lbl">WORD BANK</span>${E.bank.map(w => `<span class="chip ${given.includes(w.toLowerCase()) ? "used" : ""}" data-w="${esc(w.toLowerCase())}">${esc(w)}</span>`).join("")}</div>`;
+    if (E.table) {
+      const rows = E.sents.map(r => {
+        const show = opens(r);
+        const html = r.map((cell, c) => `<span class="td" data-h="${esc(E.table[c])}">${cell.map(part).join("")}</span>`).join("");
+        return show ? `<p class="sent trow">${html}</p>` : "";
+      }).join("");
+      body += `<div class="tbl"><div class="trow th">${E.table.map(h => `<span class="td">${esc(h)}</span>`).join("")}</div>${rows}</div>`;
+    } else {
+      body += E.sents.map(s => { const show = opens(s); const html = s.map(part).join(""); return show ? `<p class="sent">${html}</p>` : ""; }).join("");
+    }
+  }
+  card.innerHTML = `
+    <div class="ex-head"><b>${esc(E.title)}</b><small>${mode === "redo" ? `${maxOf(E)} to redo` : `${E.max} points`}</small></div>
+    <p class="how">${mode === "redo" ? "Redo only the wrong ones: the green parts were already right. " : ""}${esc(E.how)}</p>
+    ${body}
+    <div id="fb"></div>
+    <div class="row"><button class="btn" id="go" type="button">Check</button></div>`;
+  wire(E);
+  const first = card.querySelector("input"); if (first && !E.items) first.focus();
+}
+
+function wire(E) {
+  const go = document.getElementById("go");
+  if (E.bank) {
+    const upd = () => {
+      const typed = [...card.querySelectorAll("input")].map(i => clean(i.value)).concat([...card.querySelectorAll(".fill.given")].map(g => g.dataset.w));
+      card.querySelectorAll("#bank .chip").forEach(c => c.classList.toggle("used", typed.includes(c.dataset.w)));
+    };
+    card.querySelectorAll("input").forEach(i => i.addEventListener("input", upd));
+  }
+  card.querySelectorAll(".item").forEach(it => it.querySelectorAll(".tgb").forEach(b => b.addEventListener("click", () => {
+    it.querySelectorAll(".tgb").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  })));
+  card.querySelectorAll("input").forEach((inp, idx, all) => inp.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); const nx = all[idx + 1]; if (nx) nx.focus(); else go.click(); }
+  }));
+  go.onclick = () => check(E);
+}
+
+function check(E) {
+  const fb = document.getElementById("fb");
+  let pts = 0;
+  const miss = new Set();
+  const items = [...card.querySelectorAll(".item")];
+  const inputs = [...card.querySelectorAll(".fill:not(.given) input")];
+  if (items.some(it => !it.querySelector('[aria-pressed="true"]'))) { fb.innerHTML = `<div class="fb mid"><span>Choose an answer for each one.</span></div>`; return; }
+  if (inputs.some(i => !i.value.trim()) && !fb.dataset.warned) { fb.dataset.warned = "1"; fb.innerHTML = `<div class="fb mid"><span>Some blanks are still empty. To check anyway, press Check again.</span></div>`; return; }
+  items.forEach(it => {
+    const i = +it.dataset.i, I = E.items[i];
+    const v = it.querySelector('[aria-pressed="true"]').dataset.v;
+    const ok = v === I.a; if (ok) pts++; else miss.add("i" + i);
+    it.classList.add(ok ? "ok" : "no");
+    it.querySelectorAll(".tgb").forEach(b => b.disabled = true);
+    if (!ok) it.insertAdjacentHTML("beforeend", `<span class="why">${esc(I.why)}</span>`);
+  });
+  if (E.sents) {
+    const blanks = blanksOf(E);
+    card.querySelectorAll(".fill:not(.given)").forEach(f => {
+      const k = +f.dataset.k, B = blanks[k], inp = f.querySelector("input");
+      // she may retype the first letter too: try both "h"+"umid" and "humid"
+      const cands = B.pre ? [B.pre + inp.value, inp.value] : [inp.value];
+      const typed = cands.reduce((best, c) => grade(c, B.a) > grade(best, B.a) ? c : best, cands[0]);
+      const g = grade(typed, B.a);
+      const shown = shownWord(E, B);
+      pts += g;
+      inp.disabled = true;
+      f.classList.add(g === 1 ? "ok" : g === 0.5 ? "half" : "no");
+      if (g < 1) { miss.add("b" + k); f.insertAdjacentHTML("beforeend", `<span class="fix">${esc(shown)}</span>`); wrongWords.push(shown); }
+    });
+  }
+  scores[E.id] = pts;
+  misses[E.id] = miss;
+  drawTally();
+  const max = maxOf(E);
+  const writes = inputs.length > 0;
+  const msg = pts === max ? "Perfect!" : pts >= max * 0.6 ? "Well done!" : writes && !items.length ? "Look at the green words." : "Read the explanations.";
+  const say = pts === max ? "Hop hop! All right!" : pts >= max * 0.6 ? "Good job, keep going!" : "Don't worry, read and try again!";
+  fb.innerHTML = `<div class="fb ${pts >= max * 0.6 ? "good" : "mid"}"><div class="fbrow">${bunny("s" + (pts === max ? " hop" : ""))}<div><span class="say">${say}</span><strong>${msg} ${fmt(pts)} out of ${max}</strong>${writes ? `<span>Green = right. Yellow = almost, check the spelling (half a point). Red = wrong. Next to it you find how to write it.</span>` : ""}</div></div></div>`;
+  const go = document.getElementById("go");
+  go.textContent = step === RUN.length - 1 ? "See the result" : "Next exercise";
+  go.onclick = () => { step++; show(); window.scrollTo({ top: 0 }); };
+  go.focus();
+}
+
+function finish() {
+  const t = total();
+  const words = [...new Set(wrongWords)];
+  const left = RUN.filter(e => misses[e.id] && misses[e.id].size);
+  const nLeft = left.reduce((a, e) => a + misses[e.id].size, 0);
+  let top;
+  if (mode === "full") {
+    const voto = Math.round((t / 3) * 2) / 2;
+    let best = null;
+    try { const prev = Number(localStorage.getItem("ver-sci-4-best") || 0); if (t > prev) localStorage.setItem("ver-sci-4-best", String(t)); best = Math.max(prev, t); } catch (e) { best = null; }
+    const msg = t >= 27 ? "Excellent! You are ready for the real test." : t >= 21 ? "Well done! Study the words below and try again." : "Read the summaries \"Flowering and non-flowering plants\" and \"Flower parts and pollination\" again, then try again.";
+    top = `<div class="ex-head"><b>Result</b><small>30 points in all</small></div>
+      <div class="endtop">${bunny(t >= 27 ? "hop" : "")}<div><div class="big">${fmt(t)} / 30</div>
+      <div class="grade">Grade: ${fmt(voto)}</div></div></div>
+      <p>${msg}</p>
+      ${best ? `<p class="tip">Your best: ${fmt(best)} out of 30</p>` : ""}`;
+  } else {
+    const m = runMax();
+    top = `<div class="ex-head"><b>Redo of the wrong ones</b><small>${m} to redo</small></div>
+      <div class="endtop">${bunny(nLeft ? "" : "hop")}<div class="big">${fmt(t)} / ${m}</div></div>
+      <p>${nLeft ? "Some are still wrong: redo only those." : "Now they are all right. Excellent!"}</p>`;
+  }
+  card.innerHTML = `
+    <div class="end">
+      ${top}
+      <table class="res">${RUN.map(e => `<tr><td>${esc(e.title)}</td><td>${fmt(scores[e.id] ?? 0)} / ${maxOf(e)}</td></tr>`).join("")}</table>
+      ${words.length ? `<p class="tip">Words to copy three times in your notebook:</p><div class="copy">${words.map(w => `<span>${esc(w)}</span>`).join("")}</div>` : `<p class="tip">No wrong words: perfect spelling!</p>`}
+      <div class="row">
+        ${nLeft ? `<button class="btn" id="redo" type="button">Redo only the wrong ones (${nLeft})</button>` : ""}
+        <button class="btn ${nLeft ? "ghost" : ""}" id="again" type="button">Do the whole test again</button>
+      </div>
+    </div>`;
+  const redo = document.getElementById("redo");
+  if (redo) redo.onclick = () => {
+    only = {};
+    left.forEach(e => { only[e.id] = new Set(misses[e.id]); });
+    RUN = left; mode = "redo"; restart();
+  };
+  document.getElementById("again").onclick = () => { only = {}; RUN = EX; mode = "full"; restart(); };
+}
+
+function restart() { step = 0; scores = {}; misses = {}; wrongWords = []; show(); window.scrollTo({ top: 0 }); }
+
+show();
+</script>
+
+<script src="../app.js"></script>
+<script src="../track.js"></script>
+<script>document.getElementById("allen-back").href = "../" + APP.carry();</script>
+</body>
+</html>
