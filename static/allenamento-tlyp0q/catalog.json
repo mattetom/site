@@ -136,6 +136,35 @@
   "topicDate": "2026-10-30"
  },
  {
+  "id": "scienze-piante-parti",
+  "subject": "Science",
+  "kind": "summary",
+  "ico": "🌱",
+  "title": "Plants: parts and systems",
+  "topic": "Plants",
+  "topicDate": "2026-11-26",
+  "lang": "en"
+ },
+ {
+  "id": "scienze-piante-gruppi-funghi",
+  "subject": "Science",
+  "kind": "summary",
+  "ico": "🍄",
+  "title": "Plant groups and fungi",
+  "topic": "Plants",
+  "topicDate": "2026-11-26",
+  "lang": "en"
+ },
+ {
+  "id": "scienze-verifica-3",
+  "subject": "Science",
+  "kind": "test",
+  "ico": "🌻",
+  "title": "Practice test 3: plants",
+  "topic": "Plants",
+  "topicDate": "2026-11-26"
+ },
+ {
   "id": "scienze-vertebrati-invertebrati",
   "subject": "Science",
   "kind": "summary",
@@ -325,5 +354,59 @@
   "title": "Practice test 1: grid, time zones, climate",
   "topic": "Grid, time zones and climate",
   "topicDate": "2026-10-01"
+ },
+ {
+  "id": "storia-babilonesi-chi-erano",
+  "subject": "History",
+  "kind": "summary",
+  "ico": "🏛️",
+  "title": "I Babilonesi: chi erano e dove vivevano",
+  "topic": "I Babilonesi",
+  "topicDate": "2026-11-10"
+ },
+ {
+  "id": "storia-babilonesi-economia-societa",
+  "subject": "History",
+  "kind": "summary",
+  "ico": "🌾",
+  "title": "I Babilonesi: economia e società",
+  "topic": "I Babilonesi",
+  "topicDate": "2026-11-10"
+ },
+ {
+  "id": "storia-babilonesi-religione-cultura",
+  "subject": "History",
+  "kind": "summary",
+  "ico": "✨",
+  "title": "I Babilonesi: religione, cultura e fine",
+  "topic": "I Babilonesi",
+  "topicDate": "2026-11-10"
+ },
+ {
+  "id": "storia-quadro-babilonesi",
+  "subject": "History",
+  "kind": "review",
+  "ico": "🗺️",
+  "title": "Quadro di civiltà dei Babilonesi",
+  "topic": "I Babilonesi",
+  "topicDate": "2026-11-10"
+ },
+ {
+  "id": "storia-babilonesi-quiz",
+  "subject": "History",
+  "kind": "game",
+  "ico": "🚪",
+  "title": "Le tre porte di Babilonia",
+  "topic": "I Babilonesi",
+  "topicDate": "2026-11-10"
+ },
+ {
+  "id": "storia-verifica-1",
+  "subject": "History",
+  "kind": "test",
+  "ico": "📜",
+  "title": "Verifica di prova: i Babilonesi",
+  "topic": "I Babilonesi",
+  "topicDate": "2026-11-10"
  }
 ]

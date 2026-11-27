@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en" data-exercise="storia-verifica-1" data-subject="History">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Practice">
+<link rel="apple-touch-icon" href="../icon.png">
+</head>
+<body>
+<a id="allen-back" href="../" style="position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:50;font:600 15px/1 system-ui,sans-serif;background:#fff;color:#2f5fb3;border:2px solid #d3dbeb;border-radius:999px;padding:9px 14px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.12)">&larr; All exercises</a>
+<title>Verifica sui Babilonesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Lexend:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: glazed blue and gold tiles like the Ishtar Gate; one exercise per card, inline write-in blanks, steps as a strip of tiles. Engine copied from the Italian geography test (c57ff91, with "Rifai solo le sbagliate"), rabbit from the English exercises. */
+:root {
+  --bg: #f5eedd;
+  --bg-line: #e7dcc2;
+  --card: #ffffff;
+  --ink: #1c2540;
+  --ink-soft: #586079;
+  --line: #dcd3bd;
+  --lapis: #1f4f9c;
+  --lapis-bg: #e2eaf7;
+  --gold: #c27c0e;
+  --gold-bg: #fbefd6;
+  --ok: #2f8a4a;
+  --ok-bg: #e0f2e5;
+  --miss: #c23b50;
+  --miss-bg: #fbe5e8;
+  --sun: #e9ae25;
+  --sun-bg: #fff3d6;
+  --bun-fur: #ffffff; --bun-line: #22304d; --bun-pink: #f6b9c5; --bun-cheek: #f6a3b4; --bun-mouth: #d2453a;
+  --display: "Rubik", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Lexend", "Verdana", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Menlo", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111827; --bg-line: #1b2537; --card: #182238; --ink: #edf1fa; --ink-soft: #a3adc4; --line: #2a3650;
+    --lapis: #8ab4ff; --lapis-bg: #1d2d52; --gold: #f2b84b; --gold-bg: #3a2c12;
+    --ok: #72cf87; --ok-bg: #173826; --miss: #ff8a9a; --miss-bg: #3d1b23; --sun: #ffd166; --sun-bg: #3a3014;
+    --bun-fur: #f4f6fc; --bun-line: #0b1222; --bun-pink: #f3aebd; --bun-cheek: #f08fa4; --bun-mouth: #e0574b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111827; --bg-line: #1b2537; --card: #182238; --ink: #edf1fa; --ink-soft: #a3adc4; --line: #2a3650;
+  --lapis: #8ab4ff; --lapis-bg: #1d2d52; --gold: #f2b84b; --gold-bg: #3a2c12;
+  --ok: #72cf87; --ok-bg: #173826; --miss: #ff8a9a; --miss-bg: #3d1b23; --sun: #ffd166; --sun-bg: #3a3014;
+  --bun-fur: #f4f6fc; --bun-line: #0b1222; --bun-pink: #f3aebd; --bun-cheek: #f08fa4; --bun-mouth: #e0574b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--bg-line) 2px, transparent 2px),
+    linear-gradient(90deg, var(--bg-line) 2px, transparent 2px);
+  background-size: 64px 32px;
+  color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.5;
+  min-height: 100vh; margin: 0; padding-inline: 16px; padding-block: 20px 40px;
+}
+.wrap { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: .06em; color: var(--lapis); }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 8.5vw, 52px); line-height: 1; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h1 span { color: var(--gold); }
+.sub { color: var(--ink-soft); margin: 4px 0 0; font-size: 16px; max-width: 58ch; }
+.hero { display: flex; flex-direction: row; align-items: center; gap: 14px; }
+.hero > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+.bubble { position: relative; background: var(--gold-bg); border: 2px solid var(--gold); border-radius: 18px; padding: 12px 16px; font-size: 16px; display: flex; flex-direction: column; gap: 4px; }
+.bubble::before { content: ""; position: absolute; top: -11px; left: 40px; width: 18px; height: 18px; background: var(--gold-bg); border-left: 2px solid var(--gold); border-top: 2px solid var(--gold); transform: rotate(45deg); }
+.bubble b { font-family: var(--display); font-weight: 800; font-size: 19px; color: var(--gold); }
+.bubble ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 2px; }
+.bubble em { font-style: normal; font-weight: 700; color: var(--miss); }
+
+.tally { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.steps { display: flex; gap: 6px; flex-wrap: wrap; }
+.step { width: 30px; height: 30px; border-radius: 6px; border: 3px solid var(--line); display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 13px; color: var(--ink-soft); background: var(--card); }
+.step.done { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.step.now { border-color: var(--gold); background: var(--gold-bg); color: var(--ink); }
+.pts { margin-left: auto; font-family: var(--mono); font-weight: 700; font-size: 17px; color: var(--lapis); font-variant-numeric: tabular-nums; }
+
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ex-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+.ex-head b { font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--lapis); }
+.ex-head small { color: var(--ink-soft); font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+.how { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+.bank { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; border: 2px dashed var(--lapis); border-radius: 14px; }
+.chip { font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--lapis-bg); color: var(--ink); }
+.chip.used { text-decoration: line-through; opacity: .45; }
+
+.sent { margin: 0; line-height: 2.3; font-size: 18px; }
+.fill { display: inline-flex; align-items: baseline; gap: 1px; white-space: nowrap; }
+.fill .pre { font-weight: 700; color: var(--gold); }
+.fill input {
+  font: inherit; font-weight: 700; line-height: 1.3; width: 9.5em; max-width: 58vw; padding: 1px 6px; border: 0; border-bottom: 2.5px solid var(--ink-soft);
+  background: var(--bg); color: var(--ink); border-radius: 6px 6px 0 0;
+}
+.fill input:focus { outline: none; border-bottom-color: var(--gold); background: var(--gold-bg); }
+.fill.ok input { border-bottom-color: var(--ok); background: var(--ok-bg); }
+.fill.half input { border-bottom-color: var(--sun); background: var(--sun-bg); }
+.fill.no input { border-bottom-color: var(--miss); background: var(--miss-bg); text-decoration: line-through; }
+.fix { font-weight: 700; color: var(--ok); margin-left: 4px; font-size: 16px; }
+
+/* match: timeline dates or pyramid steps on the left, names chosen from the deck */
+.mrows { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.mrows.pyr { align-items: center; }
+.mrow { font: inherit; text-align: left; display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 12px; border: 2px dashed var(--line); background: var(--card); color: var(--ink); min-height: 50px; margin: 0; }
+button.mrow { cursor: pointer; }
+.mrow .let { font-family: var(--mono); font-weight: 700; color: var(--gold); font-size: 15px; flex: none; margin: 0; }
+.mrows.line .let { width: 8.5em; }
+.mrow .nm { font-weight: 700; }
+.mrow .nm:empty::before { content: "tocca qui, poi scegli sotto"; font-weight: 400; color: var(--ink-soft); font-size: 14px; }
+.mrow.active { border-style: solid; border-color: var(--gold); background: var(--gold-bg); }
+.mrow.filled { border-style: solid; border-color: var(--ink-soft); }
+.mrow.ok, .mrow.locked { border-style: solid; border-color: var(--ok); background: var(--ok-bg); }
+.mrow.no { border-style: solid; border-color: var(--miss); background: var(--miss-bg); flex-wrap: wrap; }
+.mrow.no .nm { text-decoration: line-through; }
+.mrow .why { flex-basis: 100%; font-weight: 700; color: var(--ok); font-size: 15px; }
+.mrows.pyr .mrow { justify-content: center; text-align: center; flex-wrap: wrap; column-gap: 8px; row-gap: 0; min-width: min(100%, 230px); }
+.deck { display: flex; flex-wrap: wrap; gap: 8px; }
+.card-btn { font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; padding: 8px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); text-align: left; }
+.card-btn:hover { border-color: var(--lapis); }
+.card-btn.used { visibility: hidden; }
+
+/* true or false */
+.items { display: flex; flex-direction: column; gap: 10px; }
+.items .item { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.items .item.ok { border-color: var(--ok); background: var(--ok-bg); }
+.items .item.no { border-color: var(--miss); background: var(--miss-bg); }
+.items .item p { margin: 0; font-size: 18px; }
+.tg { display: flex; gap: 8px; flex-wrap: wrap; }
+.tgb { font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; padding: 6px 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
+.tgb[aria-pressed="true"] { border-color: var(--lapis); background: var(--lapis); color: var(--card); }
+.items .why { font-size: 15px; color: var(--ink); }
+
+button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; padding: 11px 18px; border-radius: 14px; border: 2px solid var(--lapis); background: var(--lapis); color: var(--card); }
+.btn.ghost { background: transparent; color: var(--lapis); }
+.fill.given { font-weight: 700; color: var(--ok); }
+.fb { border-radius: 14px; padding: 12px 14px; font-size: 16px; display: flex; flex-direction: column; gap: 4px; }
+.fb.good { background: var(--ok-bg); border: 2px solid var(--ok); }
+.fb.mid { background: var(--sun-bg); border: 2px solid var(--sun); }
+.fb strong { font-size: 18px; }
+.fbrow { display: flex; gap: 12px; align-items: center; }
+.fbrow > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.say { font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--lapis); }
+
+.end { display: flex; flex-direction: column; gap: 12px; }
+.endtop { display: flex; gap: 16px; align-items: center; }
+.endtop > div { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.big { font-family: var(--display); font-weight: 800; font-size: 64px; line-height: 1; color: var(--lapis); font-variant-numeric: tabular-nums; }
+.grade { font-family: var(--display); font-size: 24px; font-weight: 800; }
+table.res { border-collapse: collapse; width: 100%; font-size: 16px; }
+table.res td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+table.res td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; font-family: var(--mono); }
+.copy { display: flex; flex-wrap: wrap; gap: 8px; }
+.copy span { font-weight: 700; padding: 4px 10px; border-radius: 10px; background: var(--gold-bg); border: 2px solid var(--gold); }
+.tip { margin: 0; color: var(--ink-soft); font-size: 15px; }
+.bunny { width: 92px; height: 92px; flex: none; }
+.bunny.s { width: 54px; height: 54px; }
+@media (max-width: 420px) { .bunny { width: 70px; height: 70px; } .bunny.s { width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hop { animation: hop .6s ease-out 2; transform-origin: 50% 100%; }
+  @keyframes hop { 0%, 100% { transform: none; } 35% { transform: translateY(-10px) scaleY(1.04); } 60% { transform: translateY(0) scaleY(.96); } }
+  .card { animation: grow .25s ease-out; }
+  @keyframes grow { from { transform: scale(.985); } to { transform: none; } }
+}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <span id="hb"></span>
+    <div>
+      <div class="eyebrow">STORIA &middot; QUARTA &middot; VERIFICA DI PROVA</div>
+      <h1>I <span>Babilonesi</span></h1>
+      <p class="sub">Ciao! Sette esercizi, 30 punti. Scrivi le parole con attenzione: conta anche come le scrivi.</p>
+    </div>
+  </header>
+  <aside class="bubble" aria-label="I consigli della coniglietta">
+    <b>Attenta!</b>
+    <ul>
+      <li>Ha<em>mm</em>urabi ha due m. Io ho due orecchie lunghe, lui ha due m!</li>
+      <li>Meso<em>po</em>tamia si scrive con la o: Meso-po-tamia, "terra tra due fiumi".</li>
+      <li>La piramide della societ&agrave; ha cinque gradini: non saltare il terzo!</li>
+    </ul>
+  </aside>
+  <div class="tally"><div class="steps" id="steps"></div><div class="pts" id="pts"></div></div>
+  <main class="card" id="card" aria-live="polite"></main>
+</div>
+
+<script>
+// Each blank: a = accepted answers (lowercase). pre = first letter shown (exercise with hints).
+// match: rows = left labels, cards[r] = right answer for row r, deck = order in which the cards are shown.
+const EX = [
+  { id: "e1", type: "cloze", title: "1. Chi erano e dove vivevano", max: 5,
+    how: "Scrivi nei buchi le parole del riquadro. Ogni parola si usa una volta.",
+    bank: ["Eufrate", "Babilum", "Mesopotamia", "Amorrei", "Tigri"],
+    sents: [
+      ["I Babilonesi vivevano in ", { a: ["mesopotamia"] }, ", la terra tra due fiumi."],
+      ["I due fiumi erano il ", { a: ["tigri"] }, " e l'", { a: ["eufrate"] }, "."],
+      ["Intorno al 2000 a.C. un popolo nomade, gli ", { a: ["amorrei"] }, ", occup\u00f2 il villaggio di ", { a: ["babilum"] }, ", che significava \"Porta del dio\"."]
+    ] },
+  { id: "e2", type: "cloze", title: "2. Due grandi re", max: 4,
+    how: "Qui le parole non ci sono: c'\u00e8 solo la prima lettera. Scrivi il resto della parola.",
+    sents: [
+      ["Intorno al 1800 a.C. il re ", { pre: "H", a: ["hammurabi"] }, " un\u00ec tutta la Mesopotamia e fece di Babilonia la capitale."],
+      ["Il re fece scrivere le sue leggi su una grande ", { pre: "s", a: ["stele"] }, " di pietra nera."],
+      ["Il principio del codice era: \"occhio per occhio, ", { pre: "d", a: ["dente"] }, " per dente\"."],
+      ["Intorno al 600 a.C. il re ", { pre: "N", a: ["nabucodonosor"] }, " II rese Babilonia di nuovo potentissima."]
+    ] },
+  { id: "e3", type: "match", shape: "line", title: "3. La linea del tempo", max: 5,
+    how: "Tocca una data, poi quello che \u00e8 successo in quella data. Per cambiare, tocca di nuovo la data.",
+    rows: ["circa 2300 a.C.", "circa 2000 a.C.", "dal 1792 al 1750 a.C.", "dal 604 al 562 a.C.", "539 a.C."],
+    cards: ["Gli Accadi invadono le terre dei Sumeri", "Gli Amorrei occupano Babilum", "Regna Hammurabi", "Regna Nabucodonosor II", "Ciro il Grande conquista Babilonia"],
+    deck: [2, 4, 0, 3, 1],
+    note: "Con a.C. il numero pi\u00f9 grande viene prima: 2300, 2000, 1792, 604, 539. Prima gli Accadi, poi gli Amorrei, poi Hammurabi, poi Nabucodonosor II, alla fine Ciro il Grande." },
+  { id: "e4", type: "cloze", title: "4. Economia e societ\u00e0", max: 4,
+    how: "Anche qui c'\u00e8 solo la prima lettera. Scrivi il resto della parola.",
+    sents: [
+      ["L'economia era basata soprattutto sull'", { pre: "a", a: ["agricoltura"] }, ", grazie ai canali di irrigazione."],
+      ["Le ", { pre: "p", a: ["pecore"] }, " e le capre davano lana, carne e latte."],
+      ["Lungo le strade carovaniere i mercanti facevano ", { pre: "c", a: ["commerci"] }, " con l'Iran e l'Anatolia."],
+      ["La ", { pre: "s", a: ["societ\u00e0"] }, " babilonese era organizzata come una piramide."]
+    ] },
+  { id: "e5", type: "match", shape: "pyr", title: "5. La piramide sociale", max: 5,
+    how: "Completa la piramide gradino per gradino: 1 \u00e8 in cima, 5 \u00e8 in fondo. Tocca un gradino, poi il gruppo giusto.",
+    rows: ["Gradino 1", "Gradino 2", "Gradino 3", "Gradino 4", "Gradino 5"],
+    cards: ["Re", "Sacerdoti e nobili", "Scribi, funzionari e commercianti", "Artigiani e contadini", "Schiavi"],
+    deck: [3, 0, 4, 2, 1],
+    note: "I gradini sono cinque, dall'alto: re; sacerdoti e nobili; scribi, funzionari e commercianti; artigiani e contadini; schiavi. Il terzo non va saltato!" },
+  { id: "e6", type: "cloze", title: "6. Religione e cultura", max: 4,
+    how: "Scrivi nei buchi le parole del riquadro. Ogni parola si usa una volta.",
+    bank: ["zodiaco", "Marduk", "politeisti", "ziggurat"],
+    sents: [
+      ["I Babilonesi erano ", { a: ["politeisti"] }, ": credevano in molti dei."],
+      ["Il dio principale di Babilonia era ", { a: ["marduk"] }, ", signore della citt\u00e0 e della tempesta."],
+      ["L'Etemenanki era un enorme ", { a: ["ziggurat"] }, " a gradoni, alto forse 90 metri."],
+      ["I sacerdoti inventarono lo ", { a: ["zodiaco"] }, ": divisero il cielo in dodici parti."]
+    ] },
+  { id: "e7", type: "pick", title: "7. Vero o falso", max: 3,
+    how: "Leggi bene ogni frase: \u00e8 vera o falsa?",
+    items: [
+      { q: "I Babilonesi erano un popolo nomade.", opts: ["Vero", "Falso"], a: "Falso",
+        why: "Falso. Avevano radici nomadi: prima si spostavano da un luogo all'altro. Poi si stabilirono in Mesopotamia, a Babilonia, e non si spostarono pi\u00f9. Si dice: erano stati un popolo nomade." },
+      { q: "La stele del Codice di Hammurabi oggi si trova al Museo del Louvre, a Parigi.", opts: ["Vero", "Falso"], a: "Vero",
+        why: "Vero. La stele originale, di pietra nera e alta pi\u00f9 di 2 metri, \u00e8 al Louvre, a Parigi." },
+      { q: "Le piene dei fiumi portavano solo danni.", opts: ["Vero", "Falso"], a: "Falso",
+        why: "Falso. Le piene potevano distruggere i campi, ma lasciavano anche il limo, un fango scuro che rendeva la terra fertilissima." }
+    ] }
+];
+
+let mode = "full";    // "full" = whole test, "redo" = only what she got wrong
+let RUN = EX;         // exercises in this run
+let only = {};        // redo: id -> Set of item indices to redo
+let step = 0;
+let scores = {};      // id -> points
+let misses = {};      // id -> Set of item indices not fully right in this run
+let wrongWords = [];  // correct spellings to copy
+const card = document.getElementById("card");
+
+// the rabbit of the review sheets; colours come from the theme tokens
+function bunny(cls) {
+  const f = "fill:var(--bun-fur);stroke:var(--bun-line);stroke-width:3";
+  return `<svg class="bunny ${cls || ""}" viewBox="0 0 100 100" aria-hidden="true">
+    <ellipse cx="36" cy="22" rx="8" ry="21" style="${f}" transform="rotate(-12 36 22)"/>
+    <ellipse cx="36" cy="24" rx="3.5" ry="14" style="fill:var(--bun-pink)" transform="rotate(-12 36 24)"/>
+    <ellipse cx="62" cy="22" rx="8" ry="21" style="${f}" transform="rotate(12 62 22)"/>
+    <ellipse cx="62" cy="24" rx="3.5" ry="14" style="fill:var(--bun-pink)" transform="rotate(12 62 24)"/>
+    <ellipse cx="50" cy="82" rx="27" ry="16" style="${f}"/>
+    <circle cx="50" cy="57" r="22" style="${f}"/>
+    <circle cx="42" cy="53" r="3.6" style="fill:var(--bun-line)"/>
+    <circle cx="58" cy="53" r="3.6" style="fill:var(--bun-line)"/>
+    <circle cx="43.3" cy="51.7" r="1.2" style="fill:#fff"/>
+    <circle cx="59.3" cy="51.7" r="1.2" style="fill:#fff"/>
+    <ellipse cx="34" cy="62" rx="5" ry="3.5" style="fill:var(--bun-cheek)"/>
+    <ellipse cx="66" cy="62" rx="5" ry="3.5" style="fill:var(--bun-cheek)"/>
+    <path d="M47.5 59 L52.5 59 L50 62 Z" style="fill:var(--bun-mouth)"/>
+    <path d="M40 64 Q50 77 60 64 Z" style="fill:var(--bun-mouth);stroke:var(--bun-line);stroke-width:2;stroke-linejoin:round"/>
+    <path d="M45 70 Q50 67.5 55 70 Q50 74 45 70 Z" style="fill:var(--bun-pink)"/>
+  </svg>`;
+}
+document.getElementById("hb").innerHTML = bunny("");
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+// tablets type a curly apostrophe: treat it like the straight one
+function clean(s) { return s.replace(/[\u2018\u2019\u00b4`]/g, "'").trim().toLowerCase().replace(/\s+/g, " ").replace(/[.,;!]+$/, ""); }
+function dist(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+// 1 = right, 0.5 = one letter off (two for long words), 0 = wrong
+function grade(typed, accepted) {
+  const t = clean(typed);
+  if (!t) return 0;
+  if (accepted.includes(t)) return 1;
+  if (accepted.some(a => a.length >= 4 && dist(t, a) <= (a.length >= 9 ? 2 : 1))) return 0.5;
+  return 0;
+}
+function fmt(n) { return String(n).replace(".", ","); }
+function total() { return Object.values(scores).reduce((a, b) => a + b, 0); }
+function blanksOf(E) { return E.sents.flat().filter(p => typeof p !== "string"); }
+// the word as written in the booklet (capitals for names)
+function shownWord(E, B) {
+  return (E.bank || []).find(w => w.toLowerCase() === B.a[0]) || (B.pre && B.pre === B.pre.toUpperCase() ? B.a[0][0].toUpperCase() + B.a[0].slice(1) : B.a[0]);
+}
+function redoing(E, i) { return mode !== "redo" || only[E.id].has(i); }
+function maxOf(E) { return mode === "redo" ? only[E.id].size : E.max; }
+function runMax() { return RUN.reduce((a, e) => a + maxOf(e), 0); }
+
+function drawTally() {
+  document.getElementById("steps").innerHTML = RUN.map((e, i) => `<span class="step ${scores[e.id] !== undefined ? "done" : ""} ${i === step ? "now" : ""}">${i + 1}</span>`).join("");
+  document.getElementById("pts").textContent = mode === "redo" ? `${fmt(total())} su ${runMax()} giuste` : `${fmt(total())} punti`;
+}
+
+function show() {
+  drawTally();
+  if (step >= RUN.length) return finish();
+  const E = RUN[step];
+  let body = "";
+  if (E.type === "cloze") {
+    const blanks = blanksOf(E);
+    const given = blanks.filter((B, i) => !redoing(E, i)).map(B => B.a[0]);
+    if (E.bank) body += `<div class="bank" id="bank">${E.bank.map(w => `<span class="chip ${given.includes(w.toLowerCase()) ? "used" : ""}" data-w="${esc(w.toLowerCase())}">${esc(w)}</span>`).join("")}</div>`;
+    let k = 0;
+    body += E.sents.map(s => {
+      let open = false;
+      const html = s.map(p => {
+        if (typeof p === "string") return esc(p);
+        const i = k++;
+        if (!redoing(E, i)) return `<span class="fill given" data-w="${esc(p.a[0])}">${esc(shownWord(E, p))}</span>`;
+        open = true;
+        return `<span class="fill" data-k="${i}"><span class="pre">${esc(p.pre || "")}</span><input id="${E.id}-${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="parola mancante"></span>`;
+      }).join("");
+      return open ? `<p class="sent">${html}</p>` : "";
+    }).join("");
+  } else if (E.type === "match") {
+    body = `<div class="mrows ${E.shape}" id="mrows"></div><div class="deck" id="deck"></div>`;
+  } else if (E.type === "pick") {
+    body = `<div class="items">${E.items.map((it, i) => !redoing(E, i) ? "" : `<div class="item" data-i="${i}"><p>${esc(it.q)}</p><div class="tg">${it.opts.map(v => `<button type="button" class="tgb" aria-pressed="false" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div></div>`).join("")}</div>`;
+  }
+  card.innerHTML = `
+    <div class="ex-head"><b>${esc(E.title)}</b><small>${mode === "redo" ? `${maxOf(E)} da rifare` : `${E.max} punti`}</small></div>
+    <p class="how">${mode === "redo" ? "Rifai solo quelle sbagliate: le parti in verde erano gi\u00e0 giuste. " : ""}${esc(E.how)}</p>
+    ${body}
+    <div id="fb"></div>
+    <div class="row"><button class="btn" id="go" type="button">Controlla</button></div>`;
+  wire(E);
+  const first = card.querySelector("input"); if (first) first.focus();
+}
+
+let pick = [];   // match: row -> chosen card index (null = empty)
+let active = 0;  // match: row waiting for a card
+function wire(E) {
+  const go = document.getElementById("go");
+  if (E.type === "cloze" && E.bank) {
+    const upd = () => {
+      const typed = [...card.querySelectorAll("input")].map(i => clean(i.value)).concat([...card.querySelectorAll(".fill.given")].map(g => g.dataset.w));
+      card.querySelectorAll(".chip").forEach(c => c.classList.toggle("used", typed.includes(c.dataset.w)));
+    };
+    card.querySelectorAll("input").forEach(i => i.addEventListener("input", upd));
+  }
+  if (E.type === "match") {
+    pick = E.rows.map((_, r) => redoing(E, r) ? null : r);
+    active = pick.findIndex(v => v === null);
+    drawMatch(E);
+  }
+  if (E.type === "pick") {
+    card.querySelectorAll(".item").forEach(it => it.querySelectorAll(".tgb").forEach(b => b.addEventListener("click", () => {
+      it.querySelectorAll(".tgb").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    })));
+  }
+  card.querySelectorAll("input").forEach((inp, idx, all) => inp.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); const nx = all[idx + 1]; if (nx) nx.focus(); else go.click(); }
+  }));
+  go.onclick = () => check(E);
+}
+
+// pyramid: the rows get wider going down
+function rowStyle(E, r) { return E.shape === "pyr" ? ` style="width:${52 + r * 12}%"` : ""; }
+
+function drawMatch(E, done) {
+  document.getElementById("mrows").innerHTML = E.rows.map((L, r) => {
+    const v = pick[r];
+    const lab = `<span class="let">${esc(L)}</span>`;
+    if (!redoing(E, r)) return `<div class="mrow locked"${rowStyle(E, r)}>${lab}<span class="nm">${esc(E.cards[r])}</span></div>`;
+    if (done) {
+      // after the check every redone row is an .item with .on (her choice) and .why (the right answer): the results page reads them
+      const ok = v === r;
+      return `<div class="mrow item ${ok ? "ok" : "no"}"${rowStyle(E, r)}><p class="let">${esc(L)}</p><span class="nm on">${esc(E.cards[v])}</span>${ok ? "" : `<span class="why">Giusto: ${esc(E.cards[r])}</span>`}</div>`;
+    }
+    const st = r === active ? "active" : v !== null ? "filled" : "";
+    return `<button type="button" class="mrow ${st}" data-r="${r}"${rowStyle(E, r)}>${lab}<span class="nm">${v !== null ? esc(E.cards[v]) : ""}</span></button>`;
+  }).join("");
+  const deck = document.getElementById("deck");
+  if (done) { deck.innerHTML = ""; return; }
+  deck.innerHTML = E.deck.map(i => `<button type="button" class="card-btn ${pick.includes(i) ? "used" : ""}" data-c="${i}">${esc(E.cards[i])}</button>`).join("");
+  document.querySelectorAll("button.mrow").forEach(b => b.addEventListener("click", () => {
+    const r = +b.dataset.r; pick[r] = null; active = r; drawMatch(E);
+  }));
+  deck.querySelectorAll(".card-btn").forEach(b => b.addEventListener("click", () => {
+    if (active < 0) return;
+    pick[active] = +b.dataset.c;
+    active = pick.findIndex(v => v === null);
+    drawMatch(E);
+  }));
+}
+
+function check(E) {
+  const fb = document.getElementById("fb");
+  let pts = 0;
+  const miss = new Set();
+  const notes = [];
+  if (E.type === "cloze") {
+    const blanks = blanksOf(E);
+    const empty = [...card.querySelectorAll("input")].some(i => !i.value.trim());
+    if (empty && !fb.dataset.warned) { fb.dataset.warned = "1"; fb.innerHTML = `<div class="fb mid"><span>Ci sono ancora buchi vuoti. Se vuoi controllare lo stesso, premi di nuovo Controlla.</span></div>`; return; }
+    card.querySelectorAll(".fill:not(.given)").forEach(f => {
+      const k = +f.dataset.k, B = blanks[k], inp = f.querySelector("input");
+      // she may retype the first letter too: try both "H"+"ammurabi" and "Hammurabi"
+      const cands = B.pre ? [B.pre + inp.value, inp.value] : [inp.value];
+      const typed = cands.reduce((best, c) => grade(c, B.a) > grade(best, B.a) ? c : best, cands[0]);
+      const g = grade(typed, B.a);
+      const shown = shownWord(E, B);
+      pts += g;
+      inp.disabled = true;
+      f.classList.add(g === 1 ? "ok" : g === 0.5 ? "half" : "no");
+      if (g < 1) { miss.add(k); f.insertAdjacentHTML("beforeend", `<span class="fix">${esc(shown)}</span>`); wrongWords.push(shown); }
+    });
+  } else if (E.type === "match") {
+    if (pick.some(v => v === null)) { fb.innerHTML = `<div class="fb mid"><span>Completa tutte le righe.</span></div>`; return; }
+    E.rows.forEach((_, r) => { if (!redoing(E, r)) return; if (pick[r] === r) pts++; else miss.add(r); });
+    drawMatch(E, true);
+    if (miss.size) notes.push(E.note);
+  } else if (E.type === "pick") {
+    const items = [...card.querySelectorAll(".item")];
+    if (items.some(it => !it.querySelector('[aria-pressed="true"]'))) { fb.innerHTML = `<div class="fb mid"><span>Scegli una risposta per ogni frase.</span></div>`; return; }
+    items.forEach(it => {
+      const i = +it.dataset.i, I = E.items[i];
+      const v = it.querySelector('[aria-pressed="true"]').dataset.v;
+      const ok = v === I.a; if (ok) pts++; else miss.add(i);
+      it.classList.add(ok ? "ok" : "no");
+      it.querySelectorAll(".tgb").forEach(b => b.disabled = true);
+      if (!ok) it.insertAdjacentHTML("beforeend", `<span class="why">${esc(I.why)}</span>`);
+    });
+  }
+  scores[E.id] = pts;
+  misses[E.id] = miss;
+  drawTally();
+  const max = maxOf(E);
+  const msg = pts === max ? "Perfetto!" : pts >= max * 0.6 ? "Bene!" : E.type === "cloze" ? "Riguarda le parole in verde." : "Leggi le spiegazioni.";
+  const say = pts === max ? "Hop hop! Tutto giusto!" : pts >= max * 0.6 ? "Brava, continua cos\u00ec!" : "Niente paura: rileggi e riprova!";
+  fb.innerHTML = `<div class="fb ${pts >= max * 0.6 ? "good" : "mid"}"><div class="fbrow">${bunny("s" + (pts === max ? " hop" : ""))}<div><span class="say">${say}</span><strong>${msg} ${fmt(pts)} su ${max}</strong>${E.type === "cloze" ? `<span>Verde = giusta. Giallo = quasi, attenta all'ortografia (mezzo punto). Rosso = sbagliata. Accanto trovi come si scrive.</span>` : ""}${notes.map(n => `<span>${esc(n)}</span>`).join("")}</div></div></div>`;
+  const go = document.getElementById("go");
+  go.textContent = step === RUN.length - 1 ? "Vedi il risultato" : "Esercizio successivo";
+  go.onclick = () => { step++; show(); window.scrollTo({ top: 0 }); };
+  go.focus();
+}
+
+function finish() {
+  const t = total();
+  const words = [...new Set(wrongWords)];
+  const left = RUN.filter(e => misses[e.id] && misses[e.id].size);
+  const nLeft = left.reduce((a, e) => a + misses[e.id].size, 0);
+  let top;
+  if (mode === "full") {
+    const voto = Math.round((t / 3) * 2) / 2;
+    let best = null;
+    try { const prev = Number(localStorage.getItem("ver-storia-1-best") || 0); if (t > prev) localStorage.setItem("ver-storia-1-best", String(t)); best = Math.max(prev, t); } catch (e) { best = null; }
+    const msg = t >= 27 ? "Bravissima! Sei pronta per la verifica vera." : t >= 21 ? "Bene! Ripassa le parole qui sotto e riprova." : "Rileggi i riassunti, fai il gioco delle tre porte di Babilonia e poi riprova.";
+    top = `<div class="ex-head"><b>Risultato</b><small>30 punti in tutto</small></div>
+      <div class="endtop">${bunny(t >= 27 ? "hop" : "")}<div><div class="big">${fmt(t)} / 30</div>
+      <div class="grade">Voto: ${fmt(voto)}</div></div></div>
+      <p>${msg}</p>
+      ${best ? `<p class="tip">Il tuo record: ${fmt(best)} su 30</p>` : ""}`;
+  } else {
+    const m = runMax();
+    top = `<div class="ex-head"><b>Ripasso delle sbagliate</b><small>${m} da rifare</small></div>
+      <div class="endtop">${bunny(nLeft ? "" : "hop")}<div class="big">${fmt(t)} / ${m}</div></div>
+      <p>${nLeft ? "Ancora qualcuna da sistemare: rifai solo quelle." : "Adesso sono tutte giuste. Bravissima!"}</p>`;
+  }
+  card.innerHTML = `
+    <div class="end">
+      ${top}
+      <table class="res">${RUN.map(e => `<tr><td>${esc(e.title)}</td><td>${fmt(scores[e.id] ?? 0)} / ${maxOf(e)}</td></tr>`).join("")}</table>
+      ${words.length ? `<p class="tip">Parole da ricopiare tre volte sul quaderno:</p><div class="copy">${words.map(w => `<span>${esc(w)}</span>`).join("")}</div>` : `<p class="tip">Nessuna parola sbagliata: ortografia perfetta!</p>`}
+      <div class="row">
+        ${nLeft ? `<button class="btn" id="redo" type="button">Rifai solo le sbagliate (${nLeft})</button>` : ""}
+        <button class="btn ${nLeft ? "ghost" : ""}" id="again" type="button">Rifai tutta la verifica</button>
+      </div>
+    </div>`;
+  const redo = document.getElementById("redo");
+  if (redo) redo.onclick = () => {
+    only = {};
+    left.forEach(e => { only[e.id] = new Set(misses[e.id]); });
+    RUN = left; mode = "redo"; restart();
+  };
+  document.getElementById("again").onclick = () => { only = {}; RUN = EX; mode = "full"; restart(); };
+}
+
+function restart() { step = 0; scores = {}; misses = {}; wrongWords = []; show(); window.scrollTo({ top: 0 }); }
+
+show();
+</script>
+
+<script src="../app.js"></script>
+<script src="../track.js"></script>
+<script>document.getElementById("allen-back").href = "../" + APP.carry();</script>
+</body>
+</html>

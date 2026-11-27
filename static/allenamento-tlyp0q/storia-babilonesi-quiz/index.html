@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" data-exercise="storia-babilonesi-quiz" data-subject="History">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Practice">
+<link rel="apple-touch-icon" href="../icon.png">
+</head>
+<body>
+<a id="allen-back" href="../" style="position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:50;font:600 15px/1 system-ui,sans-serif;background:#fff;color:#2f5fb3;border:2px solid #d3dbeb;border-radius:999px;padding:9px 14px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.12)">&larr; All exercises</a>
+<title>Le tre porte di Babilonia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Lexend:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: glazed blue and gold tiles like the Ishtar Gate; one question at a time, three rounds = three gates, progress as a strip of tiles. Engine from "Missione Reticolo" (rounds) and the Peter Pan quiz (Italian explanations with the page to read again). */
+:root {
+  --bg: #f5eedd;
+  --bg-line: #e7dcc2;
+  --card: #ffffff;
+  --ink: #1c2540;
+  --ink-soft: #586079;
+  --line: #dcd3bd;
+  --lapis: #1f4f9c;
+  --lapis-bg: #e2eaf7;
+  --gold: #c27c0e;
+  --gold-bg: #fbefd6;
+  --ok: #2f8a4a;
+  --ok-bg: #e0f2e5;
+  --miss: #c23b50;
+  --miss-bg: #fbe5e8;
+  --bun-fur: #ffffff; --bun-line: #22304d; --bun-pink: #f6b9c5; --bun-cheek: #f6a3b4; --bun-mouth: #d2453a;
+  --display: "Rubik", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Lexend", "Verdana", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Menlo", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111827; --bg-line: #1b2537; --card: #182238; --ink: #edf1fa; --ink-soft: #a3adc4; --line: #2a3650;
+    --lapis: #8ab4ff; --lapis-bg: #1d2d52; --gold: #f2b84b; --gold-bg: #3a2c12;
+    --ok: #72cf87; --ok-bg: #173826; --miss: #ff8a9a; --miss-bg: #3d1b23;
+    --bun-fur: #f4f6fc; --bun-line: #0b1222; --bun-pink: #f3aebd; --bun-cheek: #f08fa4; --bun-mouth: #e0574b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111827; --bg-line: #1b2537; --card: #182238; --ink: #edf1fa; --ink-soft: #a3adc4; --line: #2a3650;
+  --lapis: #8ab4ff; --lapis-bg: #1d2d52; --gold: #f2b84b; --gold-bg: #3a2c12;
+  --ok: #72cf87; --ok-bg: #173826; --miss: #ff8a9a; --miss-bg: #3d1b23;
+  --bun-fur: #f4f6fc; --bun-line: #0b1222; --bun-pink: #f3aebd; --bun-cheek: #f08fa4; --bun-mouth: #e0574b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--bg-line) 2px, transparent 2px),
+    linear-gradient(90deg, var(--bg-line) 2px, transparent 2px);
+  background-size: 64px 32px;
+  color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.5;
+  min-height: 100vh; margin: 0; padding-inline: 16px; padding-block: 20px 40px;
+}
+.wrap { max-width: 660px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.hero { display: flex; flex-direction: row; align-items: center; gap: 14px; }
+.hero > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.eyebrow { font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: .06em; color: var(--lapis); }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(32px, 8vw, 50px); line-height: 1; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h1 span { color: var(--gold); }
+.sub { color: var(--ink-soft); margin: 4px 0 0; font-size: 16px; max-width: 58ch; }
+
+.tiles { display: flex; flex-wrap: wrap; gap: 5px; }
+.tile { width: 15px; height: 15px; border-radius: 3px; background: var(--line); }
+.tile.ok { background: var(--ok); }
+.tile.no { background: var(--miss); }
+.tile.now { outline: 3px solid var(--gold); outline-offset: 1px; }
+.tile.gap { margin-left: 8px; }
+
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.round { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+.round b { font-family: var(--display); font-weight: 800; font-size: 20px; color: var(--lapis); }
+.round small { font-family: var(--mono); color: var(--ink-soft); font-size: 14px; font-variant-numeric: tabular-nums; }
+.q { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+
+.opts { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.opt {
+  font: inherit; font-size: 18px; text-align: left; cursor: pointer;
+  padding: 12px 14px; border-radius: 12px; border: 2px solid var(--line);
+  background: var(--card); color: var(--ink); display: flex; gap: 10px; align-items: center;
+}
+.opt .k { font-family: var(--mono); font-weight: 700; color: var(--gold); min-width: 1.2em; }
+.opt:hover:not(:disabled) { border-color: var(--lapis); background: var(--lapis-bg); }
+.opt:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.wrong { border-color: var(--miss); background: var(--miss-bg); }
+
+.btn { font: inherit; font-weight: 600; font-size: 17px; cursor: pointer; padding: 11px 18px; border-radius: 12px; border: 2px solid var(--lapis); background: var(--lapis); color: var(--card); }
+.btn.ghost { background: transparent; color: var(--lapis); }
+.next { display: flex; justify-content: flex-end; }
+
+.fb { border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 16px; }
+.fb.ok { background: var(--ok-bg); border: 2px solid var(--ok); }
+.fb.no { background: var(--miss-bg); border: 2px solid var(--miss); }
+.fb strong { font-size: 17px; }
+.fb .pg { font-size: 14px; color: var(--ink-soft); }
+
+.end { display: flex; flex-direction: column; gap: 12px; }
+.endtop { display: flex; gap: 16px; align-items: center; }
+.big { font-family: var(--display); font-weight: 800; font-size: 60px; line-height: 1; color: var(--lapis); font-variant-numeric: tabular-nums; }
+.miss { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
+.miss b { display: block; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.tip { margin: 0; color: var(--ink-soft); font-size: 15px; }
+.bunny { width: 88px; height: 88px; flex: none; }
+@media (max-width: 420px) { .bunny { width: 66px; height: 66px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hop { animation: hop .6s ease-out 2; transform-origin: 50% 100%; }
+  @keyframes hop { 0%, 100% { transform: none; } 35% { transform: translateY(-10px) scaleY(1.04); } 60% { transform: translateY(0) scaleY(.96); } }
+  .card { animation: rise .25s ease-out; }
+  @keyframes rise { from { transform: translateY(6px); } to { transform: none; } }
+}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <span id="hb"></span>
+    <div>
+      <div class="eyebrow">STORIA &middot; QUARTA &middot; I BABILONESI</div>
+      <h1>Le tre porte di <span>Babilonia</span></h1>
+      <p class="sub">Ciao! Passa le tre porte: chi erano e dove; economia e societ&agrave;; religione, cultura e fine. Una domanda alla volta.</p>
+    </div>
+  </header>
+  <div class="tiles" id="tiles" aria-label="Avanzamento"></div>
+  <main class="card" id="card" aria-live="polite"></main>
+</div>
+
+<script>
+const ROUNDS = {
+  dove: "Porta 1: chi erano e dove",
+  eco:  "Porta 2: economia e societ\u00e0",
+  rel:  "Porta 3: religione, cultura e fine"
+};
+// p = page of the booklet to read again
+const QS = [
+  { r: "dove", q: "Che cosa vuol dire \"Mesopotamia\"?", o: ["Porta del dio", "Terra tra due fiumi", "Terra dei re"], a: "Terra tra due fiumi",
+    why: "Mesopotamia vuol dire \"terra tra due fiumi\". Si scrive con la o: Meso-po-tamia.", p: 6 },
+  { r: "dove", q: "Tra quali fiumi vivevano i Babilonesi?", o: ["Tigri ed Eufrate", "Nilo e Giordano", "Tigri e Nilo"], a: "Tigri ed Eufrate",
+    why: "Vivevano tra il Tigri e l'Eufrate, come i Sumeri prima di loro. Babilonia sorgeva sulle rive dell'Eufrate.", p: 2 },
+  { r: "dove", q: "In quale paese si trova oggi la Mesopotamia?", o: ["Egitto", "Grecia", "Iraq"], a: "Iraq",
+    why: "Oggi la Mesopotamia corrisponde in gran parte all'Iraq, un paese del Medio Oriente.", p: 6 },
+  { r: "dove", q: "Come si chiamava il popolo nomade che occup\u00f2 Babilum intorno al 2000 a.C.?", o: ["Accadi", "Amorrei", "Assiri"], a: "Amorrei",
+    why: "Gli Amorrei scesero dalle zone desertiche vicino al Mediterraneo. Gli Accadi erano arrivati prima, intorno al 2300 a.C.", p: 1 },
+  { r: "dove", q: "Che cosa significava \"Babilum\"?", o: ["Porta del dio", "Terra tra due fiumi", "Citt\u00e0 del re"], a: "Porta del dio",
+    why: "Babilum, in babilonese, significava \"Porta del dio\". Da questo villaggio nacque la grande Babilonia.", p: 1 },
+  { r: "dove", q: "\"I Babilonesi avevano radici nomadi.\" Che cosa vuol dire?", o: ["Che si spostarono sempre, anche dopo", "Che prima si spostavano, poi si stabilirono in Mesopotamia", "Che vivevano su grandi navi"], a: "Che prima si spostavano, poi si stabilirono in Mesopotamia",
+    why: "Erano stati nomadi: si spostavano in cerca di cibo e pascoli. Poi si stabilirono in Mesopotamia e impararono molto dai Sumeri.", p: 1 },
+  { r: "dove", q: "Chi un\u00ec tutta la Mesopotamia e fece di Babilonia la capitale, intorno al 1800 a.C.?", o: ["Nabucodonosor II", "Ciro il Grande", "Hammurabi"], a: "Hammurabi",
+    why: "Hammurabi fu re dal 1792 al 1750 a.C. Si scrive con due m: Ha-mm-urabi.", p: 3 },
+  { r: "dove", q: "Quando regn\u00f2 Nabucodonosor II?", o: ["Dal 1792 al 1750 a.C.", "Dal 604 al 562 a.C.", "Nel 539 a.C."], a: "Dal 604 al 562 a.C.",
+    why: "Nabucodonosor II regn\u00f2 dal 604 al 562 a.C., intorno al 600 a.C.: il periodo neo-babilonese. Si scrive con una sola c.", p: 4 },
+  { r: "dove", q: "Che cos'\u00e8 il limo?", o: ["Un canale per l'acqua", "Un fango scuro e fertilissimo portato dalle piene", "Il dio dei fiumi"], a: "Un fango scuro e fertilissimo portato dalle piene",
+    why: "Ogni anno i fiumi si gonfiavano per lo scioglimento delle nevi e lasciavano sui campi il limo, che rendeva la terra molto produttiva.", p: 5 },
+  { r: "dove", q: "In che cosa l'ambiente dei Babilonesi era simile a quello dei Sumeri?", o: ["Montagne alte e grandi foreste", "Clima freddo e tanta pioggia", "Pianura piatta tra Tigri ed Eufrate, clima caldo e secco"], a: "Pianura piatta tra Tigri ed Eufrate, clima caldo e secco",
+    why: "Come i Sumeri: grande pianura piatta, clima caldo e secco, piene che portano il limo e siccit\u00e0 d'estate.", p: 5 },
+
+  { r: "eco", q: "Su che cosa era basata soprattutto l'economia dei Babilonesi?", o: ["Sull'agricoltura", "Sulla pesca", "Sulle miniere d'oro"], a: "Sull'agricoltura",
+    why: "Soprattutto agricoltura, grazie ai canali di irrigazione. Poi allevamento, artigianato e commercio.", p: 7 },
+  { r: "eco", q: "Quali erano gli alimenti base?", o: ["Riso e mais", "Orzo e grano", "Patate e pomodori"], a: "Orzo e grano",
+    why: "Orzo e grano, insieme a datteri, sesamo, cipolle, aglio e legumi.", p: 7 },
+  { r: "eco", q: "Che cosa davano le pecore e le capre?", o: ["Lana, carne e latte", "Trasporti per le carovane", "Tiravano l'aratro"], a: "Lana, carne e latte",
+    why: "Pecore e capre: lana, carne e latte. I buoi tiravano l'aratro. Asini e cammelli: trasporti e carovane. Attenta: si scrive pecore, non pere!", p: 7 },
+  { r: "eco", q: "Che cosa davano i mercanti babilonesi, nei loro commerci?", o: ["Legno pregiato e pietre preziose", "Grano, tessuti e datteri", "Soltanto oro"], a: "Grano, tessuti e datteri",
+    why: "Davano grano, tessuti e datteri. In cambio ricevevano legno pregiato, metalli e pietre preziose dall'Iran e dall'Anatolia. Commerci si scrive con due m.", p: 7 },
+  { r: "eco", q: "Chi stava in cima alla piramide sociale?", o: ["Il re", "I sacerdoti", "I commercianti"], a: "Il re",
+    why: "In cima c'era il re: aveva tutto il potere e si pensava che fosse scelto dagli dei.", p: 9 },
+  { r: "eco", q: "Chi stava al terzo gradino della piramide?", o: ["Sacerdoti e nobili", "Artigiani e contadini", "Scribi, funzionari e commercianti"], a: "Scribi, funzionari e commercianti",
+    why: "I gradini sono cinque: re; sacerdoti e nobili; scribi, funzionari e commercianti; artigiani e contadini; schiavi. Il terzo non va saltato!", p: 9 },
+  { r: "eco", q: "Chi stava in fondo alla piramide?", o: ["I contadini", "Gli schiavi", "Gli artigiani"], a: "Gli schiavi",
+    why: "In fondo gli schiavi: non avevano diritti. Spesso erano prigionieri di guerra o persone che non riuscivano a pagare i debiti.", p: 8 },
+  { r: "eco", q: "Quante leggi c'erano nel Codice di Hammurabi?", o: ["12", "282, quasi 300", "1.000"], a: "282, quasi 300",
+    why: "282 leggi: il libretto dice anche \"quasi 300\". Erano scritte su una stele di pietra nera alta pi\u00f9 di 2 metri.", p: 3 },
+  { r: "eco", q: "Che cosa vuol dire \"occhio per occhio, dente per dente\"?", o: ["Che chi sbaglia non viene punito", "Che la punizione \u00e8 grande come il danno causato", "Che bisogna lavarsi i denti"], a: "Che la punizione \u00e8 grande come il danno causato",
+    why: "\u00c8 una punizione proporzionata al danno: \"Se un uomo ha distrutto l'occhio di un altro uomo, sar\u00e0 distrutto il suo occhio.\"", p: 8 },
+  { r: "eco", q: "Dove si trova oggi la stele del Codice di Hammurabi?", o: ["A Babilonia, in Iraq", "Al Museo del Louvre, a Parigi", "Al Colosseo, a Roma"], a: "Al Museo del Louvre, a Parigi",
+    why: "La stele originale oggi \u00e8 al Museo del Louvre, a Parigi.", p: 8 },
+
+  { r: "rel", q: "I Babilonesi erano...", o: ["politeisti: credevano in molti dei", "monoteisti: credevano in un solo dio", "senza dei"], a: "politeisti: credevano in molti dei",
+    why: "Erano politeisti, come i Sumeri, e presero molti dei proprio dai Sumeri.", p: 10 },
+  { r: "rel", q: "Chi era Marduk?", o: ["Un re di Babilonia", "Il dio della luna", "Il dio principale di Babilonia, signore della citt\u00e0 e della tempesta"], a: "Il dio principale di Babilonia, signore della citt\u00e0 e della tempesta",
+    why: "Marduk era il dio pi\u00f9 importante di Babilonia. Il dio della luna era Sin.", p: 10 },
+  { r: "rel", q: "Che cosa racconta l'Enuma Elish?", o: ["Che Marduk sconfisse la dea del caos e cre\u00f2 il cielo e la terra", "Le leggi di Hammurabi", "Il viaggio di Ciro il Grande"], a: "Che Marduk sconfisse la dea del caos e cre\u00f2 il cielo e la terra",
+    why: "\u00c8 un antico racconto babilonese. Per questo Marduk era venerato come il pi\u00f9 potente di tutti gli dei.", p: 10 },
+  { r: "rel", q: "Che cos'era l'Etemenanki?", o: ["Un giardino a terrazze", "Un enorme ziggurat a gradoni dedicato a Marduk", "Il palazzo di Hammurabi"], a: "Un enorme ziggurat a gradoni dedicato a Marduk",
+    why: "Era al centro di Babilonia ed era alto forse 90 metri.", p: 10 },
+  { r: "rel", q: "La scrittura e la ruota...", o: ["le inventarono i Babilonesi", "le inventarono i Sumeri: i Babilonesi le impararono da loro", "le port\u00f2 Ciro il Grande"], a: "le inventarono i Sumeri: i Babilonesi le impararono da loro",
+    why: "I Babilonesi non inventarono tutto da soli: raccolsero il sapere dei Sumeri e lo arricchirono con scoperte nuove.", p: 10 },
+  { r: "rel", q: "Che cosa inventarono i sacerdoti babilonesi guardando il cielo?", o: ["Il telescopio", "La bussola", "Lo zodiaco, con il cielo diviso in dodici parti"], a: "Lo zodiaco, con il cielo diviso in dodici parti",
+    why: "Osservavano il cielo ogni notte, inventarono lo zodiaco e furono tra i primi a prevedere le eclissi.", p: 10 },
+  { r: "rel", q: "Il sistema sessagesimale conta a gruppi di...", o: ["10", "60", "100"], a: "60",
+    why: "Sessagesimale = a base 60. I Babilonesi lo presero dai Sumeri e lo migliorarono per fare calcoli molto complessi.", p: 11 },
+  { r: "rel", q: "Perch\u00e9, secondo la leggenda, furono costruiti i Giardini Pensili?", o: ["Per far giocare i bambini", "Per la sposa del re, che aveva nostalgia delle verdi montagne della sua terra", "Per coltivare l'orzo"], a: "Per la sposa del re, che aveva nostalgia delle verdi montagne della sua terra",
+    why: "Li fece costruire Nabucodonosor II. Sono una delle Sette Meraviglie del mondo antico, ma non se ne sono trovate tracce sicure.", p: 11 },
+  { r: "rel", q: "Chi conquist\u00f2 Babilonia nel 539 a.C.?", o: ["Ciro il Grande, re persiano", "Gli Assiri", "Hammurabi"], a: "Ciro il Grande, re persiano",
+    why: "Ciro il Grande conquist\u00f2 Babilonia quasi senza combattere.", p: 13 },
+  { r: "rel", q: "Che cosa cambi\u00f2 dopo il 539 a.C.?", o: ["Babilonia non fu pi\u00f9 capitale di un impero indipendente", "Babilonia fu dimenticata subito da tutti", "Babilonia divent\u00f2 capitale di tutto il mondo"], a: "Babilonia non fu pi\u00f9 capitale di un impero indipendente",
+    why: "La citt\u00e0 perse il suo impero, ma la lingua e la cultura babilonese vissero ancora a lungo.", p: 13 }
+];
+
+let order = QS.map((_, i) => i);
+let pos = 0;
+let results = {};
+const card = document.getElementById("card");
+const tilesEl = document.getElementById("tiles");
+
+// options in a new order every time, so the right one is not always in the same place
+function mix(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+// the rabbit of the review sheets; colours come from the theme tokens
+function bunny(cls) {
+  const f = "fill:var(--bun-fur);stroke:var(--bun-line);stroke-width:3";
+  return `<svg class="bunny ${cls || ""}" viewBox="0 0 100 100" aria-hidden="true">
+    <ellipse cx="36" cy="22" rx="8" ry="21" style="${f}" transform="rotate(-12 36 22)"/>
+    <ellipse cx="36" cy="24" rx="3.5" ry="14" style="fill:var(--bun-pink)" transform="rotate(-12 36 24)"/>
+    <ellipse cx="62" cy="22" rx="8" ry="21" style="${f}" transform="rotate(12 62 22)"/>
+    <ellipse cx="62" cy="24" rx="3.5" ry="14" style="fill:var(--bun-pink)" transform="rotate(12 62 24)"/>
+    <ellipse cx="50" cy="82" rx="27" ry="16" style="${f}"/>
+    <circle cx="50" cy="57" r="22" style="${f}"/>
+    <circle cx="42" cy="53" r="3.6" style="fill:var(--bun-line)"/>
+    <circle cx="58" cy="53" r="3.6" style="fill:var(--bun-line)"/>
+    <circle cx="43.3" cy="51.7" r="1.2" style="fill:#fff"/>
+    <circle cx="59.3" cy="51.7" r="1.2" style="fill:#fff"/>
+    <ellipse cx="34" cy="62" rx="5" ry="3.5" style="fill:var(--bun-cheek)"/>
+    <ellipse cx="66" cy="62" rx="5" ry="3.5" style="fill:var(--bun-cheek)"/>
+    <path d="M47.5 59 L52.5 59 L50 62 Z" style="fill:var(--bun-mouth)"/>
+    <path d="M40 64 Q50 77 60 64 Z" style="fill:var(--bun-mouth);stroke:var(--bun-line);stroke-width:2;stroke-linejoin:round"/>
+    <path d="M45 70 Q50 67.5 55 70 Q50 74 45 70 Z" style="fill:var(--bun-pink)"/>
+  </svg>`;
+}
+document.getElementById("hb").innerHTML = bunny("");
+
+function drawTiles() {
+  tilesEl.innerHTML = order.map((qi, i) => {
+    const st = results[qi] === true ? "ok" : results[qi] === false ? "no" : "";
+    const gap = i > 0 && QS[order[i - 1]].r !== QS[qi].r ? "gap" : "";
+    return `<span class="tile ${st} ${gap} ${i === pos ? "now" : ""}"></span>`;
+  }).join("");
+}
+
+function show() {
+  drawTiles();
+  if (pos >= order.length) return finish();
+  const qi = order[pos], Q = QS[qi];
+  card.innerHTML = `
+    <div class="round"><b>${esc(ROUNDS[Q.r])}</b><small>${pos + 1} / ${order.length}</small></div>
+    <p class="q">${esc(Q.q)}</p>
+    <div class="opts">${mix(Q.o).map((o, i) => `<button class="opt" type="button" data-v="${esc(o)}"><span class="k">${"ABC"[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+    <div id="fb"></div>
+    <div class="next"><button class="btn" id="nx" type="button" hidden>Avanti</button></div>`;
+  card.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => answer(b.dataset.v, b)));
+  document.getElementById("nx").addEventListener("click", () => { pos++; show(); window.scrollTo({ top: 0 }); });
+}
+
+function answer(v, btn) {
+  const qi = order[pos], Q = QS[qi];
+  const ok = v === Q.a;
+  results[qi] = ok;
+  card.querySelectorAll(".opt").forEach(b => { b.disabled = true; if (b.dataset.v === Q.a) b.classList.add("right"); });
+  if (!ok) btn.classList.add("wrong");
+  document.getElementById("fb").innerHTML = ok
+    ? `<div class="fb ok"><strong>Giusto!</strong><span>${esc(Q.why)}</span><span class="pg">Libretto pagina ${Q.p}</span></div>`
+    : `<div class="fb no"><strong>La risposta giusta \u00e8: ${esc(Q.a)}</strong><span>${esc(Q.why)}</span><span class="pg">Rileggi: libretto pagina ${Q.p}</span></div>`;
+  const nx = document.getElementById("nx");
+  nx.hidden = false;
+  nx.textContent = pos === order.length - 1 ? "Vedi il risultato" : "Avanti";
+  nx.focus();
+  drawTiles();
+}
+
+function finish() {
+  const good = order.filter(qi => results[qi] === true).length;
+  const missed = order.filter(qi => results[qi] === false);
+  let best = null;
+  try {
+    const prev = Number(localStorage.getItem("bab-quiz-best") || 0);
+    if (order.length === QS.length && good > prev) localStorage.setItem("bab-quiz-best", String(good));
+    best = Math.max(prev, order.length === QS.length ? good : 0) || null;
+  } catch (e) { best = null; }
+  const msg = good === order.length ? "Tutte giuste! Hai passato le tre porte di Babilonia."
+    : good >= order.length * 0.8 ? "Molto bene! Ripassa solo queste e sei pronta."
+    : "Bel viaggio! Rileggi le pagine qui sotto e riprova.";
+  card.innerHTML = `
+    <div class="round"><b>Sei arrivata a Babilonia</b><small>${order.length} domande</small></div>
+    <div class="end">
+      <div class="endtop">${bunny(good === order.length ? "hop" : "")}<div class="big">${good} / ${order.length}</div></div>
+      <p>${msg}</p>
+      ${best ? `<p class="tip">Il tuo record su tutto il gioco: ${best} su ${QS.length}</p>` : ""}
+      ${missed.length ? `<ul class="miss">${missed.map(qi => { const Q = QS[qi]; return `<li><b>${esc(Q.q)}</b>Risposta: ${esc(Q.a)} (libretto pagina ${Q.p})</li>`; }).join("")}</ul>` : ""}
+      <div class="row">
+        ${missed.length ? `<button class="btn" id="again-miss" type="button">Rifai le sbagliate</button>` : ""}
+        <button class="btn ghost" id="again-all" type="button">Ricomincia da capo</button>
+      </div>
+    </div>`;
+  const am = document.getElementById("again-miss");
+  if (am) am.addEventListener("click", () => { order = missed.slice(); missed.forEach(qi => delete results[qi]); pos = 0; show(); window.scrollTo({ top: 0 }); });
+  document.getElementById("again-all").addEventListener("click", () => { order = QS.map((_, i) => i); results = {}; pos = 0; show(); window.scrollTo({ top: 0 }); });
+}
+
+show();
+</script>
+
+<script src="../app.js"></script>
+<script src="../track.js"></script>
+<script>document.getElementById("allen-back").href = "../" + APP.carry();</script>
+</body>
+</html>
