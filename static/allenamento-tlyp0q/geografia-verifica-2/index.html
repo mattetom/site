@@ -200,12 +200,12 @@ const EX = [
   { id: "e5", type: "pick", title: "5. One farm, three sectors", max: 3,
     how: "Anna lives on a farm. Choose the sector of each thing she does.",
     items: [
-      { q: "Anna raises sheep.", opts: S3, a: "primary",
-        why: "Raising animals is livestock: primary sector." },
-      { q: "Anna uses the wool to make blankets.", opts: S3, a: "secondary",
+      { q: "Anna uses the wool of her sheep to make blankets.", opts: S3, a: "secondary",
         why: "Making = secondary. She transforms wool (a raw material) into blankets (a finished good)." },
       { q: "Anna sells the blankets to visitors.", opts: S3, a: "tertiary",
-        why: "Selling = tertiary. Trade is a service." }
+        why: "Selling = tertiary. Trade is a service." },
+      { q: "Anna raises sheep.", opts: S3, a: "primary",
+        why: "Raising animals is livestock: primary sector." }
     ] },
   { id: "e6", type: "pick", title: "6. True or False", max: 3,
     how: "Choose T if it is true, F if it is false.",
@@ -252,6 +252,16 @@ function blanksOf(E) { return E.sents.flat().filter(p => typeof p !== "string");
 function shownWord(E, B) {
   return (E.bank || []).find(w => w.toLowerCase() === B.a[0]) || (B.pre && B.pre === B.pre.toUpperCase() ? B.a[0][0].toUpperCase() + B.a[0].slice(1) : B.a[0]);
 }
+// word bank never in the order of the answers: shuffle at every screen, at most one word in its answer slot
+function mixBank(E) {
+  const ans = blanksOf(E).map(B => B.a[0]);
+  const fixed = b => b.filter((w, i) => w.toLowerCase() === ans[i]).length;
+  let b = [...E.bank];
+  for (let t = 0; t < 200 && (t === 0 || fixed(b) > 1); t++) {
+    for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+  }
+  return b;
+}
 function redoing(E, i) { return mode !== "redo" || only[E.id].has(i); }
 function maxOf(E) { return mode === "redo" ? only[E.id].size : E.max; }
 function runMax() { return RUN.reduce((a, e) => a + maxOf(e), 0); }
@@ -269,7 +279,7 @@ function show() {
   if (E.type === "cloze") {
     const blanks = blanksOf(E);
     const given = blanks.filter((B, i) => !redoing(E, i)).map(B => B.a[0]);
-    if (E.bank) body += `<div class="bank" id="bank">${E.bank.map(w => `<span class="chip ${given.includes(w.toLowerCase()) ? "used" : ""}" data-w="${esc(w.toLowerCase())}">${esc(w)}</span>`).join("")}</div>`;
+    if (E.bank) body += `<div class="bank" id="bank">${mixBank(E).map(w => `<span class="chip ${given.includes(w.toLowerCase()) ? "used" : ""}" data-w="${esc(w.toLowerCase())}">${esc(w)}</span>`).join("")}</div>`;
     let k = 0;
     body += E.sents.map(s => {
       let open = false;
