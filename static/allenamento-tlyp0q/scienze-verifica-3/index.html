@@ -240,12 +240,12 @@ const EX = [
     how: "Read the characteristics. Write H, S or T.",
     legend: [["H", "herbaceous plant"], ["S", "shrub"], ["T", "tree"]],
     items: [
-      { q: "Basil: not much wood, a soft green stem. It grows fast.", opts: ["H", "S", "T"], a: "H",
-        why: "H: a soft green stem and not much wood are the characteristics of herbaceous plants." },
       { q: "Rosemary: less than 3 metres tall, many stems branching near the ground.", opts: ["H", "S", "T"], a: "S",
         why: "S: less than 3 metres and many stems near the ground. It is a shrub (a bush)." },
       { q: "Oak: one very thick stem and thick roots. It produces fruit.", opts: ["H", "S", "T"], a: "T",
-        why: "T: a very thick stem (the trunk) and thick roots: it is a tree." }
+        why: "T: a very thick stem (the trunk) and thick roots: it is a tree." },
+      { q: "Basil: not much wood, a soft green stem. It grows fast.", opts: ["H", "S", "T"], a: "H",
+        why: "H: a soft green stem and not much wood are the characteristics of herbaceous plants." }
     ] },
   { id: "e5", title: "5. Plant or fungus?", max: 4,
     how: "Look at each one. Write P for plant or F for fungus.",
@@ -340,6 +340,16 @@ function total() { return Object.values(scores).reduce((a, b) => a + b, 0); }
 function isBlank(p) { return p && typeof p === "object" && !Array.isArray(p) && !p.was; }
 function blanksOf(E) { return (E.sents || []).flat(Infinity).filter(isBlank); }
 function shownWord(E, B) { return (E.bank || []).find(w => w.toLowerCase() === B.a[0]) || B.a[0]; }
+// word bank never in the order of the answers: shuffle at every screen, at most one word in its answer slot
+function mixBank(E) {
+  const ans = blanksOf(E).map(B => B.a[0]);
+  const fixed = b => b.filter((w, i) => w.toLowerCase() === ans[i]).length;
+  let b = [...E.bank];
+  for (let t = 0; t < 200 && (t === 0 || fixed(b) > 1); t++) {
+    for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+  }
+  return b;
+}
 function redoing(E, key) { return mode !== "redo" || only[E.id].has(key); }
 function maxOf(E) { return mode === "redo" ? only[E.id].size : E.max; }
 function runMax() { return RUN.reduce((a, e) => a + maxOf(e), 0); }
@@ -382,7 +392,7 @@ function show() {
     // in a redo, a row/sentence is shown only if it still has something to write
     const opens = s => mode !== "redo" || s.flat(Infinity).some(p => isBlank(p) && redoing(E, "b" + blanks.indexOf(p)));
     if (E.fixHow && E.sents.some(opens)) body += `<p class="how sec">${esc(E.fixHow)}</p>`;
-    if (E.bank) body += `<div class="bank" id="bank"><span class="lbl">WORD BANK</span>${E.bank.map(w => `<span class="chip ${given.includes(w.toLowerCase()) ? "used" : ""}" data-w="${esc(w.toLowerCase())}">${esc(w)}</span>`).join("")}</div>`;
+    if (E.bank) body += `<div class="bank" id="bank"><span class="lbl">WORD BANK</span>${mixBank(E).map(w => `<span class="chip ${given.includes(w.toLowerCase()) ? "used" : ""}" data-w="${esc(w.toLowerCase())}">${esc(w)}</span>`).join("")}</div>`;
     if (E.table) {
       const rows = E.sents.map(r => {
         const show = opens(r);
