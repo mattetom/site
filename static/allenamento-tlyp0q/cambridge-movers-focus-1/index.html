@@ -132,7 +132,7 @@ let scores = {}, misses = {}, wrongWords = [], items = [];
 let startedAt = new Date().toISOString();
 const card = document.getElementById("card");
 document.getElementById("hb").innerHTML = bunny("");
-document.getElementById("back").href = "../" + APP.carry();
+document.getElementById("back").href = APP.back();
 if (APP.name()) document.getElementById("hello").textContent = `Hi ${APP.name()}! Five short parts on the things that are easy to get wrong. About 10 minutes!`;
 
 const STREET = `<div class="street" role="img" aria-label="A street in town: a woman carries shopping bags out of a shop, a bus at the bus stop, the sun, a girl rides a scooter, a cat sits on a car, a boy holds a balloon">

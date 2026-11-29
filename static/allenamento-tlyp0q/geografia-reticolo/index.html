@@ -118,6 +118,6 @@ and south</strong>. Meridians <strong>run from north to south</strong>, but they
 4. The Southern Hemisphere. 5. From the Prime Meridian (Greenwich), to the east or to the west.</p></details></article>
 </div>
 <script src="../app.js"></script>
-<script>document.getElementById("back").href = "../" + APP.carry();</script>
+<script>document.getElementById("back").href = APP.back ? APP.back() : "../" + APP.carry();</script>
 </body>
 </html>

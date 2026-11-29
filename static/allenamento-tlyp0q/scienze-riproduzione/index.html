@@ -93,6 +93,6 @@ egg, but the baby comes out almost alive.</p>
 sharks, some snakes, some rays). 5. True.</p></details></article>
 </div>
 <script src="../app.js"></script>
-<script>document.getElementById("back").href = "../" + APP.carry();</script>
+<script>document.getElementById("back").href = APP.back ? APP.back() : "../" + APP.carry();</script>
 </body>
 </html>

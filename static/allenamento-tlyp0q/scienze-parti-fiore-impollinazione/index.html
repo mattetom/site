@@ -130,6 +130,6 @@ butterfly, that carries pollen from flower to flower. 5. Because it is pollinate
 it does not need to attract insects.</p></details></article>
 </div>
 <script src="../app.js"></script>
-<script>document.getElementById("back").href = "../" + APP.carry();</script>
+<script>document.getElementById("back").href = APP.back ? APP.back() : "../" + APP.carry();</script>
 </body>
 </html>

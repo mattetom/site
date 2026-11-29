@@ -115,6 +115,6 @@ their borders, and some use <strong>daylight saving time</strong> for part of th
 4. 7:00 in the morning, 7 am (12 - 5). 5. In 1884.</p></details></article>
 </div>
 <script src="../app.js"></script>
-<script>document.getElementById("back").href = "../" + APP.carry();</script>
+<script>document.getElementById("back").href = APP.back ? APP.back() : "../" + APP.carry();</script>
 </body>
 </html>

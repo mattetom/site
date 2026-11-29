@@ -131,6 +131,6 @@ give the nutrients back to the soil. 4. Towards the one that gets the energy, th
 5. The fox.</p></details></article>
 </div>
 <script src="../app.js"></script>
-<script>document.getElementById("back").href = "../" + APP.carry();</script>
+<script>document.getElementById("back").href = APP.back ? APP.back() : "../" + APP.carry();</script>
 </body>
 </html>

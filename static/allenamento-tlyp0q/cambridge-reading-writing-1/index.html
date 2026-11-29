@@ -146,7 +146,7 @@ let scores = {}, misses = {}, wrongWords = [], items = [];
 let startedAt = new Date().toISOString();
 const card = document.getElementById("card");
 document.getElementById("hb").innerHTML = bunny("");
-document.getElementById("back").href = "../" + APP.carry();
+document.getElementById("back").href = APP.back();
 if (APP.name()) document.getElementById("hello").textContent = `Hi ${APP.name()}! Six parts like the real test. Read carefully and check your spelling!`;
 
 const PARK = `<div class="park" role="img" aria-label="A park: a girl reads under a tree, three ducks in the water, a boy rides a bike, an old man walks a dog, the sun, a boy eats an ice cream">

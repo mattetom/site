@@ -136,6 +136,6 @@ details.answers summary { cursor: pointer; font-weight: 700; color: var(--ok); f
 </ol><details class="answers"><summary>Show the answers (Mostra le risposte)</summary><p><strong>Risposte:</strong> 1. Il Tigri e l'Eufrate. 2. Nel 539 a.C., con Ciro il Grande, re persiano. 3. La pianura piatta tra Tigri ed Eufrate, il clima caldo e secco, le piene che portano il limo (e i canali di irrigazione). 4. I Sumeri vivevano in città-stato separate; Hammurabi unì tutte le città in un unico impero, con un unico codice di leggi.</p></details></article>
 </div>
 <script src="../app.js"></script>
-<script>document.getElementById("back").href = "../" + APP.carry();</script>
+<script>document.getElementById("back").href = APP.back ? APP.back() : "../" + APP.carry();</script>
 </body>
 </html>

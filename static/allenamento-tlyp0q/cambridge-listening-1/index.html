@@ -121,7 +121,7 @@ const card = document.getElementById("card");
 const au = document.getElementById("au");
 
 document.getElementById("hb").innerHTML = bunny("");
-document.getElementById("back").href = "../" + APP.carry();
+document.getElementById("back").href = APP.back();
 if (APP.name()) document.getElementById("hello").textContent = `Hi ${APP.name()}! Five parts, 25 points, like the real test. You can listen to each part two times.`;
 
 fetch(BASE + "script.json").then(r => r.json()).then(j => { S = j; RUN = S.parts; show(); APP.status(); })

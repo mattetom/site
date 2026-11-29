@@ -174,6 +174,6 @@ td:first-child { font-weight: 700; white-space: nowrap; }
 
 <script src="../app.js"></script>
 <script src="../track.js"></script>
-<script>document.getElementById("allen-back").href = "../" + APP.carry();</script>
+<script>document.getElementById("allen-back").href = APP.back ? APP.back() : "../" + APP.carry();</script>
 </body>
 </html>

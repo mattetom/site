@@ -124,5 +124,11 @@
   addEventListener("online", flush);
   addEventListener("load", flush);
 
-  window.APP = { esc, clean, grade, fmt, bunny, send, flush, status, key, name, carry, bests };
+  // link back to the list, opened on the subject of this exercise (the folder name is the exercise id)
+  function back() {
+    const id = location.pathname.split("/").filter(Boolean).pop() || "";
+    const p = new URLSearchParams(carry().slice(1)); if (id) p.set("from", id);
+    return "../#" + p.toString();
+  }
+  window.APP = { esc, clean, grade, fmt, bunny, send, flush, status, key, name, carry, bests, back };
 })();

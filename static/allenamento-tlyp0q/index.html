@@ -35,6 +35,19 @@ details.topic > summary::before { content: "\25B8"; transition: transform .15s; 
 details.topic[open] > summary::before { transform: rotate(90deg); }
 details.topic > summary small { font-family: var(--body); font-weight: 400; font-size: 14px; color: var(--ink-soft); }
 details.topic .cards { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.subjects { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.subj { display: flex; gap: 14px; align-items: center; text-decoration: none; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 16px; }
+.subj:active { transform: scale(.99); }
+.subj .ico { font-size: 46px; flex: none; width: 60px; text-align: center; }
+.subj div { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.subj b { font-family: var(--display); font-weight: 800; font-size: 24px; color: var(--blue); }
+.subj .meta { font-size: 14px; color: var(--ink-soft); }
+.subj .latest { font-size: 15px; }
+.testtag { align-self: flex-start; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .03em; padding: 3px 9px; border-radius: 999px; background: var(--red-bg); color: var(--red); }
+details.topic > summary .testtag { font-size: 11px; }
+.subhead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 6px; }
+.subhead h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 28px; }
+.home { font: 600 15px/1 var(--body); background: var(--card); color: var(--blue); border: 2px solid var(--line); border-radius: 999px; padding: 9px 14px; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -44,7 +57,7 @@ details.topic .cards { display: flex; flex-direction: column; gap: 10px; margin-
     <div>
       <div class="eyebrow">MY PRACTICE</div>
       <h1 id="title">Let's <span>practise!</span></h1>
-      <p class="sub">Choose an exercise. Your results are saved, so we can see what to practise more.</p>
+      <p class="sub" id="sub">Choose a subject. Your results are saved, so we can see what to practise more.</p>
     </div>
   </header>
   <div class="list" id="list"><p class="note">Loading...</p></div>
@@ -71,39 +84,72 @@ function card(e, best) {
   return `<a class="ex" href="${e.id}/${APP.carry()}"><span class="ico">${e.ico || "📘"}</span><div><span class="kind ${e.kind}">${KIND[e.kind] || esc(e.kind)}</span><b>${esc(e.title)}</b>${res}</div></a>`;
 }
 
-fetch("catalog.json").then(r => r.json()).then(items => {
+const ICONS = { English: "📕", Cambridge: "🎓", Science: "🌱", Geography: "🌍", History: "🏛️", Maths: "➗", Italiano: "📗" };
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+// the subject page is in the hash next to the key (#k=..&n=..&s=science), so the back button works
+function hashParams() { return new URLSearchParams(location.hash.slice(1)); }
+function linkTo(subject) {
+  const p = new URLSearchParams(APP.carry().slice(1));
+  if (subject) p.set("s", slug(subject));
+  const h = p.toString(); return h ? "#" + h : "#";
+}
+// one block per topic: date = latest topicDate of its cards; inside, the cards keep the catalog order
+function topicsOf(items) {
+  return [...new Set(items.map(e => e.topic || "Other"))].map(t => {
+    const cards = items.filter(e => (e.topic || "Other") === t);
+    const tests = cards.filter(e => e.test && e.test >= TODAY).map(e => e.test).sort();
+    return { t, date: cards.reduce((m, e) => (e.topicDate || "") > m ? e.topicDate : m, ""), cards, test: tests[0] || null,
+             testLabel: (cards.find(e => e.test === tests[0]) || {}).testLabel };
+  }).sort((a, b) => b.date.localeCompare(a.date));
+}
+const TODAY = localToday();
+let ITEMS = [];
+
+function render() {
   const best = APP.bests();
-  const today = localToday();
-  // material for a school test stays on top until the day of the test
-  const next = items.filter(e => e.test && e.test >= today).sort((a, b) => a.test.localeCompare(b.test));
-  let html = "";
-  if (next.length) {
-    html += `<h2 class="group next">Next tests</h2>`;
-    let last = null;
-    next.forEach(e => {
-      const k = e.test + (e.testLabel || "");
-      if (k !== last) html += `<p class="testhead">${esc(e.testLabel || "Test")}: ${dayLabel(e.test)}</p>`;
-      last = k;
-      html += card(e, best);
-    });
+  const list = document.getElementById("list");
+  const order = [...SUBJECTS, ...[...new Set(ITEMS.map(e => e.subject))].filter(s => !SUBJECTS.includes(s))]
+    .filter(s => ITEMS.some(e => e.subject === s));
+  const want = hashParams().get("s");
+  const subject = order.find(s => slug(s) === want);
+  if (!subject) {
+    // first step: the subjects
+    document.getElementById("sub").textContent = "Choose a subject. Your results are saved, so we can see what to practise more.";
+    list.innerHTML = `<div class="subjects">${order.map(s => {
+      const topics = topicsOf(ITEMS.filter(e => e.subject === s));
+      const n = ITEMS.filter(e => e.subject === s).length;
+      const next = topics.filter(g => g.test).sort((a, b) => a.test.localeCompare(b.test))[0];
+      return `<a class="subj" href="${linkTo(s)}"><span class="ico">${ICONS[s] || "📘"}</span><div>
+        <b>${esc(s)}</b>
+        <span class="latest">Latest: ${esc(topics[0].t)}</span>
+        <span class="meta">${topics.length} topic${topics.length > 1 ? "s" : ""} &middot; ${n} item${n > 1 ? "s" : ""}</span>
+        ${next ? `<span class="testtag">${esc(next.testLabel || "Test")}: ${dayLabel(next.test)}</span>` : ""}
+      </div></a>`;
+    }).join("")}</div>`;
+    document.title = "My Practice";
+    return;
   }
-  const rest = items.filter(e => !next.includes(e));
-  const others = [...new Set(rest.map(e => e.subject))].filter(s => !SUBJECTS.includes(s));
-  // inside each subject: one block per topic, newest topic on top and open, older ones closed;
-  // inside a topic the cards keep the catalog order (summaries, review sheets, games and exercises, test)
-  [...SUBJECTS, ...others].filter(s => rest.some(e => e.subject === s)).forEach(s => {
-    const mine = rest.filter(e => e.subject === s);
-    const topics = [...new Set(mine.map(e => e.topic || "Other"))].map(t => {
-      const cards = mine.filter(e => (e.topic || "Other") === t);
-      return { t, date: cards.reduce((m, e) => (e.topicDate || "") > m ? e.topicDate : m, ""), cards };
-    }).sort((a, b) => b.date.localeCompare(a.date));
-    html += `<h2 class="group">${esc(s)}</h2>`;
-    topics.forEach((g, i) => {
-      const when = g.date ? `<small>${MONTHS[Number(g.date.slice(5, 7)) - 1]} &middot; ${g.cards.length} item${g.cards.length > 1 ? "s" : ""}</small>` : "";
-      html += `<details class="topic"${i === 0 ? " open" : ""}><summary>${esc(g.t)} ${when}</summary><div class="cards">${g.cards.map(e => card(e, best)).join("")}</div></details>`;
-    });
+  // second step: the topics of one subject, newest on top; the newest and any topic with a test coming are open
+  document.getElementById("sub").textContent = "Choose an exercise. The newest topics are on top.";
+  const topics = topicsOf(ITEMS.filter(e => e.subject === subject));
+  let html = `<div class="subhead"><a class="home" href="${linkTo(null)}">&larr; All subjects</a><h2>${ICONS[subject] || "📘"} ${esc(subject)}</h2></div>`;
+  topics.forEach((g, i) => {
+    const when = g.date ? `<small>${MONTHS[Number(g.date.slice(5, 7)) - 1]} &middot; ${g.cards.length} item${g.cards.length > 1 ? "s" : ""}</small>` : "";
+    const tag = g.test ? `<span class="testtag">${esc(g.testLabel || "Test")}: ${dayLabel(g.test)}</span>` : "";
+    html += `<details class="topic"${i === 0 || g.test ? " open" : ""}><summary>${esc(g.t)} ${when} ${tag}</summary><div class="cards">${g.cards.map(e => card(e, best)).join("")}</div></details>`;
   });
-  document.getElementById("list").innerHTML = html;
+  list.innerHTML = html;
+  document.title = `${subject} - My Practice`;
+}
+
+fetch("catalog.json").then(r => r.json()).then(items => {
+  ITEMS = items;
+  // coming back from an exercise (#from=<id>): open the subject of that exercise
+  const from = hashParams().get("from");
+  const e = from && items.find(x => x.id === from);
+  if (e) { history.replaceState(null, "", location.pathname + location.search + linkTo(e.subject)); }
+  render();
+  window.addEventListener("hashchange", () => { render(); window.scrollTo({ top: 0 }); });
 }).catch(() => { document.getElementById("list").innerHTML = `<p class="note">Oops, the list did not load. Check the internet and reload.</p>`; });
 APP.status();
 </script>

@@ -77,6 +77,6 @@ details.answers summary { cursor: pointer; font-weight: 700; color: var(--ok); f
 spider has 8. 4. An invertebrate, a crustacean. 5. No, insects are invertebrates.</p></details></article>
 </div>
 <script src="../app.js"></script>
-<script>document.getElementById("back").href = "../" + APP.carry();</script>
+<script>document.getElementById("back").href = APP.back ? APP.back() : "../" + APP.carry();</script>
 </body>
 </html>

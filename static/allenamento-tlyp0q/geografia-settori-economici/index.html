@@ -90,6 +90,6 @@ tertiary. 5. A raw material has not been changed yet (wood, cotton); a finished 
 be used or sold (a table, a T-shirt).</p></details></article>
 </div>
 <script src="../app.js"></script>
-<script>document.getElementById("back").href = "../" + APP.carry();</script>
+<script>document.getElementById("back").href = APP.back ? APP.back() : "../" + APP.carry();</script>
 </body>
 </html>
