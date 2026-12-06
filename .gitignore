@@ -16,3 +16,6 @@ hugo.linux
 
 # npm deps of the Netlify functions
 node_modules/
+
+# Local Netlify/Deno runs
+deno.lock
