@@ -1,4 +1,5 @@
 +++
+lastmod = 2026-12-11T08:00:00+00:00
 date = 2026-10-19T08:00:00+00:00
 featureImage = "/images/portfolio/geocam-feature.png"
 postImage = "/images/portfolio/geocam-feature.png"
@@ -21,7 +22,7 @@ The official Blink app offers schedules and manual arm and disarm, but no locati
 
 ### IFTTT
 
-IFTTT has a Blink service with Arm system and Disarm system actions, and its Android app can use your phone's location. Two applets (arm when you leave, disarm when you arrive) make a basic geofence. The limits: two applets are the whole free plan, each applet follows a single phone, and the applets stop working if Android restricts the IFTTT app in the background. Details in [GeoCam vs IFTTT](/blog/geocam-vs-ifttt-blink/).
+IFTTT has a Blink service with Arm system and Disarm system actions, and its Android app can use your phone's location. Two applets (arm when you leave, disarm when you arrive) make a basic geofence. The limits: since October 2026 every run spends credits from IFTTT's monthly allowance (1,000 on the free plan), each applet follows a single phone, and the applets stop working if Android restricts the IFTTT app in the background. Details in [GeoCam vs IFTTT](/blog/geocam-vs-ifttt-blink/).
 
 ### Alexa routines
 
@@ -36,7 +37,7 @@ With a Home Assistant server, the Companion app on each Android phone reports pr
 [GeoCam](https://geocam.matteotomasini.com/) is an app for iPhone and Android that does one job: it arms Blink when you leave and disarms it when you come back. It registers your home area with Android's own geofencing service, so it works even when you have not opened the app in days, and it talks to Blink directly, with no other service in between.
 
 - **Free:** automatic arm and disarm on one phone and one Blink network.
-- **Pro (€3.99 a month or €39.99 a year, 7-day free trial):** the whole family, so the system arms only when the last person leaves; schedules; single cameras on or off when you leave, arrive or at a set time.
+- **Pro (€3.99 a month or €39.99 a year, 7-day free trial on the yearly plan):** the whole family, so the system arms only when the last person leaves; schedules; single cameras on or off when you leave, arrive or at a set time.
 
 ## Settings that keep geofencing reliable on Android
 

@@ -1,4 +1,5 @@
 +++
+lastmod = 2026-12-11T08:00:00+00:00
 date = 2026-06-19T05:00:00+00:00
 featureImage = "/images/portfolio/geocam-feature.png"
 postImage = "/images/portfolio/geocam-feature.png"
@@ -15,7 +16,7 @@ If you own Blink cameras, you already know the daily friction: you walk out the 
 
 The honest answer, in 2026, is that the official Blink app will not do it for you. It supports scheduled arm/disarm and manual control, but there is no native geofencing, no "arm when I leave" button, and no presence detection. You have to add that behaviour yourself. This guide walks through the four real options, what each one actually feels like in daily use, and the 60-second setup for the method most households end up on.
 
-> **TL;DR:** Native Blink = no. Alexa Routines = limited. IFTTT = fragile and costs extra. Apple Shortcuts = DIY and breaks with iOS updates. A dedicated geofencing app is the only option that "just works" for families: setup takes about 60 seconds and costs €3.99/month for the whole household.
+> **TL;DR:** Native Blink = no. Alexa Routines = limited. IFTTT = fragile and runs on credits. Apple Shortcuts = free on iPhone, one phone at a time, nothing on Android. A dedicated geofencing app is the only option that "just works" for families: setup takes about 60 seconds and costs €3.99/month for the whole household.
 
 ## Why Blink does not include native geofencing
 
@@ -37,15 +38,15 @@ Verdict: works only if you are happy triggering manually by voice, or if you alr
 
 IFTTT has a "Location" trigger and a Blink service. The recipe looks simple: *when my iPhone exits this area, arm my Blink system*. And for a while, that was a very popular answer.
 
-**Reality check:** IFTTT moved most location triggers behind a paid plan, and the Blink service has had reliability issues. Arm commands sometimes fire minutes late, or not at all. The free tier has been squeezed to almost nothing. For a family of four, you would need a separate IFTTT account per phone, each with its own location trigger. The economics and the reliability have both drifted the wrong way.
+**Reality check:** since October 28, 2026 IFTTT bills by credits: there is no applet limit any more, but every run spends credits from a monthly allowance (1,000 on the free plan, 5,000 on the $4.99 Starter plan), shared with everything else you automate there. The Blink service has also had reliability issues: arm commands sometimes fire minutes late, or not at all. For a family of four, you would need a separate IFTTT account per phone, each with its own location trigger. The economics and the reliability have both drifted the wrong way.
 
 Verdict: technically possible, increasingly expensive, and fragile in 2026.
 
 ### Method 3: Apple Shortcuts (iOS only)
 
-Apple Shortcuts can trigger on "Arrive" and "Leave" location events. There is no official Blink Shortcuts action, so you have to wire up a Shortcut that calls Blink's unofficial HTTP API via a custom request. This works. It is also brittle: every Blink login flow change breaks it, you have to manually refresh auth tokens, and it runs on one phone only.
+Apple Shortcuts can trigger on "Arrive" and "Leave" location events, and the Blink app offers Shortcuts actions to arm and disarm a system, so you can build a personal automation that arms Blink when you leave and disarms it when you arrive. It is free and works for one person. The limits: each automation runs on one iPhone and knows nothing about the other phones in the house, and users report automations that stop firing for a while after updates. There is nothing equivalent on Android.
 
-Verdict: fine for a single technical user, wrong fit for a household.
+Verdict: fine for one person with an iPhone, wrong fit for a household or for Android.
 
 ### Method 4: A dedicated geofencing app (the one most families end up on)
 

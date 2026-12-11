@@ -1,4 +1,5 @@
 +++
+lastmod = 2026-12-11T08:00:00+00:00
 date = 2026-10-19T08:00:00+00:00
 featureImage = "/images/portfolio/geocam-feature.png"
 postImage = "/images/portfolio/geocam-feature.png"
@@ -40,7 +41,7 @@ The choice stays in place when the system is armed again, so you can leave the i
 - **At set times:** for example, the living room camera off at 7:00 and back on at 22:00 on weekdays.
 - **Together with the system:** a routine can arm the system and turn on specific cameras in the same step.
 
-No second Sync Module, and it works with the Blink system you already have. GeoCam's free plan arms and disarms the whole system when you leave and come back on one phone; per-camera routines, schedules and the whole family are part of Pro (€3.99 a month or €39.99 a year, with a 7-day free trial).
+No second Sync Module, and it works with the Blink system you already have. GeoCam's free plan arms and disarms the whole system when you leave and come back on one phone; per-camera routines, schedules and the whole family are part of Pro (€3.99 a month or €39.99 a year, with a 7-day free trial on the yearly plan).
 
 ## FAQ
 

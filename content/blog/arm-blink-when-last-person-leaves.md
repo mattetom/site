@@ -1,4 +1,5 @@
 +++
+lastmod = 2026-12-11T08:00:00+00:00
 date = 2026-10-19T08:00:00+00:00
 featureImage = "/images/portfolio/geocam-feature.png"
 postImage = "/images/portfolio/geocam-feature.png"
@@ -38,7 +39,7 @@ Home Assistant can do it if you run a server: each phone runs the Companion app,
 
 [GeoCam](https://geocam.matteotomasini.com/) has the household logic built in. Each family member installs GeoCam and signs in with the same Blink account, and each phone reports home or away for your home area. The system arms when the last phone leaves and disarms when the first one comes back. You can see and rename the phones that count under Family devices, and choose who takes part in each routine.
 
-Family presence is part of GeoCam Pro: €3.99 a month or €39.99 a year for the whole household, with a 7-day free trial. Arm on leave and disarm on arrive for a single phone are free.
+Family presence is part of GeoCam Pro: €3.99 a month or €39.99 a year for the whole household, with a 7-day free trial on the yearly plan. Arm on leave and disarm on arrive for a single phone are free.
 
 ## Tips for a reliable household setup
 

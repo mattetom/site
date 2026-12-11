@@ -16,3 +16,17 @@ other = "Progetto successivo"
 other = "Vai al sito del progetto"
 [readInOtherLang]
 other = "Leggi questa pagina in"
+[allPosts]
+other = "Tutti gli articoli"
+[minsRead]
+other = "min di lettura"
+[ctaTitle]
+other = "Vuoi che Blink si attivi da solo quando esci?"
+[ctaText]
+other = "GeoCam attiva le telecamere Blink quando esci di casa e le disattiva quando rientri. Gratis su un telefono, per iOS e Android. Pro aggiunge la presenza della famiglia e gli orari."
+[ctaPlay]
+other = "Disponibile su Google Play"
+[ctaIos]
+other = "Scarica dall'App Store"
+[ctaAria]
+other = "App GeoCam"

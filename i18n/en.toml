@@ -18,3 +18,17 @@ other = "Next case"
 other = "Visit project site"
 [readInOtherLang]
 other = "Read this page in"
+[allPosts]
+other = "All Post"
+[minsRead]
+other = "mins read"
+[ctaTitle]
+other = "Want Blink to arm itself when you leave?"
+[ctaText]
+other = "GeoCam arms your Blink cameras when you leave home and disarms them when you get back.\n    Free on one phone, for iOS and Android. Pro adds family presence and schedules."
+[ctaPlay]
+other = "Get it on Google Play"
+[ctaIos]
+other = "Download on the App Store"
+[ctaAria]
+other = "GeoCam app"

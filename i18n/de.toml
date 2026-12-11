@@ -1,0 +1,33 @@
+# Stringhe di interfaccia dei layout in tedesco (pagine sotto /de/).
+[client]
+other = "Kunde"
+[service]
+other = "Leistung"
+[date]
+other = "Datum"
+[dateFormat]
+other = "02.01.2006"
+[challenge]
+other = "Die Aufgabe"
+[solution]
+other = "Die Lösung"
+[nextCase]
+other = "Nächstes Projekt"
+[visitProjectSite]
+other = "Zur Projektseite"
+[readInOtherLang]
+other = "Diese Seite lesen auf"
+[allPosts]
+other = "Alle Beiträge"
+[minsRead]
+other = "Min. Lesezeit"
+[ctaTitle]
+other = "Soll Blink sich von selbst scharf schalten, wenn du gehst?"
+[ctaText]
+other = "GeoCam schaltet deine Blink-Kameras scharf, wenn du das Haus verlässt, und unscharf, wenn du zurückkommst. Kostenlos auf einem Telefon, für iOS und Android. Pro bringt Familienpräsenz und Zeitpläne."
+[ctaPlay]
+other = "Jetzt bei Google Play"
+[ctaIos]
+other = "Laden im App Store"
+[ctaAria]
+other = "GeoCam-App"

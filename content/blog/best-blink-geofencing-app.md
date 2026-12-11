@@ -1,4 +1,5 @@
 +++
+lastmod = 2026-12-11T08:00:00+00:00
 date = 2026-06-25T06:00:00+00:00
 featureImage = "/images/portfolio/geocam-feature.png"
 postImage = "/images/portfolio/geocam-feature.png"
@@ -43,10 +44,10 @@ Amazon owns both Blink and Alexa, so a Routine can arm Blink, but not disarm it:
 
 ### 3. IFTTT
 
-IFTTT has a Blink service with Arm system and Disarm system actions, so two location applets can arm Blink when one phone leaves and disarm it when that phone arrives. That uses the whole free plan, and it has no "last person out" logic.
+IFTTT has a Blink service with Arm system and Disarm system actions, so two location applets can arm Blink when one phone leaves and disarm it when that phone arrives. Since October 2026 every run spends IFTTT credits from a monthly allowance, and it has no "last person out" logic.
 
 - **Pros:** flexible if Blink is one node in a larger automation graph you already run.
-- **Cons:** each applet follows a single phone, the two applets use the whole free plan, it can only arm or disarm the whole system, and applets can stop firing when the IFTTT app loses background access. Full breakdown: [GeoCam vs IFTTT](/blog/geocam-vs-ifttt-blink/).
+- **Cons:** each applet follows a single phone, every run spends credits from IFTTT's monthly allowance, it can only arm or disarm the whole system, and applets can stop firing when the IFTTT app loses background access. Full breakdown: [GeoCam vs IFTTT](/blog/geocam-vs-ifttt-blink/).
 - **Best for:** power users already invested in IFTTT who can rebuild it when an upstream service changes.
 
 ### 4. Apple Shortcuts (iOS only)

@@ -64,6 +64,10 @@ The site is multilingual since 08/2026, but **deliberately only where a translat
 
 **To translate a page**, add a sibling `<name>.it.md` next to `<name>.md` (e.g. `content/portfolio/ccard.md` + `content/portfolio/ccard.it.md`). Nothing else is required: hreflang, the language switcher, and the `/it/` sitemap follow automatically. Only `content/portfolio/ccard.*` is translated today.
 
+**German (`/de/`, since 12/2026)** follows the same rules (`[languages.de]` with the same `disableKinds`, menu under `[[languages.de.menu.main]]`, strings in `i18n/de.toml`). It holds **German-only Blink articles for GeoCam** that have no English sibling: `content/blog/<german-slug>.de.md` is published only at `/de/blog/<german-slug>/`, with no hreflang (there is no translation). If a German page ever translates an English one, give it the English file name (`<name>.de.md`) so hreflang and the language links appear. German texts use "du", no em or en dashes, and never claim support for Blink devices GeoCam has not been tested with.
+
+**Blog layout strings are i18n keys** (`allPosts`, `minsRead`, `dateFormat`, `cta*` for `partials/geocam-cta.html`): the English values must stay identical to the old hard-coded text, so English output does not change. Tags and categories are shown only when the page has terms with a page (`.GetTerms` is empty on `/it/` and `/de/`, where taxonomies are disabled). Check with Hugo 0.147.7 (`hugo -d <dir>` on `main` and on the branch, then `diff -rq` / `diff -wB`): unchanged English pages may differ only in whitespace.
+
 Interface strings live in `i18n/en.toml` and `i18n/it.toml` and are read with `{{ i18n "key" }}`. **The English values must stay byte-identical to the text that was previously hardcoded in the layouts**, otherwise the English output changes.
 
 Gotchas, both hit during the initial setup:

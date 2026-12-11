@@ -1,4 +1,5 @@
 +++
+lastmod = 2026-12-11T08:00:00+00:00
 date = 2026-10-19T08:00:00+00:00
 featureImage = "/images/portfolio/geocam-feature.png"
 postImage = "/images/portfolio/geocam-feature.png"
@@ -33,7 +34,7 @@ An Alexa routine with a location trigger can arm Blink when your phone leaves ho
 
 The disarm has to come from something that talks to Blink directly and knows your phone has arrived:
 
-- **IFTTT:** its Blink service has a Disarm system action, and an applet can run it when your phone enters your home area. Two applets (arm and disarm) are the whole free plan, and each follows a single phone. See [GeoCam vs IFTTT](/blog/geocam-vs-ifttt-blink/).
+- **IFTTT:** its Blink service has a Disarm system action, and an applet can run it when your phone enters your home area. Two applets (arm and disarm) are enough, but each run spends IFTTT credits from a monthly allowance, and each applet follows a single phone. See [GeoCam vs IFTTT](/blog/geocam-vs-ifttt-blink/).
 - **Home Assistant:** an automation on your phone's presence can call the Blink integration, if you run a server.
 - **GeoCam:** [GeoCam](https://geocam.matteotomasini.com/) arms Blink when you leave and disarms it when you come back, on iPhone and Android. That pair is free on one phone. With Pro, the whole family counts: it disarms when the first person is back and arms only when the last one leaves.
 
