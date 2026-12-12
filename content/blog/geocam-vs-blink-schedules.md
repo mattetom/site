@@ -1,4 +1,5 @@
 +++
+lastmod = 2026-12-12T08:00:00+00:00
 date = 2026-06-19T05:00:00+00:00
 featureImage = "/images/portfolio/geocam-feature.png"
 postImage = "/images/portfolio/geocam-feature.png"
@@ -89,6 +90,7 @@ Choose Blink schedules if your household follows the exact same fixed timetable 
 
 ### See also
 
+- [Blink "schedule arm failed": causes and fixes](/blog/blink-scheduled-arm-failed/)
 - [Blink schedules vs geofencing: full guide](/blog/blink-schedules-vs-geofencing/)
 - [GeoCam vs IFTTT](/blog/geocam-vs-ifttt-blink/)
 - [GeoCam vs Home Assistant](/blog/geocam-vs-home-assistant-blink/)

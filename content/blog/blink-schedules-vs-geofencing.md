@@ -1,4 +1,5 @@
 +++
+lastmod = 2026-12-12T08:00:00+00:00
 date = 2026-06-19T05:00:00+00:00
 featureImage = "/images/portfolio/geocam-feature.png"
 postImage = "/images/portfolio/geocam-feature.png"
@@ -132,6 +133,7 @@ Family-aware, set up in 60 seconds, 3.99 euro/month for the whole household. Wor
 
 ### See also
 
+- [Blink "schedule arm failed": causes and fixes](/blog/blink-scheduled-arm-failed/)
 - [How to auto-arm Blink cameras automatically](/blog/how-to-arm-blink-cameras-automatically/)
 - [GeoCam vs Blink Schedules (feature comparison)](/blog/geocam-vs-blink-schedules/)
 - [GeoCam vs IFTTT](/blog/geocam-vs-ifttt-blink/)
