@@ -1,0 +1,48 @@
+{
+ "updated": "2026-12-29",
+ "items": [
+  {
+   "id": "2027-01-07_matematica",
+   "due": "2027-01-07",
+   "subject": "Matematica",
+   "type": "homework",
+   "text": "Compiti delle vacanze di Natale: le schede di matematica.",
+   "practice": [
+    "matematica-tabelline-orto"
+   ]
+  },
+  {
+   "id": "2027-01-08_inglese-show-and-tell",
+   "due": "2027-01-08",
+   "subject": "English",
+   "type": "test",
+   "text": "Show and tell. Choose an object or a photo from your Christmas holidays. Complete the \"Christmas object\" sheet and prepare a short talk (2-3 minutes). Why did you choose it? How did you find it? Who gave it to you? What is it like?"
+  },
+  {
+   "id": "2027-01-11_italiano",
+   "due": "2027-01-11",
+   "subject": "Italiano",
+   "type": "homework",
+   "text": "Compiti delle vacanze di Natale: le schede di italiano."
+  },
+  {
+   "id": "2027-01-12_cambridge",
+   "due": "2027-01-12",
+   "subject": "Cambridge",
+   "type": "test",
+   "text": "Sample test: listening and writing.",
+   "practice": [
+    "cambridge-movers-focus-1",
+    "cambridge-listening-3",
+    "cambridge-reading-writing-3"
+   ]
+  },
+  {
+   "id": "2027-01-13_storia",
+   "due": "2027-01-13",
+   "subject": "Storia",
+   "type": "homework",
+   "text": "Ricerca sulla divinità egizia che ti è stata assegnata."
+  }
+ ]
+}

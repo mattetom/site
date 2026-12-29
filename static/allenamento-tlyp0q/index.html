@@ -48,6 +48,20 @@ details.topic > summary .testtag { font-size: 11px; }
 .subhead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 6px; }
 .subhead h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 28px; }
 .home { font: 600 15px/1 var(--body); background: var(--card); color: var(--blue); border: 2px solid var(--line); border-radius: 999px; padding: 9px 14px; text-decoration: none; }
+.hw { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 14px; }
+.hw.test { border-color: var(--red); }
+.hw.done { opacity: .65; }
+.hw.done .txt { text-decoration: line-through; }
+.hw input { -webkit-appearance: none; appearance: none; width: 36px; height: 36px; margin: 0; border: 3px solid var(--blue); border-radius: 10px; background: var(--card); cursor: pointer; display: grid; place-items: center; }
+.hw input:checked { background: var(--ok); border-color: var(--ok); }
+.hw input:checked::after { content: "\2713"; color: #fff; font-size: 24px; font-weight: 800; line-height: 1; }
+.hw > div { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.hw label { cursor: pointer; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.hw b { font-family: var(--display); font-size: 19px; color: var(--blue); }
+.hw .links { display: flex; flex-wrap: wrap; gap: 8px; }
+.hw .links a { font-size: 15px; font-weight: 700; text-decoration: none; background: var(--blue-bg); border-radius: 999px; padding: 8px 14px; }
+.hwday { margin: 12px 0 0; font-family: var(--display); font-weight: 800; font-size: 20px; }
+.hwday small { font-family: var(--body); font-weight: 400; font-size: 15px; color: var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -105,17 +119,59 @@ function topicsOf(items) {
 const TODAY = localToday();
 let ITEMS = [];
 
+// ---------- homework: a "subject" with the school homework, from homework.json. The ticks stay on
+// this device and are also sent like a result, so the parent can see them.
+let HOMEWORK = { items: [] };
+const HW = "Homework", HWKEY = "allen-homework";
+function ticks() { try { return JSON.parse(localStorage.getItem(HWKEY) || "{}"); } catch (e) { return {}; } }
+function daysTo(iso) { return Math.round((new Date(iso + "T12:00:00") - new Date(TODAY + "T12:00:00")) / 864e5); }
+function inDays(n) { return n === 0 ? "today" : n === 1 ? "tomorrow" : n < 0 ? "it was " + (n === -1 ? "yesterday" : -n + " days ago") : "in " + n + " days"; }
+function homework() { return HOMEWORK.items.filter(h => daysTo(h.due) >= -7).sort((a, b) => a.due.localeCompare(b.due)); }
+function homeworkCard() {
+  const all = homework(), t = ticks(), todo = all.filter(h => !t[h.id]);
+  const next = todo.find(h => h.due >= TODAY), test = todo.find(h => h.type === "test" && h.due >= TODAY);
+  return `<a class="subj" href="${linkTo(HW)}"><span class="ico">\u{1F392}</span><div><b>${HW}</b>
+    <span class="latest">${next ? `Next: ${esc(next.subject)}, ${dayLabel(next.due)}` : "Nothing to do. Enjoy!"}</span>
+    <span class="meta">${todo.length} to do &middot; ${all.length - todo.length} done</span>
+    ${test ? `<span class="testtag">${esc(test.subject)} test: ${dayLabel(test.due)}</span>` : ""}</div></a>`;
+}
+function renderHomework(list) {
+  document.getElementById("sub").textContent = "Tick what you have finished. The first thing to do is on top.";
+  const all = homework(), t = ticks();
+  let html = `<div class="subhead"><a class="home" href="${linkTo(null)}">&larr; All subjects</a><h2>\u{1F392} ${HW}</h2></div>`, day = "";
+  all.forEach(h => {
+    if (h.due !== day) { day = h.due; html += `<h3 class="hwday">${dayLabel(day)} <small>${inDays(daysTo(day))}</small></h3>`; }
+    const links = (h.practice || []).map(id => ITEMS.find(e => e.id === id)).filter(Boolean);
+    html += `<div class="hw ${h.type}${t[h.id] ? " done" : ""}"><input type="checkbox" id="hw-${esc(h.id)}" data-id="${esc(h.id)}"${t[h.id] ? " checked" : ""}>
+      <div><label for="hw-${esc(h.id)}">${h.type === "test" ? `<span class="testtag">Test</span>` : ""}<b>${esc(h.subject)}</b><span class="txt">${esc(h.text)}</span></label>
+      ${links.length ? `<span class="links">${links.map(e => `<a href="${e.id}/${APP.carry()}">${e.ico || ""} ${esc(e.title)}</a>`).join("")}</span>` : ""}</div></div>`;
+  });
+  if (!all.length) html += `<p class="note">No homework here now.</p>`;
+  if (HOMEWORK.updated) html += `<p class="note">School register read on ${dayLabel(HOMEWORK.updated)}. Check your diary too!</p>`;
+  list.innerHTML = html;
+  document.title = `${HW} - My Practice`;
+  list.querySelectorAll(".hw input").forEach(c => c.onchange = () => {
+    const now = ticks(), h = all.find(x => x.id === c.dataset.id);
+    if (c.checked) now[h.id] = TODAY; else delete now[h.id];
+    try { localStorage.setItem(HWKEY, JSON.stringify(now)); } catch (e) { /* private mode */ }
+    c.closest(".hw").classList.toggle("done", c.checked);
+    APP.send({ exercise: "homework", title: HW, mode: "check", startedAt: new Date().toISOString(), score: null, max: null, parts: [],
+      items: [{ part: "homework", q: 1, skill: "homework", tags: [], expected: h.id, given: c.checked ? "done" : "not done", score: null, context: `${h.subject}: ${h.text}`.slice(0, 120) }] });
+  });
+}
+
 function render() {
   const best = APP.bests();
   const list = document.getElementById("list");
   const order = [...SUBJECTS, ...[...new Set(ITEMS.map(e => e.subject))].filter(s => !SUBJECTS.includes(s))]
     .filter(s => ITEMS.some(e => e.subject === s));
   const want = hashParams().get("s");
+  if (want === slug(HW) && HOMEWORK.items.length) return renderHomework(list);
   const subject = order.find(s => slug(s) === want);
   if (!subject) {
     // first step: the subjects
     document.getElementById("sub").textContent = "Choose a subject. Your results are saved, so we can see what to practise more.";
-    list.innerHTML = `<div class="subjects">${order.map(s => {
+    list.innerHTML = `<div class="subjects">${HOMEWORK.items.length ? homeworkCard() : ""}${order.map(s => {
       const topics = topicsOf(ITEMS.filter(e => e.subject === s));
       const n = ITEMS.filter(e => e.subject === s).length;
       const next = topics.filter(g => g.test).sort((a, b) => a.test.localeCompare(b.test))[0];
@@ -142,8 +198,12 @@ function render() {
   document.title = `${subject} - My Practice`;
 }
 
-fetch("catalog.json").then(r => r.json()).then(items => {
+Promise.all([
+  fetch("catalog.json").then(r => r.json()),
+  fetch("homework.json", { cache: "no-cache" }).then(r => r.json()).catch(() => null)   // the exercises work without it
+]).then(([items, hw]) => {
   ITEMS = items;
+  if (hw && Array.isArray(hw.items)) HOMEWORK = hw;
   // coming back from an exercise (#from=<id>): open the subject of that exercise
   const from = hashParams().get("from");
   const e = from && items.find(x => x.id === from);

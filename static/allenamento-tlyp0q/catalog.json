@@ -70,6 +70,39 @@
   "topicDate": "2026-10-03"
  },
  {
+  "id": "cambridge-movers-focus-1",
+  "subject": "Cambridge",
+  "kind": "exercise",
+  "ico": "🎯",
+  "title": "Movers: tricky answers",
+  "test": "2027-01-12",
+  "testLabel": "Listening and Writing test",
+  "topic": "Home, family and time",
+  "topicDate": "2026-12-15"
+ },
+ {
+  "id": "cambridge-listening-3",
+  "subject": "Cambridge",
+  "kind": "test",
+  "ico": "🎧",
+  "title": "Movers Listening 3",
+  "test": "2027-01-12",
+  "testLabel": "Listening and Writing test",
+  "topic": "Home, family and time",
+  "topicDate": "2026-12-15"
+ },
+ {
+  "id": "cambridge-reading-writing-3",
+  "subject": "Cambridge",
+  "kind": "test",
+  "ico": "✏️",
+  "title": "Movers Reading and Writing 3",
+  "test": "2027-01-12",
+  "testLabel": "Listening and Writing test",
+  "topic": "Home, family and time",
+  "topicDate": "2026-12-15"
+ },
+ {
   "id": "cambridge-irregular-verbs-1",
   "subject": "Cambridge",
   "kind": "exercise",
@@ -106,17 +139,6 @@
   "kind": "exercise",
   "ico": "📝",
   "title": "Movers Reading and Writing 1",
-  "test": "2026-11-17",
-  "testLabel": "Cambridge Reading and Writing test",
-  "topic": "Movers exam practice",
-  "topicDate": "2026-10-30"
- },
- {
-  "id": "cambridge-movers-focus-1",
-  "subject": "Cambridge",
-  "kind": "exercise",
-  "ico": "🎯",
-  "title": "Movers: tricky answers",
   "test": "2026-11-17",
   "testLabel": "Cambridge Reading and Writing test",
   "topic": "Movers exam practice",

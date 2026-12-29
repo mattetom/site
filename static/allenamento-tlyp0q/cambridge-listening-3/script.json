@@ -1,0 +1,1067 @@
+{
+  "id": "cambridge-listening-3",
+  "title": "Movers Listening 3",
+  "topic": "Family and home",
+  "engine": "google",
+  "voices": {
+    "R": "en-GB-Chirp3-HD-Charon",
+    "F": "en-GB-Chirp3-HD-Sulafat",
+    "M": "en-GB-Chirp3-HD-Achird",
+    "G": "en-GB-Chirp3-HD-Leda",
+    "B": "en-GB-Chirp3-HD-Puck"
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "type": "match",
+      "title": "Part 1",
+      "how": "Listen and match. Tap a name, then tap the person. There is one example.",
+      "tip": "Don't choose the first person you hear! After 'No, that's...' comes the right one.",
+      "scene": "At a family party",
+      "names": [
+        "Julia",
+        "Zoe",
+        "Peter",
+        "Jack",
+        "Fred",
+        "Clare",
+        "Charlie"
+      ],
+      "people": [
+        {
+          "id": "a",
+          "who": "👩🏼",
+          "has": [
+            "🎂"
+          ],
+          "label": "woman carrying a cake"
+        },
+        {
+          "id": "b",
+          "who": "🧔🏻",
+          "has": [
+            "📰"
+          ],
+          "label": "man with a beard, reading a newspaper"
+        },
+        {
+          "id": "c",
+          "who": "👨🏼",
+          "has": [
+            "🍳"
+          ],
+          "label": "man cooking"
+        },
+        {
+          "id": "d",
+          "who": "👧🏽",
+          "has": [
+            "🎧",
+            "💃"
+          ],
+          "label": "girl dancing with headphones on"
+        },
+        {
+          "id": "e",
+          "who": "👧🏼",
+          "has": [
+            "✏️",
+            "📄"
+          ],
+          "label": "girl drawing a picture"
+        },
+        {
+          "id": "f",
+          "who": "👦🏼",
+          "has": [
+            "🎸"
+          ],
+          "label": "boy playing the guitar"
+        },
+        {
+          "id": "g",
+          "who": "👦🏾",
+          "has": [
+            "🐈"
+          ],
+          "label": "boy holding a cat"
+        }
+      ],
+      "example": {
+        "name": "Julia",
+        "person": "a"
+      },
+      "intro": [
+        [
+          "R",
+          "Part 1. Look at the picture. Listen and look. There is one example."
+        ]
+      ],
+      "exampleLines": [
+        [
+          "M",
+          "This is a great party! Who is the woman with the cake?"
+        ],
+        [
+          "G",
+          "That's my Aunt Julia. She makes the best cakes."
+        ],
+        [
+          "R",
+          "Can you see Julia? This is an example. Now you listen and match."
+        ]
+      ],
+      "questions": [
+        {
+          "q": 1,
+          "answer": {
+            "name": "Jack",
+            "person": "f"
+          },
+          "skill": "describing people",
+          "tags": [
+            "actions",
+            "free time"
+          ],
+          "lines": [
+            [
+              "M",
+              "Is your cousin Jack here?"
+            ],
+            [
+              "G",
+              "Yes, he is. He's over there."
+            ],
+            [
+              "M",
+              "Is he the boy who's holding the cat?"
+            ],
+            [
+              "G",
+              "No, that's not Jack. Jack is the one who's playing the guitar."
+            ]
+          ]
+        },
+        {
+          "q": 2,
+          "answer": {
+            "name": "Zoe",
+            "person": "e"
+          },
+          "skill": "describing people",
+          "tags": [
+            "actions",
+            "family"
+          ],
+          "lines": [
+            [
+              "M",
+              "And who's that girl? She's dancing very well!"
+            ],
+            [
+              "G",
+              "That's Zoe's sister. Zoe doesn't like dancing."
+            ],
+            [
+              "M",
+              "So where is Zoe?"
+            ],
+            [
+              "G",
+              "She's sitting at the table. Look, she's drawing a picture."
+            ]
+          ]
+        },
+        {
+          "q": 3,
+          "answer": {
+            "name": "Charlie",
+            "person": "b"
+          },
+          "skill": "describing people",
+          "tags": [
+            "family",
+            "actions"
+          ],
+          "lines": [
+            [
+              "M",
+              "Is that man in the kitchen your Uncle Charlie?"
+            ],
+            [
+              "G",
+              "No, that's my dad! He's cooking the burgers. Uncle Charlie has got a beard."
+            ],
+            [
+              "M",
+              "Oh, I can see him now. He's reading the newspaper."
+            ],
+            [
+              "G",
+              "He always does that at parties!"
+            ]
+          ]
+        },
+        {
+          "q": 4,
+          "answer": {
+            "name": "Clare",
+            "person": "d"
+          },
+          "skill": "describing people",
+          "tags": [
+            "clothes",
+            "actions"
+          ],
+          "lines": [
+            [
+              "G",
+              "Can you see Clare?"
+            ],
+            [
+              "M",
+              "Is she the girl with the pencil?"
+            ],
+            [
+              "G",
+              "No. Clare is wearing headphones. She's listening to music and dancing."
+            ]
+          ]
+        },
+        {
+          "q": 5,
+          "answer": {
+            "name": "Fred",
+            "person": "g"
+          },
+          "skill": "describing people",
+          "tags": [
+            "animals"
+          ],
+          "lines": [
+            [
+              "M",
+              "There's one more boy. What's his name?"
+            ],
+            [
+              "G",
+              "The boy with the cat? That's Fred. He lives next door."
+            ],
+            [
+              "M",
+              "Is it his cat?"
+            ],
+            [
+              "G",
+              "No, it's ours, but it loves Fred!"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "type": "write",
+      "title": "Part 2",
+      "how": "Listen and write a word, a time or a number. There is one example.",
+      "tip": "Write every word you hear: 'orange juice', not only 'juice'. The letter E sounds like 'ee', the letter A sounds like 'ay'. FORty (40) has a short end, fourTEEN (14) a long one.",
+      "form": "Grandpa's birthday party",
+      "example": {
+        "label": "Day",
+        "value": "Sunday"
+      },
+      "intro": [
+        [
+          "R",
+          "Part 2. Listen and look. There is one example."
+        ]
+      ],
+      "exampleLines": [
+        [
+          "B",
+          "Hello, Aunt Lucy. Can I ask you about Grandpa's birthday party?"
+        ],
+        [
+          "F",
+          "Of course! It's on Sunday."
+        ],
+        [
+          "B",
+          "On Sunday. Great."
+        ],
+        [
+          "R",
+          "Can you see the answer? Now you listen and write."
+        ]
+      ],
+      "questions": [
+        {
+          "q": 1,
+          "label": "Name of street",
+          "accept": [
+            "peel",
+            "peel street"
+          ],
+          "show": "Peel",
+          "skill": "spelling",
+          "tags": [
+            "spelling",
+            "names"
+          ],
+          "lines": [
+            [
+              "B",
+              "Which street is it in?"
+            ],
+            [
+              "F",
+              "It's in Peel Street."
+            ],
+            [
+              "B",
+              "How do you spell that?"
+            ],
+            [
+              "F",
+              "P. E. E. L."
+            ]
+          ]
+        },
+        {
+          "q": 2,
+          "label": "House number",
+          "accept": [
+            "40",
+            "forty"
+          ],
+          "show": "40",
+          "skill": "numbers",
+          "tags": [
+            "numbers",
+            "home"
+          ],
+          "lines": [
+            [
+              "B",
+              "And what's the number of the house? Is it fourteen?"
+            ],
+            [
+              "F",
+              "No, it isn't fourteen. It's number forty. Forty. It's got a red door."
+            ]
+          ]
+        },
+        {
+          "q": 3,
+          "label": "Party starts at",
+          "accept": [
+            "half past four",
+            "half past 4",
+            "4:30",
+            "4.30",
+            "16:30",
+            "16.30",
+            "4 30",
+            "at half past four"
+          ],
+          "show": "half past four",
+          "skill": "time",
+          "tags": [
+            "numbers",
+            "time"
+          ],
+          "lines": [
+            [
+              "B",
+              "What time does the party start? At four o'clock?"
+            ],
+            [
+              "F",
+              "No, Grandpa sleeps until four! Come at half past four."
+            ],
+            [
+              "B",
+              "Half past four. OK."
+            ]
+          ]
+        },
+        {
+          "q": 4,
+          "label": "Bring some",
+          "accept": [
+            "orange juice",
+            "some orange juice"
+          ],
+          "show": "orange juice",
+          "skill": "food",
+          "tags": [
+            "food"
+          ],
+          "lines": [
+            [
+              "B",
+              "Can I bring some food? Some sandwiches?"
+            ],
+            [
+              "F",
+              "We've got lots of food, thank you. But we need something to drink. Can you bring some orange juice?"
+            ],
+            [
+              "B",
+              "Orange juice. Yes, no problem."
+            ]
+          ]
+        },
+        {
+          "q": 5,
+          "label": "Present for Grandpa: a",
+          "accept": [
+            "green scarf",
+            "a green scarf"
+          ],
+          "show": "green scarf",
+          "skill": "clothes",
+          "tags": [
+            "clothes",
+            "colours"
+          ],
+          "lines": [
+            [
+              "B",
+              "What can I give Grandpa? He's got lots of books."
+            ],
+            [
+              "F",
+              "Well, he's always cold in winter. He wants a green scarf."
+            ],
+            [
+              "B",
+              "A green scarf. That's a good idea!"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "type": "letters",
+      "title": "Part 3",
+      "how": "What present did each person in the family get? Listen and choose a letter for each person. There is one example.",
+      "tip": "They wanted one thing, but they got a different one. Listen for 'but' and for 'gave'.",
+      "pictures": [
+        {
+          "id": "A",
+          "pic": "📷",
+          "label": "a camera"
+        },
+        {
+          "id": "B",
+          "pic": "🧣",
+          "label": "a scarf"
+        },
+        {
+          "id": "C",
+          "pic": "🧩",
+          "label": "a puzzle"
+        },
+        {
+          "id": "D",
+          "pic": "🪁",
+          "label": "a kite"
+        },
+        {
+          "id": "E",
+          "pic": "🐹",
+          "label": "a pet"
+        },
+        {
+          "id": "F",
+          "pic": "⌚",
+          "label": "a watch"
+        },
+        {
+          "id": "G",
+          "pic": "🛹",
+          "label": "a skateboard"
+        },
+        {
+          "id": "H",
+          "pic": "📚",
+          "label": "some books"
+        }
+      ],
+      "example": {
+        "who": "Mum",
+        "letter": "B"
+      },
+      "intro": [
+        [
+          "R",
+          "Part 3. Paul is telling his teacher about his family and their presents. Which present did each person get? Listen and look. There is one example."
+        ]
+      ],
+      "exampleLines": [
+        [
+          "F",
+          "Did your family get nice presents this year, Paul?"
+        ],
+        [
+          "B",
+          "Yes! We gave Mum a scarf. She wears it every day."
+        ],
+        [
+          "R",
+          "Can you see the letter B? Now you listen and write a letter in each box."
+        ]
+      ],
+      "questions": [
+        {
+          "q": 1,
+          "who": "Dad",
+          "answer": "A",
+          "skill": "presents",
+          "tags": [
+            "family",
+            "free time"
+          ],
+          "lines": [
+            [
+              "F",
+              "What about your dad? Did he get a watch?"
+            ],
+            [
+              "B",
+              "No, he's got two watches. We gave him a camera because he loves taking photos."
+            ]
+          ]
+        },
+        {
+          "q": 2,
+          "who": "Lily",
+          "answer": "E",
+          "skill": "presents",
+          "tags": [
+            "family",
+            "animals"
+          ],
+          "lines": [
+            [
+              "F",
+              "And your little sister, Lily?"
+            ],
+            [
+              "B",
+              "She wanted a kite, but my parents gave her a pet. It's small and brown and it sleeps all day!"
+            ]
+          ]
+        },
+        {
+          "q": 3,
+          "who": "Grandpa",
+          "answer": "C",
+          "skill": "presents",
+          "tags": [
+            "family",
+            "free time"
+          ],
+          "lines": [
+            [
+              "F",
+              "Did you give your grandfather a book?"
+            ],
+            [
+              "B",
+              "No, his eyes aren't very good. We gave him a puzzle with very big pieces. He finished it in one afternoon!"
+            ]
+          ]
+        },
+        {
+          "q": 4,
+          "who": "Uncle Tom",
+          "answer": "F",
+          "skill": "presents",
+          "tags": [
+            "family",
+            "time"
+          ],
+          "lines": [
+            [
+              "F",
+              "What did your Uncle Tom get?"
+            ],
+            [
+              "B",
+              "He's always late, so my aunt gave him a watch. But yesterday he was late again!"
+            ]
+          ]
+        },
+        {
+          "q": 5,
+          "who": "Paul",
+          "answer": "D",
+          "skill": "presents",
+          "tags": [
+            "family",
+            "free time"
+          ],
+          "lines": [
+            [
+              "F",
+              "And you, Paul? Did you get a skateboard?"
+            ],
+            [
+              "B",
+              "I asked for a skateboard, but Mum thinks they're dangerous. I got a kite. I love it!"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "type": "tick",
+      "title": "Part 4",
+      "how": "Listen and tick the right picture. There is one example.",
+      "tip": "You hear all three things. Read the question first: what do you need, a time, a place or an action? Half past eight = 8:30.",
+      "intro": [
+        [
+          "R",
+          "Part 4. Look at the pictures. Listen and look. There is one example."
+        ]
+      ],
+      "example": {
+        "question": "What does Sally want for breakfast?",
+        "options": [
+          "🥚",
+          "🍞",
+          "🥣"
+        ],
+        "answer": 1
+      },
+      "exampleLines": [
+        [
+          "R",
+          "What does Sally want for breakfast?"
+        ],
+        [
+          "M",
+          "Would you like an egg, Sally?"
+        ],
+        [
+          "G",
+          "No, thanks, Dad. Can I have some bread, please?"
+        ],
+        [
+          "R",
+          "Can you see the tick? Now you listen and tick the box."
+        ]
+      ],
+      "questions": [
+        {
+          "q": 1,
+          "question": "What time does Jim get up on Saturdays?",
+          "options": [
+            "🕢",
+            "🕗",
+            "🕣"
+          ],
+          "labels": [
+            "half past seven",
+            "eight o'clock",
+            "half past eight"
+          ],
+          "answer": 2,
+          "skill": "time",
+          "tags": [
+            "time",
+            "numbers"
+          ],
+          "lines": [
+            [
+              "R",
+              "One. What time does Jim get up on Saturdays?"
+            ],
+            [
+              "F",
+              "Do you get up at half past seven every day, Jim?"
+            ],
+            [
+              "B",
+              "Only when I go to school. On Saturdays I get up later."
+            ],
+            [
+              "F",
+              "At eight o'clock?"
+            ],
+            [
+              "B",
+              "No, at half past eight."
+            ]
+          ]
+        },
+        {
+          "q": 2,
+          "question": "What is Mum doing now?",
+          "options": [
+            "🍳",
+            "🚿",
+            "📖"
+          ],
+          "labels": [
+            "cooking",
+            "having a shower",
+            "reading"
+          ],
+          "answer": 0,
+          "skill": "actions",
+          "tags": [
+            "actions",
+            "home"
+          ],
+          "lines": [
+            [
+              "R",
+              "Two. What is Mum doing now?"
+            ],
+            [
+              "G",
+              "Dad, where's Mum? Is she having a shower?"
+            ],
+            [
+              "M",
+              "No, she had a shower this morning. And she isn't reading in the living room. She's cooking the dinner."
+            ]
+          ]
+        },
+        {
+          "q": 3,
+          "question": "Which woman is Anna's aunt?",
+          "options": [
+            "👱🏻‍♀️",
+            "👩🏻‍🦱",
+            "👩🏻‍🦰"
+          ],
+          "labels": [
+            "blonde hair",
+            "curly brown hair",
+            "red hair"
+          ],
+          "answer": 1,
+          "skill": "describing people",
+          "tags": [
+            "family",
+            "describing"
+          ],
+          "lines": [
+            [
+              "R",
+              "Three. Which woman is Anna's aunt?"
+            ],
+            [
+              "M",
+              "Is that your aunt, Anna? The woman with straight blonde hair?"
+            ],
+            [
+              "G",
+              "No, that's my teacher. My aunt has got curly hair."
+            ],
+            [
+              "M",
+              "Curly red hair?"
+            ],
+            [
+              "G",
+              "No, curly brown hair."
+            ]
+          ]
+        },
+        {
+          "q": 4,
+          "question": "Where did Vicky go yesterday?",
+          "options": [
+            "🏖️",
+            "🎬",
+            "🛍️"
+          ],
+          "labels": [
+            "the beach",
+            "the cinema",
+            "the shops"
+          ],
+          "answer": 2,
+          "skill": "past simple",
+          "tags": [
+            "places",
+            "past simple"
+          ],
+          "lines": [
+            [
+              "R",
+              "Four. Where did Vicky go yesterday?"
+            ],
+            [
+              "F",
+              "Did you go to the beach yesterday, Vicky?"
+            ],
+            [
+              "G",
+              "No, it rained all day. We wanted to see a film, but there weren't any tickets."
+            ],
+            [
+              "F",
+              "Oh dear. So what did you do?"
+            ],
+            [
+              "G",
+              "We went shopping. I got these new boots!"
+            ]
+          ]
+        },
+        {
+          "q": 5,
+          "question": "What must Ben do first?",
+          "options": [
+            "🍽️",
+            "🛏️",
+            "📚"
+          ],
+          "labels": [
+            "wash the dishes",
+            "tidy his bedroom",
+            "do his homework"
+          ],
+          "answer": 0,
+          "skill": "home",
+          "tags": [
+            "home",
+            "actions"
+          ],
+          "lines": [
+            [
+              "R",
+              "Five. What must Ben do first?"
+            ],
+            [
+              "B",
+              "Mum, can I watch TV now? I did my homework at school."
+            ],
+            [
+              "F",
+              "That's good. But your bedroom is a mess!"
+            ],
+            [
+              "B",
+              "Can I do my bedroom tomorrow?"
+            ],
+            [
+              "F",
+              "All right. But first, wash the dishes, please. Then you can watch TV."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "type": "colour",
+      "title": "Part 5",
+      "how": "Listen and colour and write. Tap a colour, then tap the thing in the picture. There is one example.",
+      "tip": "There are two balls, two cats and two books. The place words tell you which one: on, under, next to, top, bottom.",
+      "colours": [
+        "red",
+        "blue",
+        "green",
+        "yellow",
+        "orange",
+        "pink",
+        "purple",
+        "brown",
+        "black",
+        "grey"
+      ],
+      "example": {
+        "obj": "sofa",
+        "colour": "blue"
+      },
+      "intro": [
+        [
+          "R",
+          "Part 5. Look at the picture. Listen and look. There is one example."
+        ]
+      ],
+      "exampleLines": [
+        [
+          "M",
+          "Would you like to colour this picture of a living room?"
+        ],
+        [
+          "G",
+          "Yes, please. Can I colour the sofa?"
+        ],
+        [
+          "M",
+          "Good idea. Colour it blue."
+        ],
+        [
+          "R",
+          "Can you see the blue sofa? This is an example. Now you listen and colour and write."
+        ]
+      ],
+      "questions": [
+        {
+          "q": 1,
+          "obj": "ballUnder",
+          "colour": "green",
+          "skill": "prepositions",
+          "tags": [
+            "prepositions",
+            "colours",
+            "home"
+          ],
+          "lines": [
+            [
+              "M",
+              "Can you see the two balls?"
+            ],
+            [
+              "G",
+              "Yes. There's one on the table."
+            ],
+            [
+              "M",
+              "That's right, but colour the other ball, the one under the table."
+            ],
+            [
+              "G",
+              "Can I do it green?"
+            ],
+            [
+              "M",
+              "Yes, green."
+            ]
+          ]
+        },
+        {
+          "q": 2,
+          "obj": "catDoor",
+          "colour": "orange",
+          "skill": "prepositions",
+          "tags": [
+            "prepositions",
+            "colours",
+            "animals"
+          ],
+          "lines": [
+            [
+              "G",
+              "I love cats! Can I colour the cat on the sofa?"
+            ],
+            [
+              "M",
+              "Not that one. Colour the cat next to the door."
+            ],
+            [
+              "G",
+              "OK. Orange?"
+            ],
+            [
+              "M",
+              "Orange is a good colour for a cat."
+            ]
+          ]
+        },
+        {
+          "q": 3,
+          "obj": "sign",
+          "write": [
+            "family"
+          ],
+          "skill": "writing",
+          "tags": [
+            "writing",
+            "family"
+          ],
+          "lines": [
+            [
+              "M",
+              "Now I want you to write something. Can you see the picture above the sofa?"
+            ],
+            [
+              "G",
+              "Yes, but there's nothing in it."
+            ],
+            [
+              "M",
+              "Write the word 'family' there."
+            ],
+            [
+              "G",
+              "'Family'. OK, I'm writing it now."
+            ]
+          ]
+        },
+        {
+          "q": 4,
+          "obj": "bookBottom",
+          "colour": "purple",
+          "skill": "prepositions",
+          "tags": [
+            "prepositions",
+            "colours",
+            "home"
+          ],
+          "lines": [
+            [
+              "G",
+              "There are two big books in the bookcase."
+            ],
+            [
+              "M",
+              "Yes. One is at the top and one is at the bottom."
+            ],
+            [
+              "G",
+              "Which one can I colour?"
+            ],
+            [
+              "M",
+              "The one at the bottom. Make it purple."
+            ]
+          ]
+        },
+        {
+          "q": 5,
+          "obj": "door",
+          "colour": "brown",
+          "skill": "colours",
+          "tags": [
+            "colours",
+            "home"
+          ],
+          "lines": [
+            [
+              "G",
+              "Can I colour one more thing? The window?"
+            ],
+            [
+              "M",
+              "No, let's colour the door."
+            ],
+            [
+              "G",
+              "I'd like a red door."
+            ],
+            [
+              "M",
+              "Red? No, we need a brown one, please."
+            ],
+            [
+              "G",
+              "OK, brown. The picture looks great now!"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
