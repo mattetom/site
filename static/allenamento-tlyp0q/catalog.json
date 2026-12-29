@@ -446,5 +446,45 @@
   "title": "Verifica di prova: i Babilonesi",
   "topic": "I Babilonesi",
   "topicDate": "2026-11-10"
+ },
+ {
+  "id": "matematica-tabelline-corsa",
+  "subject": "Maths",
+  "kind": "game",
+  "ico": "🐇",
+  "title": "La corsa dei conigli",
+  "topic": "Tabelline",
+  "topicDate": "2026-11-26",
+  "lang": "it"
+ },
+ {
+  "id": "matematica-tabelline-volpe",
+  "subject": "Maths",
+  "kind": "game",
+  "ico": "🦊",
+  "title": "La volpe rubanumeri",
+  "topic": "Tabelline",
+  "topicDate": "2026-11-26",
+  "lang": "it"
+ },
+ {
+  "id": "matematica-tabelline-multipli",
+  "subject": "Maths",
+  "kind": "game",
+  "ico": "🥕",
+  "title": "Caccia ai multipli",
+  "topic": "Tabelline",
+  "topicDate": "2026-11-26",
+  "lang": "it"
+ },
+ {
+  "id": "matematica-tabelline-orto",
+  "subject": "Maths",
+  "kind": "game",
+  "ico": "🌱",
+  "title": "I problemi dell'orto",
+  "topic": "Tabelline",
+  "topicDate": "2026-11-26",
+  "lang": "it"
  }
 ]

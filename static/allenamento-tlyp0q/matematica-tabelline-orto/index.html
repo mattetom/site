@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="it" data-exercise="matematica-tabelline-orto" data-subject="Maths">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Practice">
+<link rel="apple-touch-icon" href="../icon.png">
+<meta charset="utf-8">
+<title>Tabelline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Lexend:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../app.css">
+<style>
+/* One source, four games: strumenti/allenamento.json publishes this file under four ids and the page
+   picks the game from <html data-exercise>. It needs app.css and app.js of the practice section.
+   Results go through APP.send: do not use the class names watched by track.js (big, opt, item, fill). */
+.hero { padding-right: 150px; min-height: 60px; }
+.scene { border-radius: 16px; background: var(--ok-bg); border: 2px solid var(--line); padding: 10px 12px; }
+.lane { position: relative; height: 58px; border-bottom: 3px dashed var(--line); }
+.lane:last-child { border-bottom: 0; }
+.runner { position: absolute; bottom: 2px; left: 0; width: 52px; height: 52px; transition: left .5s ease-out; }
+.runner svg { width: 52px; height: 52px; display: block; }
+.flag { position: absolute; right: 0; top: 6px; bottom: 4px; width: 10px; border-radius: 4px; background: repeating-linear-gradient(var(--red) 0 8px, var(--card) 8px 16px); }
+.basket { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 40px; }
+.basket svg { width: 26px; height: 32px; }
+.basket .off { opacity: .2; }
+.eq { font-family: var(--display); font-weight: 800; font-size: clamp(38px, 10vw, 60px); text-align: center; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.slot { display: inline-block; min-width: 1.6em; padding: 0 .15em; border: 4px dashed var(--blue); border-radius: 16px; background: var(--blue-bg); color: var(--blue); }
+.slot.yes { border: 4px solid var(--ok); background: var(--ok-bg); color: var(--ok); }
+.slot.nope { border: 4px solid var(--miss); background: var(--miss-bg); color: var(--miss); }
+.story { font-size: 21px; line-height: 1.6; margin: 0; }
+.ansline { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 700; }
+.ansline .slot { font-family: var(--display); font-weight: 800; font-size: 40px; text-align: center; min-height: 58px; }
+.pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 380px; width: 100%; margin: 0 auto; }
+.pad button { font-family: var(--display); font-weight: 800; font-size: 28px; min-height: 60px; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.pad button:active { background: var(--blue-bg); }
+.pad .enter { background: var(--blue); color: var(--card); border-color: var(--blue); }
+.pad .del { font-size: 18px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.cell { font-family: var(--display); font-weight: 800; font-size: 28px; min-height: 72px; border-radius: 18px; border: 3px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.cell[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: var(--card); }
+.cell.hit { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.cell.missed { border: 3px dashed var(--ok); background: var(--sun-bg); color: var(--ink); }
+.cell.bad { border-color: var(--miss); background: var(--miss-bg); color: var(--miss); text-decoration: line-through; }
+.score { font-family: var(--display); font-weight: 800; font-size: 56px; line-height: 1; color: var(--blue); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.facts span { font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--sun-bg); border: 2px solid var(--sun); }
+.pts { margin-left: auto; }
+@media (max-width: 420px) { .hero { padding-right: 0; padding-top: 44px; } .cell { min-height: 58px; font-size: 24px; } }
+</style>
+</head>
+<body>
+<a id="allen-back" href="../" style="position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:50;font:600 15px/1 system-ui,sans-serif;background:#fff;color:#2f5fb3;border:2px solid #d3dbeb;border-radius:999px;padding:9px 14px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.12)">&larr; All exercises</a>
+<div class="wrap">
+  <header class="hero"><span id="hb"></span><div>
+    <div class="eyebrow">TABELLINE</div><h1 id="title"></h1>
+  </div></header>
+  <main id="main"></main>
+  <p class="sync" id="sync"></p>
+</div>
+<script>
+const X = "\u00d7";
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const HARD = [3, 4, 6, 7, 8, 9];
+const FAST_MS = 5000, SLOW_MS = 8000;
+
+/* ---------- memory of the facts: wrong and slow ones come back more often, in every game ---------- */
+const MKEY = "allen-tabelline";
+const fid = (a, b) => Math.min(a, b) + "x" + Math.max(a, b);
+let memory = {};
+try { memory = JSON.parse(localStorage.getItem(MKEY) || "{}"); } catch (e) { memory = {}; }
+function remember(a, b, ok, ms) {
+  const k = fid(a, b), w = memory[k] || 0;
+  memory[k] = Math.max(0, Math.min(6, !ok ? w + 3 : ms > SLOW_MS ? w + 1 : w - 1));
+  try { localStorage.setItem(MKEY, JSON.stringify(memory)); } catch (e) { /* private mode */ }
+}
+function hardFacts(n) {
+  const all = [];
+  HARD.forEach((a, i) => HARD.slice(i).forEach(b => all.push([a, b])));
+  return all.map(f => ({ f, w: (memory[fid(...f)] || 0) + Math.random() * 2 })).sort((p, q) => q.w - p.w).slice(0, n).map(o => o.f);
+}
+function easyFacts(n) {
+  const all = [];
+  [2, 5, 10].forEach(a => [3, 4, 6, 7, 8, 9].forEach(b => all.push([a, b])));
+  return shuffle(all).slice(0, n);
+}
+const flip = ([a, b]) => Math.random() < .5 ? [a, b] : [b, a];
+const tagsOf = (a, b) => [...new Set([a, b])].sort((p, q) => p - q).map(n => "tabellina del " + n);
+
+/* A trick to rebuild the product, not only the right number. */
+function trick(a, b) {
+  const p = a * b, has = n => a === n || b === n, other = n => a === n ? b : a;
+  if (has(10)) return `Per 10 basta aggiungere uno zero: ${p}.`;
+  if (has(5)) { const o = other(5); return `Per 5 \u00e8 la met\u00e0 di per 10: ${o} ${X} 10 = ${o * 10}, la met\u00e0 \u00e8 ${p}.`; }
+  if (has(2)) { const o = other(2); return `Per 2 \u00e8 il doppio: ${o} + ${o} = ${p}.`; }
+  if (has(9)) { const o = other(9); return `Per 9 fai per 10 e togli una volta: ${o * 10} - ${o} = ${p}.`; }
+  if (has(4)) { const o = other(4); return `Per 4 \u00e8 il doppio del doppio: ${o}, ${o * 2}, ${o * 4}.`; }
+  if (has(8)) { const o = other(8); return `Per 8 raddoppi tre volte: ${o}, ${o * 2}, ${o * 4}, ${o * 8}.`; }
+  if (has(6)) { const o = other(6); return `Per 6 fai per 5 e aggiungi una volta: ${o * 5} + ${o} = ${p}.`; }
+  if (has(3)) { const o = other(3); return `Per 3 \u00e8 il doppio pi\u00f9 una volta: ${o * 2} + ${o} = ${p}.`; }
+  return `Per 7 fai per 5 pi\u00f9 per 2: ${7 * 5} + ${7 * 2} = ${p}.`;
+}
+
+/* ---------- questions ---------- */
+const S = `<span class="slot" id="slot">&nbsp;</span>`;
+function qProduct(f) {
+  const [a, b] = flip(f);
+  return { a, b, ans: a * b, html: `${a} ${X} ${b} = ${S}`, text: `${a} ${X} ${b} = ?`, skill: "Tabelline dritte", help: `<b>${a} ${X} ${b} = ${a * b}</b> ${trick(a, b)}` };
+}
+function qMissing(f, form) {
+  const [a, b] = flip(f), p = a * b;
+  const q = { a, b, ans: b, skill: form === 2 ? "Divisioni con le tabelline" : "Fattore mancante",
+    help: `Sono una famiglia: <b>${a} ${X} ${b} = ${p}</b>${a === b ? "" : `, ${b} ${X} ${a} = ${p}`}, ${p} : ${a} = ${b}${a === b ? "" : `, ${p} : ${b} = ${a}`}.` };
+  if (form === 0) { q.html = `${a} ${X} ${S} = ${p}`; q.text = `${a} ${X} ? = ${p}`; }
+  else if (form === 1) { q.html = `${S} ${X} ${a} = ${p}`; q.text = `? ${X} ${a} = ${p}`; }
+  else { q.html = `${p} : ${a} = ${S}`; q.text = `${p} : ${a} = ?`; }
+  return q;
+}
+/* Problems on what was done in class by December: one and two steps, area, fraction of a whole number. */
+const PROBLEMS = [
+  (a, b) => ({ text: `Nell'orto ci sono ${a} file di carote. In ogni fila ci sono ${b} carote. Quante carote ci sono in tutto?`, ans: a * b, unit: "carote",
+    skill: "Problemi: un passaggio", why: `${a} file da ${b}: ${a} ${X} ${b} = ${a * b}.` }),
+  (a, b) => ({ text: `Fiocco divide ${a * b} carote in ${a} cestini uguali. Quante carote mette in ogni cestino?`, ans: b, unit: "carote",
+    skill: "Problemi: un passaggio", why: `Dividere in parti uguali: ${a * b} : ${a} = ${b}, perch\u00e9 ${a} ${X} ${b} = ${a * b}.` }),
+  (a, b) => { const c = 2 + rnd(6); return { text: `Nuvola ha ${a} sacchetti con ${b} semi ciascuno. Pianta ${c} semi. Quanti semi le restano?`, ans: a * b - c, unit: "semi",
+    skill: "Problemi: due passaggi", why: `Prima tutti i semi: ${a} ${X} ${b} = ${a * b}. Poi togli quelli piantati: ${a * b} - ${c} = ${a * b - c}.` }; },
+  (a, b) => { const c = 11 + rnd(9); return { text: `In cucina ci sono ${a} cassette con ${b} mele ciascuna e un cesto con ${c} pere. Quanti frutti ci sono in tutto?`, ans: a * b + c, unit: "frutti",
+    skill: "Problemi: due passaggi", why: `Prima le mele: ${a} ${X} ${b} = ${a * b}. Poi aggiungi le pere: ${a * b} + ${c} = ${a * b + c}.` }; },
+  (a, b) => ({ text: `Il recinto dei conigli \u00e8 un rettangolo lungo ${Math.max(a, b)} metri e largo ${Math.min(a, b)} metri. Quanti metri quadrati misura la sua area?`, ans: a * b, unit: "metri quadrati",
+    skill: "Problemi: area", why: `Area del rettangolo = lunghezza ${X} larghezza: ${Math.max(a, b)} ${X} ${Math.min(a, b)} = ${a * b}.` , rect: true }),
+  (a, b) => ({ text: `Un orto rettangolare ha l'area di ${a * b} metri quadrati. Un lato misura ${a} metri. Quanti metri misura l'altro lato?`, ans: b, unit: "metri",
+    skill: "Problemi: area", why: `Cerchi il numero che per ${a} fa ${a * b}: ${a * b} : ${a} = ${b}.` }),
+  (a, b) => { const n = 2 + rnd(a - 2); return { text: `In un cesto ci sono ${a * b} fragole. I ${n}/${a} sono mature. Quante fragole sono mature?`, ans: n * b, unit: "fragole",
+    skill: "Problemi: frazione di un numero", why: `Prima trovi 1/${a}: ${a * b} : ${a} = ${b}. Poi ne prendi ${n}: ${b} ${X} ${n} = ${n * b}.` }; },
+  (a, b) => { const n = 2 + rnd(a - 2); return { text: `Fiocco ha ${a * b} foglie di insalata. Ne mangia i ${n}/${a}. Quante foglie restano?`, ans: a * b - n * b, unit: "foglie",
+    skill: "Problemi: frazione di un numero", why: `1/${a} \u00e8 ${a * b} : ${a} = ${b}. Ne mangia ${b} ${X} ${n} = ${n * b}. Restano ${a * b} - ${n * b} = ${a * b - n * b}.` }; },
+  (a, b) => { const r = 1 + rnd(a - 1), t = a * b + r; return { text: `Bisogna mettere ${t} uova nelle scatole. In ogni scatola ci stanno ${a} uova. Quante scatole servono per metterle tutte?`, ans: b + 1, unit: "scatole",
+    skill: "Problemi: il resto", why: `${a} ${X} ${b} = ${a * b}: con ${b} scatole avanza${r > 1 ? "no" : ""} ${r} uov${r > 1 ? "a" : "o"}. Serve una scatola in pi\u00f9: ${b} + 1 = ${b + 1}.` }; },
+  (a, b) => { const c = b === 9 ? 1 : 1 + rnd(9 - b); return { a: 7, b: b + c, text: `Ogni giorno Nuvola mangia ${b} carote e Fiocco ne mangia ${c}. Quante carote mangiano insieme in una settimana?`, ans: 7 * (b + c), unit: "carote",
+    skill: "Problemi: due passaggi", why: `In un giorno: ${b} + ${c} = ${b + c}. In 7 giorni: ${b + c} ${X} 7 = ${7 * (b + c)}.` }; }
+];
+function qProblem(make, f) {
+  const [a, b] = flip(f), p = { a, b, ...make(a, b) };
+  // a square is a rectangle, but the text says length and width: use two different sides
+  if (p.rect && a === b) return qProblem(make, a === 9 ? [8, 9] : [a, 9]);
+  return { ...p, html: null, help: p.why };
+}
+function qMultiples(n) {
+  const yes = shuffle([2, 3, 4, 5, 6, 7, 8, 9, 10]).slice(0, 6).map(k => k * n);
+  const near = [], far = [];
+  for (let v = n + 1; v < n * 10; v++) if (v % n) (v % n === 1 || v % n === n - 1 ? near : far).push(v);
+  const no = [...shuffle(near).slice(0, 6), ...shuffle(far)].slice(0, 10);
+  // small tables do not have enough wrong numbers below n*10: not a problem for 4, 6, 7, 8, 9
+  return { n, yes, cells: shuffle([...yes, ...no]) };
+}
+
+/* ---------- drawings ---------- */
+const TURTLE = `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="82" cy="58" rx="13" ry="11" fill="#9ccc7a" stroke="#2f4d2a" stroke-width="3"/><circle cx="86" cy="55" r="2.6" fill="#22304d"/><path d="M82 63 Q88 67 92 61" fill="none" stroke="#22304d" stroke-width="2.5" stroke-linecap="round"/><rect x="22" y="70" width="14" height="16" rx="6" fill="#9ccc7a" stroke="#2f4d2a" stroke-width="3"/><rect x="54" y="70" width="14" height="16" rx="6" fill="#9ccc7a" stroke="#2f4d2a" stroke-width="3"/><path d="M10 74 Q12 32 46 32 Q78 32 80 74 Z" fill="#5f9a4b" stroke="#2f4d2a" stroke-width="3"/><path d="M34 40 L56 40 L62 58 L45 68 L28 58 Z" fill="#7db866" stroke="#2f4d2a" stroke-width="2"/></svg>`;
+const CARROT = c => `<svg class="${c}" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 14 Q10 2 12 1 Q19 3 20 12 Q21 1 28 1 Q30 3 20 14Z" fill="#4c9a4a"/><path d="M9 17 Q20 9 31 17 Q28 38 20 49 Q12 38 9 17 Z" fill="#f08a2c" stroke="#a8540f" stroke-width="2"/><path d="M12 24 h8 M20 32 h7" stroke="#a8540f" stroke-width="2" stroke-linecap="round"/></svg>`;
+
+/* ---------- games ---------- */
+const GAMES = {
+  corsa: {
+    title: `La corsa <span>dei conigli</span>`, name: "La corsa dei conigli", part: "Corsa",
+    how: `Ogni risposta giusta fa saltare avanti la coniglietta. Se sbagli, va avanti la tartaruga. Se rispondi in un lampo vinci anche una <b>carota</b>.`,
+    make: () => shuffle([...hardFacts(15), ...easyFacts(5)]).map(qProduct)
+  },
+  volpe: {
+    title: `La volpe <span>rubanumeri</span>`, name: "La volpe rubanumeri", part: "Numeri rubati",
+    how: `La volpe ha rubato un numero da ogni operazione. Trova quello che manca e riempi il cesto di carote.`,
+    make: () => shuffle([...hardFacts(15), ...easyFacts(3)]).map((f, i) => qMissing(f, i % 3))
+  },
+  multipli: {
+    title: `Caccia ai <span>multipli</span>`, name: "Caccia ai multipli", part: "Multipli",
+    how: `In ogni prato si nascondono <b>6 multipli</b> di un numero. Toccali tutti, poi premi Controlla. Attenzione ai numeri vicini, che fanno finta!`
+  },
+  orto: {
+    title: `I problemi <span>dell'orto</span>`, name: "I problemi dell'orto", part: "Problemi",
+    how: `Fiocco e Nuvola hanno bisogno di te. Leggi con calma: qui non conta la velocit\u00e0. Per qualche problema servono <b>due passaggi</b>: usa carta e matita.`,
+    make: () => { const fs = shuffle(hardFacts(10)); return shuffle(PROBLEMS).map((m, i) => qProblem(m, fs[i])); }
+  }
+};
+
+addEventListener("DOMContentLoaded", () => {   // app.js is added after this script by the publisher
+  const A = window.APP;
+  const EX = document.documentElement.dataset.exercise || "";
+  const id = Object.keys(GAMES).find(k => EX.endsWith("-" + k)) || new URLSearchParams(location.search).get("g") || "corsa";
+  const G = GAMES[id], main = document.getElementById("main");
+  document.title = G.name;
+  document.getElementById("title").innerHTML = G.title;
+  document.getElementById("hb").innerHTML = A.bunny("");
+  const back = document.getElementById("allen-back"); if (back) back.innerHTML = "&larr; Tutti i giochi";
+  const sync = document.getElementById("sync"); sync.hidden = true;   // app.js writes there on load: show it only at the end
+
+  let run = null, onKey = null;
+  document.addEventListener("keydown", e => { if (onKey && !e.metaKey && !e.ctrlKey) onKey(e); });
+
+  function intro() {
+    const n = A.name();
+    main.innerHTML = `<div class="card"><p class="say">${n ? `Ciao ${A.esc(n)}!` : "Ciao!"} Pronta?</p><p class="how">${G.how}</p>
+      <p class="note">Le tabelline che ti fanno inciampare tornano pi\u00f9 spesso: cos\u00ec le impari per sempre.</p>
+      <div class="row"><button class="btn" id="go">Si comincia!</button></div></div>`;
+    document.getElementById("go").onclick = () => start();
+  }
+
+  function start(redo) {
+    const list = redo || (id === "multipli" ? shuffle([4, 6, 7, 8, 9, pick([6, 7, 8])]).map(qMultiples) : G.make());
+    run = { mode: redo ? "redo" : "full", queue: [...list], total: list.length, asked: 0, right: 0, wrong: 0, carrots: 0, score: 0, items: [], bad: [], slow: [], startedAt: new Date().toISOString() };
+    run.max = id === "multipli" ? list.length * 6 : list.length;
+    next();
+  }
+
+  function next() {
+    onKey = null; sync.hidden = true;
+    if (!run.queue.length) return finish();
+    const q = run.queue.shift();
+    if (!q.retry) run.asked++;
+    run.q = q;
+    id === "multipli" ? askGrid(q) : askNumber(q);
+    window.scrollTo({ top: 0 });
+  }
+
+  function scene() {
+    if (id === "corsa") {
+      const pos = v => `left: calc((100% - 66px) * ${Math.min(1, v / run.total).toFixed(3)})`;
+      return `<div class="scene"><div class="lane"><div class="flag"></div><div class="runner" id="hare" style="${pos(run.right)}">${A.bunny("")}</div></div>
+        <div class="lane"><div class="flag"></div><div class="runner" id="turtle" style="${pos(run.wrong)}">${TURTLE}</div></div></div>`;
+    }
+    return `<div class="scene basket">${Array.from({ length: run.total }, (_, i) => CARROT(i < run.right ? "on" : "off")).join("")}</div>`;
+  }
+  function moveScene() {
+    const old = main.querySelector(".scene"); if (!old) return;
+    if (id !== "corsa") { old.outerHTML = scene(); return; }
+    const pos = v => `calc((100% - 66px) * ${Math.min(1, v / run.total).toFixed(3)})`;
+    document.getElementById("hare").style.left = pos(run.right);
+    document.getElementById("turtle").style.left = pos(run.wrong);
+  }
+
+  function askNumber(q) {
+    let typed = "", locked = false;
+    const t0 = performance.now();
+    main.innerHTML = `<div class="card">
+      <div class="ex-head"><b>${q.retry ? "Eccola di nuovo!" : `${run.asked} di ${run.total}`}</b><span class="pts">${id === "corsa" ? `Carote lampo: ${run.carrots}` : `Giuste: ${run.right}`}</span></div>
+      ${scene()}
+      ${q.html ? `<div class="eq">${q.html}</div>` : `<p class="story">${q.text}</p><div class="ansline">${S} ${q.unit}</div>`}
+      <div id="fb" aria-live="polite"></div>
+      <div class="pad" id="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-k="${n}">${n}</button>`).join("")}<button class="del" data-k="del">Cancella</button><button data-k="0">0</button><button class="enter" data-k="ok">OK</button></div></div>`;
+    const slot = document.getElementById("slot");
+    const press = k => {
+      if (locked) return;
+      if (k === "del") typed = typed.slice(0, -1);
+      else if (k === "ok") { if (typed) check(); return; }
+      else if (typed.length < 3) typed += k;
+      slot.innerHTML = typed || "&nbsp;";
+    };
+    document.getElementById("pad").onclick = e => { const b = e.target.closest("button"); if (b) press(b.dataset.k); };
+    onKey = e => {
+      if (/^\d$/.test(e.key)) press(e.key);
+      else if (e.key === "Backspace") press("del");
+      // a focused button would also get the Enter as a click
+      else if (e.key === "Enter") { e.preventDefault(); press("ok"); }
+    };
+    function check() {
+      locked = true; onKey = null;
+      const ms = Math.round(performance.now() - t0), given = Number(typed), ok = given === q.ans;
+      const timed = id === "corsa" || id === "volpe";
+      if (!q.retry) {
+        remember(q.a, q.b, ok, timed ? ms : 0);
+        run.items.push({ q: run.asked, part: G.part, skill: q.skill, tags: tagsOf(q.a, q.b), mode: run.mode, expected: String(q.ans), given: String(given), score: ok ? 1 : 0, ms, context: q.text });
+        if (ok) { run.right++; run.score++; if (timed && ms > SLOW_MS) run.slow.push(q); }
+        else {
+          run.wrong++; run.bad.push(q);
+          // ask it again after two other questions; the second try gives no points
+          if (id !== "orto") run.queue.splice(Math.min(2, run.queue.length), 0, { ...q, retry: true });
+        }
+      } else run.items.push({ q: run.asked, part: G.part, skill: q.skill, tags: tagsOf(q.a, q.b), mode: "retry", expected: String(q.ans), given: String(given), score: ok ? 1 : 0, ms, context: q.text });
+      slot.classList.add(ok ? "yes" : "nope");
+      const lightning = ok && !q.retry && id === "corsa" && ms <= FAST_MS;
+      if (lightning) run.carrots++;
+      moveScene();
+      const fb = document.getElementById("fb");
+      document.getElementById("pad").style.display = "none";
+      if (ok) {
+        fb.innerHTML = `<div class="fb good"><div class="fbrow">${A.bunny("s hop")}<div><strong>${lightning ? "In un lampo! Una carota per te." : q.retry ? "Adesso la sai!" : pick(["Giusto!", "Brava!", "Hop hop, avanti!", "Perfetto!"])}</strong>${id === "orto" ? `<span>${q.why}</span>` : ""}</div></div></div>`;
+        if (id !== "orto") { setTimeout(next, 900); return; }
+      } else {
+        fb.innerHTML = `<div class="fb mid"><div class="fbrow">${A.bunny("s")}<div><strong>Hai scritto ${given}. La risposta \u00e8 ${q.ans}.</strong><span>${q.help}</span></div></div></div>`;
+      }
+      fb.insertAdjacentHTML("beforeend", `<div class="row" style="margin-top:12px"><button class="btn" id="nx">${ok ? "Avanti" : "Ho capito, avanti"}</button></div>`);
+      const nx = document.getElementById("nx"); nx.onclick = next; nx.focus({ preventScroll: true });
+    }
+  }
+
+  function askGrid(q) {
+    main.innerHTML = `<div class="card">
+      <div class="ex-head"><b>Trova i multipli di ${q.n}</b><small>prato ${run.asked} di ${run.total}</small><span class="pts" id="cnt">0 di 6</span></div>
+      <div class="grid">${q.cells.map(v => `<button class="cell" aria-pressed="false" data-v="${v}">${v}</button>`).join("")}</div>
+      <div id="fb" aria-live="polite"></div>
+      <div class="row"><button class="btn" id="go" disabled>Controlla</button></div></div>`;
+    const cells = [...main.querySelectorAll(".cell")], go = document.getElementById("go"), t0 = performance.now();
+    const chosen = () => cells.filter(c => c.getAttribute("aria-pressed") === "true").map(c => Number(c.dataset.v));
+    cells.forEach(c => c.onclick = () => {
+      const on = c.getAttribute("aria-pressed") === "true";
+      if (!on && chosen().length >= 6) return;   // six choices for six multiples: she has to decide
+      c.setAttribute("aria-pressed", String(!on));
+      const n = chosen().length;
+      document.getElementById("cnt").textContent = `${n} di 6`; go.disabled = n < 6;
+    });
+    go.onclick = () => {
+      const got = chosen(), ms = Math.round(performance.now() - t0);
+      const missed = q.yes.filter(v => !got.includes(v)).sort((a, b) => a - b), bad = got.filter(v => !q.yes.includes(v));
+      cells.forEach(c => { const v = Number(c.dataset.v); c.disabled = true; c.setAttribute("aria-pressed", "false");
+        if (got.includes(v)) c.classList.add(q.yes.includes(v) ? "hit" : "bad"); else if (q.yes.includes(v)) c.classList.add("missed"); });
+      q.yes.forEach(v => { const ok = got.includes(v); remember(q.n, v / q.n, ok, 0);
+        run.items.push({ q: run.asked, part: G.part, skill: "Multipli", tags: ["tabellina del " + q.n], mode: run.mode, expected: String(v), given: ok ? String(v) : bad.length ? "scelti per sbaglio: " + bad.join(", ") : "", score: ok ? 1 : 0, ms, context: `multipli di ${q.n}` }); });
+      run.score += 6 - missed.length;
+      if (missed.length) { run.wrong++; run.bad.push(q); } else run.right++;
+      document.getElementById("fb").innerHTML = missed.length
+        ? `<div class="fb mid"><div class="fbrow">${A.bunny("s")}<div><strong>${6 - missed.length} su 6. Ti sono scappati:</strong><span>${missed.map(v => `${q.n} ${X} ${v / q.n} = ${v}`).join(", ")}</span></div></div></div>`
+        : `<div class="fb good"><div class="fbrow">${A.bunny("s hop")}<div><strong>Tutti e 6! Che occhio!</strong></div></div></div>`;
+      go.textContent = "Avanti"; go.onclick = next;
+    };
+  }
+
+  function finish() {
+    onKey = null; sync.hidden = false;
+    const { score, max } = run, perfect = score === max;
+    A.send({ exercise: EX || "matematica-tabelline-" + id, title: G.name, mode: run.mode, startedAt: run.startedAt, score, max, parts: [], items: run.items });
+    const label = q => id === "multipli" ? `multipli di ${q.n}` : `${q.a} ${X} ${q.b} = ${q.a * q.b}`;
+    const uniq = a => [...new Set(a.map(label))];
+    const bad = uniq(run.bad), slow = uniq(run.slow).filter(s => !bad.includes(s));
+    const msg = perfect ? "Tutto giusto! Le orecchie della coniglietta fanno festa." : score >= max * .8 ? "Bravissima, ci sei quasi!" : "Buon allenamento! Un altro giro e andr\u00e0 meglio.";
+    main.innerHTML = `<div class="card end"><div class="endtop">${A.bunny(perfect ? "hop" : "")}<div><div class="score">${score} / ${max}</div><div class="say">${msg}</div></div></div>
+      ${id === "corsa" && run.mode === "full" ? `<p class="how">${run.right > run.wrong ? "La coniglietta ha battuto la tartaruga" : "Stavolta ha vinto la tartaruga"} e hai raccolto <b>${run.carrots}</b> carote lampo.</p>` : ""}
+      ${bad.length ? `<p class="how"><b>Da ripassare a voce:</b></p><div class="facts">${bad.map(s => `<span>${s}</span>`).join("")}</div>` : ""}
+      ${slow.length ? `<p class="how"><b>Giuste, ma ci hai pensato un po':</b></p><div class="facts">${slow.map(s => `<span>${s}</span>`).join("")}</div>` : ""}
+      <div class="row">${run.bad.length ? `<button class="btn" id="redo">Rifai solo le sbagliate</button>` : ""}<button class="btn ${run.bad.length ? "ghost" : ""}" id="again">Gioca ancora</button></div></div>`;
+    const list = run.bad;
+    if (list.length) document.getElementById("redo").onclick = () => start(list.map(q => id === "multipli" ? qMultiples(q.n) : { ...q, retry: false }));
+    document.getElementById("again").onclick = () => start();
+    window.scrollTo({ top: 0 });
+  }
+  // for strumenti/prova_allenamento/tabelline.js
+  window.GAME = { id, get q() { return run && run.q; }, get run() { return run; } };
+  intro();
+});
+</script>
+<script src="../app.js"></script>
+<script src="../track.js"></script>
+<script>document.getElementById("allen-back").href = APP.back ? APP.back() : "../" + APP.carry();</script>
+</body>
+</html>
